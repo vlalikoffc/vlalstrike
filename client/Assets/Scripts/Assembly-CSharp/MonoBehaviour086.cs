@@ -74,6 +74,8 @@ public class MonoBehaviour086 : MonoBehaviour
 	{
 		monoBehaviour086_1 = this;
 		UnityEngine.Object.DontDestroyOnLoad(base.gameObject);
+		// консоль видна сразу, без нажатия Escape
+		flag147 = true;
 	}
 
 	public static void Method02263(string text706)
