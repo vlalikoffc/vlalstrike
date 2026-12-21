@@ -54,10 +54,6 @@ public class MonoBehaviour379 : MonoBehaviour
 	{
 		if (logType4 == LogType.Exception)
 		{
-			if (text1699.Contains("Invalid IL code in"))
-			{
-				Application.Quit();
-			}
 			Method01031().Method04243(text1699, text1700);
 		}
 	}

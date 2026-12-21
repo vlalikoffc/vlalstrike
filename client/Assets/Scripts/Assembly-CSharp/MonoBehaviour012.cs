@@ -90,7 +90,6 @@ public class MonoBehaviour012 : MonoBehaviour109
 		Method02695().Method03784("OnFinishRound", Method00522);
 		Method02695().Method03784("CheckPlayers", Method00513);
 		Method02695().Method03784("OnWinPlayer", Method00516);
-		MonoBehaviour164.number350 = 200;
 		MonoBehaviour417.Method06972(false);
 		MonoBehaviour309.cryptoFloat32 = CryptoFloat.Method00074(MonoBehaviour403.float02);
 		MonoBehaviour019.Method00713("Display");

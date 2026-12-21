@@ -45,10 +45,6 @@ public struct CryptoBool : IEquatable<CryptoBool>
 			inited = true;
 		}
 		bool flag = (hiddenValue ^ cryptoKey) != 32;
-		if (Class007.flag14 && fakeValueChanged && fakeValue != flag)
-		{
-			Class007.Method00369();
-		}
 		return flag;
 	}
 

@@ -132,13 +132,6 @@ public class Class001
 		}
 	}
 
-	[SpecialName]
-	public static bool Method00235()
-	{
-		Method00232();
-		return flag9;
-	}
-
 	public static bool Method00236()
 	{
 		Method00234();

@@ -50,7 +50,6 @@ public struct CryptoInt3 : IFormattable, IEquatable<CryptoInt3>
 		}
 		if (hiddenValue - cryptoKey != fakeValue + cryptoKey)
 		{
-			Class007.Method00369();
 			return 0;
 		}
 		return hiddenValue - cryptoKey;
@@ -120,7 +119,6 @@ public struct CryptoInt3 : IFormattable, IEquatable<CryptoInt3>
 		}
 		if (hiddenValue - cryptoKey != fakeValue + cryptoKey)
 		{
-			Class007.Method00369();
 			return 1;
 		}
 		return hiddenValue - cryptoKey;

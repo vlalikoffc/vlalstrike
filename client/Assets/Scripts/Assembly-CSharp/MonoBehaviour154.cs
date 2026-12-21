@@ -1638,34 +1638,6 @@ public class MonoBehaviour154 : MonoBehaviour
 		return result;
 	}
 
-	public static string Method03422()
-	{
-		if (Application.platform != RuntimePlatform.Android)
-		{
-			return string.Empty;
-		}
-		AndroidJavaClass androidJavaClass = new AndroidJavaClass(Class243.Method04914("\"\""));
-		AndroidJavaObject androidJavaObject = androidJavaClass.CallStatic<AndroidJavaObject>(Class243.Method04914("c3"), new object[0]);
-		string result = androidJavaObject.Call<string>(Class243.Method04914("J18"), new object[1]);
-		androidJavaClass.Dispose();
-		androidJavaObject.Dispose();
-		return result;
-	}
-
-	public static string Method03423()
-	{
-		if (Application.platform != RuntimePlatform.Android)
-		{
-			return string.Empty;
-		}
-		AndroidJavaClass androidJavaClass = new AndroidJavaClass(Class243.Method04914("Tv8YJ78LhMEgNtZUJoVM4vpU2o2rxg=="));
-		AndroidJavaObject androidJavaObject = androidJavaClass.CallStatic<AndroidJavaObject>(Class243.Method04914("SPQIEKgWhZ0hJJRCPJxX8fJf84G319pCkQCl"), new object[0]);
-		string result = androidJavaObject.Call<string>(Class243.Method04914("W/4vIaILjog="), new object[0]);
-		androidJavaClass.Dispose();
-		androidJavaObject.Dispose();
-		return result;
-	}
-
 	public static void Method03424()
 	{
 		if (Application.platform != RuntimePlatform.Android)

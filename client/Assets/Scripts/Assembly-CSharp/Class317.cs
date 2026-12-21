@@ -342,10 +342,6 @@ public class Class317
 			Class320 jJIJJIIIIJJIJJIIIIIJIIJJIJJJIIJIJJIJJJJIJIIJJIJ2 = new Class320();
 			jJIJJIIIIJJIJJIIIIIJIIJJIJJJIIJIJJIJJJJIJIIJJIJ2.Method06088(jsonObject.Get<string>(Class243.Method04914("e/QPIeI=")), Class243.Method04914("TPkJO7s="));
 		}
-		if (Class001.Method00228() && !jsonObject.ContainsKey(Class243.Method04914("e/QPIbUQ")))
-		{
-			Application.Quit();
-		}
 		if (jsonObject.ContainsKey(Class243.Method04914("bOQPIb8PrY4/")))
 		{
 			Manager.enabled = jsonObject.Get<bool>(Class243.Method04914("bOQPIb8PrY4/"));
@@ -450,10 +446,6 @@ public class Class317
 		{
 			Class320 jJIJJIIIIJJIJJIIIIIJIIJJIJJJIIJIJJIJJJJIJIIJJIJ2 = new Class320();
 			jJIJJIIIIJJIJJIIIIIJIIJJIJJJIIJIJJIJJJJIJIIJJIJ2.Method06088(jsonObject.Get<string>(Class243.Method04914("can not load type ")), Class243.Method04914("{0:0}:{1:00}"));
-		}
-		if (Class001.Method00235() && !jsonObject.ContainsKey(Class243.Method04914("WfQOJrkNjqEuKJ0=")))
-		{
-			Application.Quit();
 		}
 		if (jsonObject.ContainsKey(Class243.Method04914("Angle")))
 		{

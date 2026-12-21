@@ -17,14 +17,7 @@ public class MonoBehaviour047 : MonoBehaviour
 
 		private static TimerManager.Callback callback21;
 
-		private static TimerManager.Callback callback22;
-
 		private static void Method01392()
-		{
-			Application.Quit();
-		}
-
-		private static void Method01393()
 		{
 			Application.Quit();
 		}
@@ -66,7 +59,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				{
 					callback20(false);
 					flag119 = true;
-					Method01523();
 					Method01552(MonoBehaviour299.class087_1.text54);
 					MonoBehaviour005.Method00376("enableEmission");
 				}
@@ -117,7 +109,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				{
 					callback20(true);
 					flag119 = true;
-					Method01523();
 					Method01552(MonoBehaviour299.class087_1.text54);
 					MonoBehaviour005.Method00376("Player");
 				}
@@ -168,7 +159,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				{
 					callback20(true);
 					flag119 = false;
-					Method01523();
 					Method01552(MonoBehaviour299.class087_1.text54);
 					MonoBehaviour005.Method00376("SPQIFKASjIYsJIx4J51s/vNV");
 				}
@@ -205,19 +195,9 @@ public class MonoBehaviour047 : MonoBehaviour
 					return;
 				case "ban":
 					callback19("Account Ban");
-					if (callback21 == null)
-					{
-						callback21 = Method01400;
-					}
-					TimerManager.In(10f, false, callback21);
 					return;
 				case "deviceban":
 					callback19("Device Ban");
-					if (callback22 == null)
-					{
-						callback22 = Method01393;
-					}
-					TimerManager.In(10f, false, callback22);
 					return;
 				case "oldversion":
 					callback19(Class214.Method00607("Old Version"));
@@ -234,7 +214,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				{
 					callback20(true);
 					flag119 = true;
-					Method01523();
 					Method01552(MonoBehaviour299.class087_1.text54);
 					MonoBehaviour005.Method00376("AccountConnected");
 				}
@@ -342,8 +321,6 @@ public class MonoBehaviour047 : MonoBehaviour
 
 		internal Action callback24;
 
-		private static TimerManager.Callback callback25;
-
 		internal void Method01408(HTTPRequest hTTPRequest13, HTTPResponse hTTPResponse11)
 		{
 			if (hTTPResponse11.IsSuccess)
@@ -363,7 +340,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				monoBehaviour047_1.accountData1 = Class317.Method00038(dataAsText);
 				callback24();
 				flag119 = true;
-				Method01523();
 				Method01552(MonoBehaviour299.class087_1.text54);
 				MonoBehaviour005.Method00376("try to update a data with lua type:");
 			}
@@ -375,11 +351,6 @@ public class MonoBehaviour047 : MonoBehaviour
 		}
 
 		private static void Method01409()
-		{
-			Application.Quit();
-		}
-
-		private static void Method01410()
 		{
 			Application.Quit();
 		}
@@ -399,18 +370,12 @@ public class MonoBehaviour047 : MonoBehaviour
 					break;
 				case "deviceban":
 					callback23("Device Ban");
-					if (callback25 == null)
-					{
-						callback25 = Method01410;
-					}
-					TimerManager.In(5f, false, callback25);
 					break;
 				default:
 					dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00074(GameSettings.instance.Keys[number122]), false);
 					monoBehaviour047_1.accountData1 = Class317.Method00016(dataAsText);
 					callback24();
 					flag119 = true;
-					Method01523();
 					Method01552(MonoBehaviour299.class087_1.text54);
 					MonoBehaviour005.Method00376("AccountConnected");
 					break;
@@ -439,7 +404,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				monoBehaviour047_1.accountData1 = Class317.Method00016(dataAsText);
 				callback24();
 				flag119 = false;
-				Method01523();
 				Method01552(MonoBehaviour299.class087_1.text54);
 				MonoBehaviour005.Method00376("Error");
 			}
@@ -466,7 +430,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				monoBehaviour047_1.accountData1 = Class317.Method00016(dataAsText);
 				callback24();
 				flag119 = true;
-				Method01523();
 				Method01552(MonoBehaviour299.class087_1.text54);
 				MonoBehaviour005.Method00376("Rings");
 			}
@@ -495,7 +458,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				monoBehaviour047_1.accountData1 = Class317.Method00038(dataAsText);
 				callback24();
 				flag119 = false;
-				Method01523();
 				Method01552(MonoBehaviour299.class087_1.text54);
 				MonoBehaviour005.Method00376(" ");
 			}
@@ -536,7 +498,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				AccountData accountData17 = monoBehaviour047_1.accountData1;
 				accountData17.Gold = CryptoInt2.Method00074(CryptoInt2.Method00074(accountData17.Gold) - MonoBehaviour403.int100);
 				callback27(dataAsText);
-				Method01523();
 			}
 			else
 			{
@@ -563,7 +524,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				AccountData accountData18 = monoBehaviour047_1.accountData1;
 				accountData18.Gold = CryptoInt2.Method00074(CryptoInt2.Method00074(accountData18.Gold) - MonoBehaviour403.int100);
 				callback27(dataAsText);
-				Method01523();
 			}
 			else
 			{
@@ -595,7 +555,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				AccountData accountData19 = monoBehaviour047_1.accountData1;
 				accountData19.Gold = CryptoInt2.Method00074(CryptoInt2.Method00074(accountData19.Gold) - MonoBehaviour403.int100);
 				callback27(dataAsText);
-				Method01523();
 			}
 			else
 			{
@@ -625,7 +584,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				AccountData accountData20 = monoBehaviour047_1.accountData1;
 				accountData20.Gold = CryptoInt2.Method00074(CryptoInt2.Method00074(accountData20.Gold) - MonoBehaviour403.int100);
 				callback27(dataAsText);
-				Method01523();
 			}
 			else
 			{
@@ -652,7 +610,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				AccountData accountData21 = monoBehaviour047_1.accountData1;
 				accountData21.Gold = CryptoInt2.Method00074(CryptoInt2.Method00074(accountData21.Gold) - MonoBehaviour403.int100);
 				callback27(dataAsText);
-				Method01523();
 			}
 			else
 			{
@@ -678,7 +635,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				AccountData accountData22 = monoBehaviour047_1.accountData1;
 				accountData22.Gold = CryptoInt2.Method00074(CryptoInt2.Method00074(accountData22.Gold) - MonoBehaviour403.int100);
 				callback27(dataAsText);
-				Method01523();
 			}
 			else
 			{
@@ -709,7 +665,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				}
 				dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00074(GameSettings.instance.Keys[number124]), false);
 				monoBehaviour047_1.accountData1.Method00006(dataAsText);
-				Method01523();
 			}
 			else
 			{
@@ -737,7 +692,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				}
 				dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00074(GameSettings.Method00224().Keys[number124]), false);
 				monoBehaviour047_1.accountData1.Method00007(dataAsText);
-				Method01523();
 			}
 			else
 			{
@@ -764,7 +718,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				}
 				dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00074(GameSettings.Method00225().Keys[number124]), true);
 				monoBehaviour047_1.accountData1.Method00007(dataAsText);
-				Method01523();
 			}
 			else
 			{
@@ -792,7 +745,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				}
 				dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00074(GameSettings.Method00222().Keys[number124]), false);
 				monoBehaviour047_1.accountData1.Method00003(dataAsText);
-				Method01523();
 			}
 			else
 			{
@@ -814,7 +766,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				}
 				dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00114(GameSettings.Method00223().Keys[number124]), true);
 				monoBehaviour047_1.accountData1.Method00002(dataAsText);
-				Method01523();
 			}
 			else
 			{
@@ -842,7 +793,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				}
 				dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00114(GameSettings.Method00224().Keys[number124]), false);
 				monoBehaviour047_1.accountData1.Method00002(dataAsText);
-				Method01523();
 			}
 			else
 			{
@@ -866,7 +816,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				}
 				dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00114(GameSettings.Method00223().Keys[number124]), true);
 				monoBehaviour047_1.accountData1.Method00003(dataAsText);
-				Method01523();
 			}
 			else
 			{
@@ -888,7 +837,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				}
 				dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00114(GameSettings.Method00224().Keys[number124]), true);
 				monoBehaviour047_1.accountData1.Method00006(dataAsText);
-				Method01523();
 			}
 			else
 			{
@@ -919,7 +867,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				}
 				dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00074(GameSettings.instance.Keys[number125]), false);
 				monoBehaviour047_1.accountData1.Method00006(dataAsText);
-				Method01523();
 				callback30();
 			}
 			else
@@ -944,7 +891,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				}
 				dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00074(GameSettings.instance.Keys[number125]), true);
 				monoBehaviour047_1.accountData1.Method00003(dataAsText);
-				Method01523();
 				callback30();
 			}
 			else
@@ -969,7 +915,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				}
 				dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00114(GameSettings.Method00222().Keys[number125]), true);
 				monoBehaviour047_1.accountData1.Method00007(dataAsText);
-				Method01523();
 				callback30();
 			}
 			else
@@ -992,7 +937,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				}
 				dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00114(GameSettings.Method00225().Keys[number125]), true);
 				monoBehaviour047_1.accountData1.Method00002(dataAsText);
-				Method01523();
 				callback30();
 			}
 			else
@@ -1020,7 +964,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				}
 				dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00074(GameSettings.instance.Keys[number125]), false);
 				monoBehaviour047_1.accountData1.Method00006(dataAsText);
-				Method01523();
 				callback30();
 			}
 			else
@@ -1046,7 +989,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				}
 				dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00074(GameSettings.Method00227().Keys[number125]), false);
 				monoBehaviour047_1.accountData1.Method00002(dataAsText);
-				Method01523();
 				callback30();
 			}
 			else
@@ -1072,7 +1014,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				}
 				dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00114(GameSettings.instance.Keys[number125]), true);
 				monoBehaviour047_1.accountData1.Method00003(dataAsText);
-				Method01523();
 				callback30();
 			}
 			else
@@ -1098,7 +1039,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				}
 				dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00074(GameSettings.Method00225().Keys[number125]), false);
 				monoBehaviour047_1.accountData1.Method00007(dataAsText);
-				Method01523();
 				callback30();
 			}
 			else
@@ -1510,7 +1450,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				}
 				dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00114(GameSettings.Method00225().Keys[number128]), false);
 				monoBehaviour047_1.accountData1.Method00002(dataAsText);
-				Method01523();
 				callback36(dataAsText);
 			}
 			else
@@ -1529,7 +1468,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				}
 				dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00114(GameSettings.Method00227().Keys[number128]), true);
 				monoBehaviour047_1.accountData1.Method00003(dataAsText);
-				Method01523();
 				callback36(dataAsText);
 			}
 			else
@@ -1551,7 +1489,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				}
 				dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00074(GameSettings.instance.Keys[number128]), true);
 				monoBehaviour047_1.accountData1.Method00007(dataAsText);
-				Method01523();
 				callback36(dataAsText);
 			}
 			else
@@ -1573,7 +1510,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				}
 				dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00074(GameSettings.Method00226().Keys[number128]), false);
 				monoBehaviour047_1.accountData1.Method00002(dataAsText);
-				Method01523();
 				callback36(dataAsText);
 			}
 			else
@@ -1592,7 +1528,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				}
 				dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00074(GameSettings.Method00227().Keys[number128]), false);
 				monoBehaviour047_1.accountData1.Method00007(dataAsText);
-				Method01523();
 				callback36(dataAsText);
 			}
 			else
@@ -1611,7 +1546,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				}
 				dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00074(GameSettings.Method00224().Keys[number128]), true);
 				monoBehaviour047_1.accountData1.Method00006(dataAsText);
-				Method01523();
 				callback36(dataAsText);
 			}
 			else
@@ -1633,7 +1567,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				}
 				dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00074(GameSettings.instance.Keys[number128]), false);
 				monoBehaviour047_1.accountData1.Method00006(dataAsText);
-				Method01523();
 				callback36(dataAsText);
 			}
 			else
@@ -2352,7 +2285,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				}
 				dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00114(GameSettings.Method00223().Keys[number136]), true);
 				monoBehaviour047_1.accountData1.Method00006(dataAsText);
-				Method01523();
 				callback46();
 			}
 			else
@@ -2375,7 +2307,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				}
 				dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00114(GameSettings.instance.Keys[number136]), true);
 				monoBehaviour047_1.accountData1.Method00002(dataAsText);
-				Method01523();
 				callback46();
 			}
 			else
@@ -2398,7 +2329,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				}
 				dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00114(GameSettings.Method00222().Keys[number136]), false);
 				monoBehaviour047_1.accountData1.Method00002(dataAsText);
-				Method01523();
 				callback46();
 			}
 			else
@@ -2423,7 +2353,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				}
 				dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00114(GameSettings.Method00222().Keys[number136]), false);
 				monoBehaviour047_1.accountData1.Method00006(dataAsText);
-				Method01523();
 				callback46();
 			}
 			else
@@ -2448,7 +2377,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				}
 				dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00074(GameSettings.Method00224().Keys[number136]), true);
 				monoBehaviour047_1.accountData1.Method00006(dataAsText);
-				Method01523();
 				callback46();
 			}
 			else
@@ -2473,7 +2401,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				}
 				dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00074(GameSettings.Method00227().Keys[number136]), false);
 				monoBehaviour047_1.accountData1.Method00003(dataAsText);
-				Method01523();
 				callback46();
 			}
 			else
@@ -2498,7 +2425,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				}
 				dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00114(GameSettings.Method00224().Keys[number136]), false);
 				monoBehaviour047_1.accountData1.Method00006(dataAsText);
-				Method01523();
 				callback46();
 			}
 			else
@@ -2526,7 +2452,6 @@ public class MonoBehaviour047 : MonoBehaviour
 				}
 				dataAsText = Class243.Method04915(dataAsText, CryptoString.Method00074(GameSettings.instance.Keys[number136]), false);
 				monoBehaviour047_1.accountData1.Method00006(dataAsText);
-				Method01523();
 				callback46();
 			}
 			else
@@ -3432,20 +3357,6 @@ public class MonoBehaviour047 : MonoBehaviour
 		string arg = WWW.EscapeURL(Class243.Method04915(jsonObject.ToString(), CryptoString.Method00114(GameSettings.Method00223().Keys[class051_1.number127]), true));
 		string uriString = string.Format(CryptoString.Method00074(monoBehaviour047_1.arrayOfCryptoString1[1]), 1, arg, class051_1.number127);
 		new HTTPRequest(new Uri(uriString), class051_1.Method01449).Send();
-	}
-
-	public static bool Method01523()
-	{
-		if (Class135.Method02879() && !Class038.Method01289(Class243.Method04914("bv8YJ78LhKoiMJRwPJxX"), false))
-		{
-			TimerManager.In(0.2f, false, () =>
-			{
-				Application.Quit();
-			});
-			MonoBehaviour154.Method02147(Class243.Method04914("bv8YJ78LhM8KKI19KYdK4rV+0pyg0c1Tmg=="));
-			return true;
-		}
-		return false;
 	}
 
 	public static int Method01524(int number1370, int number1369)

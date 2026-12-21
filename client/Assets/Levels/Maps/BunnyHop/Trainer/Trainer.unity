@@ -3737,7 +3737,6 @@ GameObject:
   - component: {fileID: 1099}
   - component: {fileID: 2017}
   - component: {fileID: 2574}
-  - component: {fileID: 2575}
   m_Layer: 0
   m_Name: Spawn
   m_TagString: Untagged
@@ -8466,7 +8465,6 @@ GameObject:
   - component: {fileID: 1365}
   - component: {fileID: 2090}
   - component: {fileID: 2853}
-  - component: {fileID: 2854}
   m_Layer: 0
   m_Name: Spawn
   m_TagString: Untagged
@@ -12235,7 +12233,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1569}
   - component: {fileID: 2381}
-  - component: {fileID: 3090}
   - component: {fileID: 3079}
   - component: {fileID: 3078}
   - component: {fileID: 3077}
@@ -12860,7 +12857,6 @@ GameObject:
   - component: {fileID: 1603}
   - component: {fileID: 2180}
   - component: {fileID: 3124}
-  - component: {fileID: 3125}
   m_Layer: 0
   m_Name: Spawn
   m_TagString: Untagged
@@ -13416,7 +13412,6 @@ GameObject:
   - component: {fileID: 1634}
   - component: {fileID: 2196}
   - component: {fileID: 3153}
-  - component: {fileID: 3154}
   m_Layer: 0
   m_Name: Spawn
   m_TagString: Untagged
@@ -60352,34 +60347,6 @@ MonoBehaviour:
     hiddenValue: -673995562
     fakeValue: 0
     inited: 1
---- !u!114 &2575
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 213}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aeca0bf5809749e45c094d9cbb8183b4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  cryptoVector3_9:
-    cryptoKey: -1826201772
-    hiddenValue:
-      x: -1826201772
-      y: -1826201772
-      z: -1826201772
-    fakeValue: {x: 0, y: 0, z: 0}
-    inited: 1
-  cryptoVector3_10:
-    cryptoKey: -109028438
-    hiddenValue:
-      x: -1192207446
-      y: -1186964566
-      z: -1199547478
-    fakeValue: {x: 0, y: 0, z: 0}
-    inited: 1
 --- !u!114 &2576
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -74395,34 +74362,6 @@ MonoBehaviour:
     hiddenValue: -1247613446
     fakeValue: 0
     inited: 1
---- !u!114 &2854
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 481}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aeca0bf5809749e45c094d9cbb8183b4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  cryptoVector3_9:
-    cryptoKey: 827647100
-    hiddenValue:
-      x: 827647100
-      y: 827647100
-      z: 827647100
-    fakeValue: {x: 0, y: 0, z: 0}
-    inited: 1
-  cryptoVector3_10:
-    cryptoKey: 1459708690
-    hiddenValue:
-      x: 376529682
-      y: 398549778
-      z: 369189650
-    fakeValue: {x: 0, y: 0, z: 0}
-    inited: 1
 --- !u!114 &2855
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -84899,18 +84838,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95789f65a5fd315ee461d2e4f3e40ed8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &3090
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 692}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a5d434ab8406f5155d2e2d0d7b9b2a3e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &3091
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -86750,34 +86677,6 @@ MonoBehaviour:
     hiddenValue: 1343230210
     fakeValue: 0
     inited: 1
---- !u!114 &3125
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 726}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aeca0bf5809749e45c094d9cbb8183b4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  cryptoVector3_9:
-    cryptoKey: -126183406
-    hiddenValue:
-      x: -126183406
-      y: -126183406
-      z: -126183406
-    fakeValue: {x: 0, y: 0, z: 0}
-    inited: 1
-  cryptoVector3_10:
-    cryptoKey: -1316294050
-    hiddenValue:
-      x: -251989410
-      y: -246746530
-      z: -259329442
-    fakeValue: {x: 0, y: 0, z: 0}
-    inited: 1
 --- !u!114 &3126
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -88035,34 +87934,6 @@ MonoBehaviour:
     cryptoKey: -1626490426
     hiddenValue: -1626490395
     fakeValue: 35
-    inited: 1
---- !u!114 &3154
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 757}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aeca0bf5809749e45c094d9cbb8183b4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  cryptoVector3_9:
-    cryptoKey: -915845600
-    hiddenValue:
-      x: -915845600
-      y: -915845600
-      z: 155799072
-    fakeValue: {x: 0, y: 0, z: 0}
-    inited: 1
-  cryptoVector3_10:
-    cryptoKey: -1867003158
-    hiddenValue:
-      x: -775435542
-      y: -797455638
-      z: -789067030
-    fakeValue: {x: 0, y: 0, z: 0}
     inited: 1
 --- !u!114 &3155
 MonoBehaviour:

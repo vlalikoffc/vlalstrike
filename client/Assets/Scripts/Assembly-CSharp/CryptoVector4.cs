@@ -45,10 +45,6 @@ public struct CryptoVector4 : IEquatable<CryptoVector4>
 		get
 		{
 			float num = Method00193(hiddenValue.x);
-			if (fakeValue.x != num)
-			{
-				Class007.Method00369();
-			}
 			return num;
 		}
 	}
@@ -58,10 +54,6 @@ public struct CryptoVector4 : IEquatable<CryptoVector4>
 		get
 		{
 			float num = Method00193(hiddenValue.y);
-			if (fakeValue.y != num)
-			{
-				Class007.Method00369();
-			}
 			return num;
 		}
 	}
@@ -71,10 +63,6 @@ public struct CryptoVector4 : IEquatable<CryptoVector4>
 		get
 		{
 			float num = Method00193(hiddenValue.z);
-			if (fakeValue.z != num)
-			{
-				Class007.Method00369();
-			}
 			return num;
 		}
 	}
@@ -84,10 +72,6 @@ public struct CryptoVector4 : IEquatable<CryptoVector4>
 		get
 		{
 			float num = Method00193(hiddenValue.w);
-			if (fakeValue.z != num)
-			{
-				Class007.Method00369();
-			}
 			return num;
 		}
 	}
@@ -125,10 +109,6 @@ public struct CryptoVector4 : IEquatable<CryptoVector4>
 			inited = true;
 		}
 		Vector4 vector = Method00081(hiddenValue);
-		if (fakeValue != vector)
-		{
-			Class007.Method00369();
-		}
 		return vector;
 	}
 
@@ -242,10 +222,6 @@ public struct CryptoVector4 : IEquatable<CryptoVector4>
 			inited = false;
 		}
 		Vector4 vector = Method00081(hiddenValue);
-		if (fakeValue != vector)
-		{
-			Class007.Method00369();
-		}
 		return vector;
 	}
 

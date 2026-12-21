@@ -1,6 +1,5 @@
 using System;
 using System.Text;
-using CodeStage.AntiCheat.ObscuredTypes;
 using UnityEngine;
 
 public static class Class237
@@ -872,9 +871,23 @@ public static class Class237
 		return result;
 	}
 
+	private static string XorWithKey(string text, string key)
+	{
+		if (string.IsNullOrEmpty(text))
+			return string.Empty;
+		// при пустом ключе старый ObscuredString.Method00090 брал встроенную константу
+		if (string.IsNullOrEmpty(key))
+			key = "4441";
+		int keyLength = key.Length;
+		char[] chars = new char[text.Length];
+		for (int i = 0; i < text.Length; i++)
+			chars[i] = (char)(text[i] ^ key[i % keyLength]);
+		return new string(chars);
+	}
+
 	internal static string Method04760(string text1272)
 	{
-		text1272 = ObscuredString.Method00090(text1272, text183);
+		text1272 = XorWithKey(text1272, text183);
 		text1272 = Convert.ToBase64String(Encoding.UTF8.GetBytes(text1272));
 		return text1272;
 	}
@@ -1094,7 +1107,7 @@ public static class Class237
 			return string.Empty;
 		}
 		string text2045 = Encoding.UTF8.GetString(array2, 0, array2.Length);
-		string result = ObscuredString.Method00090(text2045, text183);
+		string result = XorWithKey(text2045, text183);
 		if (array.Length == 3)
 		{
 			if (text2 != Method04771(text + Method04772()))

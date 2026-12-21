@@ -29,14 +29,6 @@ public struct CryptoFloatFast : IFormattable, IEquatable<CryptoFloatFast>
 		return Method00170().ToString(text357);
 	}
 
-	public void Method00176()
-	{
-		if (defaultValue - (hiddenValue - (float)randomValue) >= MonoBehaviour403.float001)
-		{
-			MonoBehaviour178.Method00934("Wv8XO78Vjg==");
-		}
-	}
-
 	public bool Equals(CryptoFloatFast cryptoFloatFast16)
 	{
 		return Method00170() == cryptoFloatFast16.Method00170();
@@ -147,14 +139,6 @@ public struct CryptoFloatFast : IFormattable, IEquatable<CryptoFloatFast>
 	public string Method00117()
 	{
 		return Method00170().ToString();
-	}
-
-	public void Method00179()
-	{
-		if (defaultValue - (hiddenValue - (float)randomValue) >= MonoBehaviour403.float001)
-		{
-			MonoBehaviour178.Method00934("Controller Error 23");
-		}
 	}
 
 	public string Method00089(IFormatProvider iFormatProvider39)

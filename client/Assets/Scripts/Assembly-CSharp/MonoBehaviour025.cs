@@ -206,8 +206,6 @@ public class MonoBehaviour025 : MonoBehaviour
 
 	private TimerData timerData2;
 
-	private byte byteValue5;
-
 	public static MonoBehaviour025 monoBehaviour025_3;
 
 	[CompilerGenerated]
@@ -436,26 +434,6 @@ public class MonoBehaviour025 : MonoBehaviour
 		}
 	}
 
-	private void Method00835()
-	{
-		if (Mathf.Abs(monoBehaviour041_1.Method05069().localPosition.x) > MonoBehaviour403.float15 || Mathf.Abs(monoBehaviour041_1.Method05069().localPosition.y) > MonoBehaviour403.float15 || Mathf.Abs(monoBehaviour041_1.Method05069().localPosition.z) > MonoBehaviour403.float15)
-		{
-			byteValue5++;
-			if (byteValue5 >= MonoBehaviour403.int3)
-			{
-				MonoBehaviour178.Method00934("Camera Error");
-			}
-		}
-		else if (byteValue5 > 0)
-		{
-			byteValue5--;
-		}
-		if (camera4.nearClipPlane != MonoBehaviour403.float001)
-		{
-			MonoBehaviour178.Method00934("Camera Error");
-		}
-	}
-
 	public void Method00836(bool flag724)
 	{
 		flag62 = flag724;
@@ -576,52 +554,6 @@ public class MonoBehaviour025 : MonoBehaviour
 		cryptoInt3_1 = CryptoInt3.Method00074(Mathf.Clamp(CryptoInt3.Method00074(cryptoInt3_1), MonoBehaviour403.int0, CryptoInt3.Method00074(cryptoInt3_2)));
 		MonoBehaviour148.Method00847(CryptoInt3.Method00074(cryptoInt3_1));
 		monoBehaviour383_2.Method00847((byte)number1172);
-	}
-
-	private void Method00848()
-	{
-		if (flag54)
-		{
-			return;
-		}
-		if (Method00866().slopeLimit != MonoBehaviour403.float45)
-		{
-			MonoBehaviour178.Method00934("Controller Error 1");
-		}
-		if (Method00866().stepOffset != MonoBehaviour403.float03)
-		{
-			MonoBehaviour178.Method00934("Controller Error 2");
-		}
-		if (Method00866().center.x != (float)MonoBehaviour403.int0 && Method00866().center.y != MonoBehaviour403.float0745 && Method00866().center.z != (float)MonoBehaviour403.int0)
-		{
-			MonoBehaviour178.Method00934("Controller Error 3");
-		}
-		if (Method00866().radius != MonoBehaviour403.float0375)
-		{
-			MonoBehaviour178.Method00934("Controller Error 4");
-		}
-		if (Method00866().height != MonoBehaviour403.float149)
-		{
-			MonoBehaviour178.Method00934("Controller Error 5");
-		}
-		if (Method00866().isGrounded)
-		{
-			if (Physics.CheckSphere(transform11.position, Method00866().radius, -1749041173))
-			{
-				if (byteValue5 > 0)
-				{
-					byteValue5--;
-				}
-			}
-			else
-			{
-				byteValue5 += (byte)MonoBehaviour403.int3;
-			}
-		}
-		if (byteValue5 >= MonoBehaviour403.int9)
-		{
-			MonoBehaviour178.Method00934("Controller Error 6");
-		}
 	}
 
 	private void OnEnable()
@@ -1050,8 +982,6 @@ public class MonoBehaviour025 : MonoBehaviour
 		Method00847(CryptoInt3.Method00074(cryptoInt3_1));
 		MonoBehaviour005.Method00372("OnSettings", Method00827);
 		Method00827();
-		nTimer2.In(MonoBehaviour403.int2, true, Method00848);
-		nTimer2.In(MonoBehaviour403.int1, true, Method00835);
 		nTimer2.In(MonoBehaviour403.int2, true, Method00169);
 	}
 

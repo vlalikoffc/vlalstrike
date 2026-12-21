@@ -58,7 +58,6 @@ public struct CryptoInt2 : IFormattable, IEquatable<CryptoInt2>
 		}
 		if (Class007.Method00370(fakeValue ^ cryptoKey) != hiddenValue || cryptoKey == 0)
 		{
-			Class007.Method00369();
 			return 0;
 		}
 		return fakeValue;
@@ -79,7 +78,6 @@ public struct CryptoInt2 : IFormattable, IEquatable<CryptoInt2>
 		}
 		if (Class007.Method00370(fakeValue ^ cryptoKey) != hiddenValue || cryptoKey == 0)
 		{
-			Class007.Method00369();
 			return 1;
 		}
 		return fakeValue;

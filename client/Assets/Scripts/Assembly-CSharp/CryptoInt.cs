@@ -153,10 +153,6 @@ public struct CryptoInt : IFormattable, IEquatable<CryptoInt>
 			inited = true;
 		}
 		int num = hiddenValue ^ cryptoKey;
-		if ((Class007.flag14 && fakeValue != num) || cryptoKey == 0)
-		{
-			Class007.Method00369();
-		}
 		return num;
 	}
 }

@@ -105,10 +105,6 @@ public struct CryptoFloat : IFormattable, IEquatable<CryptoFloat>
 			inited = true;
 		}
 		float num = Method00081(hiddenValue);
-		if (Class007.flag14 && fakeValue != num)
-		{
-			Class007.Method00369();
-		}
 		return num;
 	}
 

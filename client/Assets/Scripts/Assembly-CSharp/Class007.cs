@@ -18,8 +18,6 @@ public static class Class007
 
 	private static int number19;
 
-	private static Action callback5;
-
 	public static int NumberProp2
 	{
 		get
@@ -46,19 +44,6 @@ public static class Class007
 			number19 = Method00371(1, 10);
 		}
 		return number19;
-	}
-
-	public static void Method00368(Action callback265)
-	{
-		callback5 = callback265;
-	}
-
-	public static void Method00369()
-	{
-		if (callback5 != null)
-		{
-			callback5();
-		}
 	}
 
 	public static string Method00370(int number1089)

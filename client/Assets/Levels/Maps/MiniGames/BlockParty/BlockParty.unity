@@ -1517,7 +1517,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1057}
   - component: {fileID: 2935}
-  - component: {fileID: 3046}
   - component: {fileID: 3025}
   - component: {fileID: 3033}
   - component: {fileID: 3027}
@@ -6189,7 +6188,6 @@ GameObject:
   - component: {fileID: 1310}
   - component: {fileID: 2539}
   - component: {fileID: 3318}
-  - component: {fileID: 3319}
   m_Layer: 0
   m_Name: Dead Trigger
   m_TagString: Untagged
@@ -67243,18 +67241,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95789f65a5fd315ee461d2e4f3e40ed8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &3046
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 88}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a5d434ab8406f5155d2e2d0d7b9b2a3e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &3047
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -78867,34 +78853,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   flag128: 1
---- !u!114 &3319
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 344}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aeca0bf5809749e45c094d9cbb8183b4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  cryptoVector3_9:
-    cryptoKey: 1286730094
-    hiddenValue:
-      x: 1286730094
-      y: 1286730094
-      z: 1286730094
-    fakeValue: {x: 0, y: 0, z: 0}
-    inited: 1
-  cryptoVector3_10:
-    cryptoKey: 26965118
-    hiddenValue:
-      x: 1112765566
-      y: 1094415486
-      z: 1112765566
-    fakeValue: {x: 0, y: 0, z: 0}
-    inited: 1
 --- !u!114 &3320
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -55,10 +55,6 @@ public struct CryptoVector3 : IEquatable<CryptoVector3>
 		get
 		{
 			float num = Method00193(hiddenValue.x);
-			if (Class007.flag14 && fakeValue.x != num)
-			{
-				Class007.Method00369();
-			}
 			return num;
 		}
 		set
@@ -76,10 +72,6 @@ public struct CryptoVector3 : IEquatable<CryptoVector3>
 		get
 		{
 			float num = Method00193(hiddenValue.y);
-			if (Class007.flag14 && fakeValue.y != num)
-			{
-				Class007.Method00369();
-			}
 			return num;
 		}
 		set
@@ -97,10 +89,6 @@ public struct CryptoVector3 : IEquatable<CryptoVector3>
 		get
 		{
 			float num = Method00193(hiddenValue.z);
-			if (Class007.flag14 && fakeValue.z != num)
-			{
-				Class007.Method00369();
-			}
 			return num;
 		}
 		set
@@ -207,10 +195,6 @@ public struct CryptoVector3 : IEquatable<CryptoVector3>
 			inited = true;
 		}
 		Vector3 vector = Method00081(hiddenValue);
-		if (Class007.flag14 && fakeValue != vector)
-		{
-			Class007.Method00369();
-		}
 		return vector;
 	}
 

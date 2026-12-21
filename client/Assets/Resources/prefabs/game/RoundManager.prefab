@@ -9,7 +9,6 @@ GameObject:
   m_Component:
   - 4: {fileID: 434916}
   - 114: {fileID: 11491709}
-  - 114: {fileID: 11454360}
   - 114: {fileID: 11484583}
   - 114: {fileID: 11425385}
   - 114: {fileID: 11405055}
@@ -642,17 +641,6 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   enum017_1: 0
---- !u!114 &11454360
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_PrefabParentObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 147589}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a5d434ab8406f5155d2e2d0d7b9b2a3e, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
 --- !u!114 &11484583
 MonoBehaviour:
   m_ObjectHideFlags: 0

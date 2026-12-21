@@ -409,11 +409,6 @@ public class MonoBehaviour226 : MonoBehaviour270
 		base.Awake();
 		Method00866().center = new Vector3(MonoBehaviour403.float0, Method00866().height * MonoBehaviour403.float05, MonoBehaviour403.float0);
 		Method00866().radius = MonoBehaviour403.float0375;
-		if (Physics.gravity.y != MonoBehaviour403.gravity)
-		{
-			MonoBehaviour178.Method00934("Error Gravity");
-		}
-		TimerManager.In(MonoBehaviour403.int5, -MonoBehaviour403.int1, MonoBehaviour403.int5, Method00179);
 	}
 
 	protected override void OnEnable()
@@ -637,23 +632,6 @@ public class MonoBehaviour226 : MonoBehaviour270
 			vector3_92.y = cryptoFloatFast7.Method00170();
 			vector3_90.y = Method05069().position.y;
 		}
-	}
-
-	private void Method00179()
-	{
-		cryptoFloatFast1.Method00179();
-		cryptoFloatFast2.Method00179();
-		cryptoFloatFast3.Method00179();
-		cryptoFloatFast4.Method00179();
-		cryptoFloatFast5.Method00179();
-		cryptoFloatFast6.Method00179();
-		cryptoFloatFast9.Method00179();
-		cryptoFloatFast10.Method00179();
-		cryptoFloatFast11.Method00179();
-		cryptoFloatFast12.Method00179();
-		cryptoFloatFast13.Method00179();
-		cryptoFloatFast14.Method00179();
-		cryptoFloatFast15.Method00179();
 	}
 
 	public virtual void Method01728(Vector3 vector3_309, float number2062)

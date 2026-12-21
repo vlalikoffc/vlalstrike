@@ -41,10 +41,6 @@ public struct CryptoString : IEquatable<CryptoString>
 			array[i] = (byte)(hiddenValue[i] ^ cryptoKey[i % cryptoKey.Length]);
 		}
 		string text = Method00133(array);
-		if (Class007.flag14 && !string.IsNullOrEmpty(fakeValue) && fakeValue != text)
-		{
-			Class007.Method00369();
-		}
 		return text;
 	}
 
