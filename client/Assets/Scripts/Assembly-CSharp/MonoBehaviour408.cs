@@ -1175,21 +1175,24 @@ public class MonoBehaviour408 : MonoBehaviour
 					raycastHit10.transform.GetComponent<MonoBehaviour079>().Method02168(camera26.transform.forward * number880);
 					continue;
 				}
-				if (transform131.CompareTag("DamageObject"))
+				MonoBehaviour150 tutorialTarget = raycastHit10.transform.GetComponent<MonoBehaviour150>();
+				MonoBehaviour325 rangeTarget = raycastHit10.transform.GetComponent<MonoBehaviour325>();
+				if (tutorialTarget != null || rangeTarget != null)
 				{
 					struct016_2 = Struct016.Method00607(CryptoInt.Method00074(playerWeaponData10.BodyDamage), MonoBehaviour309.Method01085().transform11.position, MonoBehaviour309.Method01085().enum092_2, CryptoInt.Method00074(playerWeaponData10.ID), CryptoInt.Method00074(playerWeaponData10.Skin), Class033.Method01085().Method00620(), false);
-					MonoBehaviour150 tutorialTarget = raycastHit10.transform.GetComponent<MonoBehaviour150>();
 					if (tutorialTarget != null)
 					{
 						tutorialTarget.Method00419(struct016_2);
-						continue;
 					}
-					MonoBehaviour325 rangeTarget = raycastHit10.transform.GetComponent<MonoBehaviour325>();
-					if (rangeTarget != null)
+					else
 					{
 						rangeTarget.Method00419(struct016_2);
-						continue;
 					}
+					continue;
+				}
+				if (transform131.CompareTag("DamageObject"))
+				{
+					struct016_2 = Struct016.Method00607(CryptoInt.Method00074(playerWeaponData10.BodyDamage), MonoBehaviour309.Method01085().transform11.position, MonoBehaviour309.Method01085().enum092_2, CryptoInt.Method00074(playerWeaponData10.ID), CryptoInt.Method00074(playerWeaponData10.Skin), Class033.Method01085().Method00620(), false);
 					raycastHit10.transform.SendMessage("Method00419", struct016_2, SendMessageOptions.DontRequireReceiver);
 					continue;
 				}

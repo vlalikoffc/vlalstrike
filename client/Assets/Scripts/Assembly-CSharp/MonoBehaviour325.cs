@@ -84,7 +84,13 @@ public class MonoBehaviour325 : MonoBehaviour
 		{
 			struct016_65.flag197 = true;
 		}
-		struct016_65.number290 = MonoBehaviour096.Method02514(enum001_2, struct016_65.number291);
+		int incomingDamage = struct016_65.number290;
+		int computedDamage = MonoBehaviour096.Method02514(enum001_2, struct016_65.number291);
+		struct016_65.number290 = computedDamage;
+		if (computedDamage <= 0)
+		{
+			struct016_65.number290 = incomingDamage;
+		}
 		if (monoBehaviour351_1.Method01027())
 		{
 			MonoBehaviour182.Method03849();

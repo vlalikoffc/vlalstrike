@@ -46,9 +46,31 @@ public class MonoBehaviour150 : MonoBehaviour
 
 	public void Method00419(Struct016 struct016_32)
 	{
-		if (flag222)
+		if (!flag222)
 		{
-			value28.Invoke();
+			return;
+		}
+		value28.Invoke();
+		if (!flag222)
+		{
+			return;
+		}
+		MonoBehaviour123 tutorial = UnityEngine.Object.FindObjectOfType<MonoBehaviour123>();
+		if (tutorial == null)
+		{
+			return;
+		}
+		if (tutorial.monoBehaviour150_1 == this)
+		{
+			tutorial.DeactivedTarget(1);
+		}
+		else if (tutorial.monoBehaviour150_2 == this)
+		{
+			tutorial.DeactivedTarget(2);
+		}
+		else if (tutorial.monoBehaviour150_3 == this)
+		{
+			tutorial.DeactivedTarget(3);
 		}
 	}
 
