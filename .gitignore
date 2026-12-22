@@ -42,3 +42,8 @@ build/
 *.log
 *.exit
 client/crash-*.dmp
+
+# VLBS server project files (the root ignores *.sln / *.csproj by default)
+!server/Vlbs.sln
+!server/src/Vlbs.Server/Vlbs.Server.csproj
+!server/src/Vlbs.Tests/Vlbs.Tests.csproj

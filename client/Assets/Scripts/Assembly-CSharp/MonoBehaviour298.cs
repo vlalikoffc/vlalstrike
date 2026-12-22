@@ -186,16 +186,7 @@ public class MonoBehaviour298 : MonoBehaviour
 		{
 			return;
 		}
-		TimerManager.In(0.5f, () =>
-		{
-			MonoBehaviour299.Method05405(CryptoString.Method00074(cryptoString3), () =>
-			{
-				Method05391();
-			}, (string text1982) =>
-			{
-				MonoBehaviour003.Method00338(Class214.Method00607("Error") + ": " + Class214.Method00607("Your device is not found a Google Account"), "Account", Class214.Method00607("Connect"), Start, Class214.Method00607("Exit"), Method05386);
-			});
-		});
+		AuthPanel.Show();
 	}
 
 	private void Method05383()

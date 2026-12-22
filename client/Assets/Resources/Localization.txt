@@ -378,3 +378,30 @@ joined the clan,joined the clan,вступил в клан,rejoint le clan,se un
 declined the request,declined the request,отклонил запрос,a diminué la demande de,denegado el pedido,recusou o pedido,감소 요청,odrzucił żądanie
 Do you really want to leave the clan?,Do you really want to leave the clan?,Вы действительно хотите покинуть клан?,Tu veux vraiment quitter le clan?,¿De verdad quieres dejar el clan?,Queres mesmo deixar o clã?,당신은 정말 당신을 떠나고 싶족니까?,Naprawdę chcesz opuścić klan?
 Do you really want to delete the clan?,Do you really want to delete the clan?,Вы действительно хотите удалить клан?,Tu veux vraiment supprimer le clan?,¿De verdad quieres eliminar al clan?,Queres mesmo apagar o clã?,당신이 정말로 삭제하려는 부족?,Czy na pewno chcesz usunąć klan?
+auth_title_register,Create account,Регистрация,Create account,Create account,Create account,Create account,Create account
+auth_title_login,Sign in,Вход,Sign in,Sign in,Sign in,Sign in,Sign in
+auth_login,Login,Логин,Login,Login,Login,Login,Login
+auth_password,Password,Пароль,Password,Password,Password,Password,Password
+auth_repeat,Repeat password,Повтор пароля,Repeat password,Repeat password,Repeat password,Repeat password,Repeat password
+auth_register,Register,Зарегистрироваться,Register,Register,Register,Register,Register
+auth_sign_in,Sign in,Войти,Sign in,Sign in,Sign in,Sign in,Sign in
+auth_have_account,I already have an account,У меня уже есть аккаунт,I already have an account,I already have an account,I already have an account,I already have an account,I already have an account
+auth_connecting,Connecting to server...,Подключение к серверу...,Connecting to server...,Connecting to server...,Connecting to server...,Connecting to server...,Connecting to server...
+auth_registering,Creating account...,Создание аккаунта...,Creating account...,Creating account...,Creating account...,Creating account...,Creating account...
+auth_logging_in,Signing in...,Вход...,Signing in...,Signing in...,Signing in...,Signing in...,Signing in...
+auth_error_login_format,Login: 3-16 letters digits _ -,Логин: 3-16 букв цифр _ -,Login: 3-16 letters digits _ -,Login: 3-16 letters digits _ -,Login: 3-16 letters digits _ -,Login: 3-16 letters digits _ -,Login: 3-16 letters digits _ -
+auth_error_password_format,Password: 6-64 characters,Пароль: от 6 до 64 символов,Password: 6-64 characters,Password: 6-64 characters,Password: 6-64 characters,Password: 6-64 characters,Password: 6-64 characters
+auth_error_password_mismatch,Passwords do not match,Пароли не совпадают,Passwords do not match,Passwords do not match,Passwords do not match,Passwords do not match,Passwords do not match
+auth_error_login_taken,This login is already taken,Этот логин уже занят,This login is already taken,This login is already taken,This login is already taken,This login is already taken,This login is already taken
+auth_error_bad_credentials,Wrong login or password,Неверный логин или пароль,Wrong login or password,Wrong login or password,Wrong login or password,Wrong login or password,Wrong login or password
+auth_error_session_expired,Session expired - sign in again,Сессия истекла — войдите снова,Session expired - sign in again,Session expired - sign in again,Session expired - sign in again,Session expired - sign in again,Session expired - sign in again
+auth_error_rate_limited,Too many attempts - wait a bit,Слишком много попыток — подождите,Too many attempts - wait a bit,Too many attempts - wait a bit,Too many attempts - wait a bit,Too many attempts - wait a bit,Too many attempts - wait a bit
+auth_error_bad_version,Server version mismatch,Несовместимая версия сервера,Server version mismatch,Server version mismatch,Server version mismatch,Server version mismatch,Server version mismatch
+auth_error_server_not_found,Server not found in local network,Сервер не найден в локальной сети,Server not found in local network,Server not found in local network,Server not found in local network,Server not found in local network,Server not found in local network
+auth_error_timeout,Server not responding,Сервер не отвечает,Server not responding,Server not responding,Server not responding,Server not responding,Server not responding
+auth_error_disconnected,Connection lost,Соединение потеряно,Connection lost,Connection lost,Connection lost,Connection lost,Connection lost
+auth_error_server,Server error - try again,Ошибка сервера — попробуйте снова,Server error - try again,Server error - try again,Server error - try again,Server error - try again,Server error - try again
+auth_error_empty_fields,Fill in all fields,Заполните все поля,Fill in all fields,Fill in all fields,Fill in all fields,Fill in all fields,Fill in all fields
+auth_login_placeholder,Login,Логин,Login,Login,Login,Login,Login
+auth_password_placeholder,Password,Пароль,Password,Password,Password,Password,Password
+auth_repeat_placeholder,Repeat password,Повтор пароля,Repeat password,Repeat password,Repeat password,Repeat password,Repeat password

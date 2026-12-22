@@ -1,0 +1,3 @@
+<linker>
+  <assembly fullname="LiteNetLib" preserve="all"/>
+</linker>

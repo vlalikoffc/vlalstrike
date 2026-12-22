@@ -3239,29 +3239,10 @@ public class MonoBehaviour047 : MonoBehaviour
 
 	public static void Method01518(int number1363, Enum055 enum055_2, Action callback286, Action<string> callback287)
 	{
-		Class049 class049_1 = new Class049();
-		class049_1.callback29 = callback287;
-		class049_1.callback30 = callback286;
-		JsonObject jsonObject = new JsonObject();
-		jsonObject.Add("e", cryptoString1);
-		jsonObject.Add("p", MonoBehaviour299.class087_1.text49);
-		jsonObject.Add("s", monoBehaviour047_1.accountData1.Session);
-		switch (enum055_2)
+		if (callback286 != null)
 		{
-		case Enum055.Head:
-			jsonObject.Add("h", number1363);
-			break;
-		case Enum055.Body:
-			jsonObject.Add("b", number1363);
-			break;
-		case Enum055.Legs:
-			jsonObject.Add("l", number1363);
-			break;
+			callback286();
 		}
-		class049_1.number125 = UnityEngine.Random.Range(0, 9);
-		string arg = WWW.EscapeURL(Class243.Method04915(jsonObject.ToString(), CryptoString.Method00074(GameSettings.instance.Keys[class049_1.number125]), true));
-		string uriString = string.Format(CryptoString.Method00074(monoBehaviour047_1.arrayOfCryptoString1[1]), 1, arg, class049_1.number125);
-		new HTTPRequest(new Uri(uriString), class049_1.Method01433).Send();
 	}
 
 	public static int Method01519(int number1364)
@@ -3345,18 +3326,10 @@ public class MonoBehaviour047 : MonoBehaviour
 
 	public static void Method01522(int number1368, Action<string> callback288, Action<string> callback289)
 	{
-		Class051 class051_1 = new Class051();
-		class051_1.callback33 = callback289;
-		class051_1.callback34 = callback288;
-		JsonObject jsonObject = new JsonObject();
-		jsonObject.Add("c# exception:", cryptoString1);
-		jsonObject.Add(" [@]", MonoBehaviour299.class087_1.text49);
-		jsonObject.Add("c# exception:", monoBehaviour047_1.accountData1.Session);
-		jsonObject.Add("DynamicJoystick", number1368);
-		class051_1.number127 = UnityEngine.Random.Range(0, -83);
-		string arg = WWW.EscapeURL(Class243.Method04915(jsonObject.ToString(), CryptoString.Method00114(GameSettings.Method00223().Keys[class051_1.number127]), true));
-		string uriString = string.Format(CryptoString.Method00074(monoBehaviour047_1.arrayOfCryptoString1[1]), 1, arg, class051_1.number127);
-		new HTTPRequest(new Uri(uriString), class051_1.Method01449).Send();
+		if (callback288 != null)
+		{
+			callback288(string.Empty);
+		}
 	}
 
 	public static int Method01524(int number1370, int number1369)
@@ -3413,19 +3386,10 @@ public class MonoBehaviour047 : MonoBehaviour
 
 	public static void Method01527(int number1374, Action<string> callback290, Action<string> callback291)
 	{
-		Class061 class061_1 = new Class061();
-		class061_1.callback53 = callback291;
-		class061_1.callback54 = callback290;
-		JsonObject jsonObject = new JsonObject();
-		jsonObject.Add("e", cryptoString1);
-		jsonObject.Add("p", MonoBehaviour299.class087_1.text49);
-		jsonObject.Add("s", monoBehaviour047_1.accountData1.Session);
-		jsonObject.Add("f", 4);
-		jsonObject.Add("d", number1374);
-		class061_1.number137 = UnityEngine.Random.Range(0, 9);
-		string arg = WWW.EscapeURL(Class243.Method04915(jsonObject.ToString(), CryptoString.Method00074(GameSettings.instance.Keys[class061_1.number137]), true));
-		string uriString = string.Format(CryptoString.Method00074(monoBehaviour047_1.arrayOfCryptoString1[1]), 9, arg, class061_1.number137);
-		new HTTPRequest(new Uri(uriString), class061_1.Method01513).Send();
+		if (callback291 != null)
+		{
+			callback291("unavailable");
+		}
 	}
 
 	public static bool Method01528(int number1376, int number1375)
@@ -3470,18 +3434,10 @@ public class MonoBehaviour047 : MonoBehaviour
 
 	public static void Method01530(JsonObject jsonObject23, Action<string> callback292, Action<string> callback293)
 	{
-		Class052 class052_1 = new Class052();
-		class052_1.callback35 = callback293;
-		class052_1.callback36 = callback292;
-		JsonObject jsonObject = new JsonObject();
-		jsonObject.Add("name", cryptoString1);
-		jsonObject.Add(", ", MonoBehaviour299.class087_1.text49);
-		jsonObject.Add("\n", monoBehaviour047_1.accountData1.Session);
-		jsonObject.Add("Player", jsonObject23);
-		class052_1.number128 = UnityEngine.Random.Range(1, 95);
-		string arg = WWW.EscapeURL(Class243.Method04915(jsonObject.ToString(), CryptoString.Method00114(GameSettings.Method00224().Keys[class052_1.number128]), false));
-		string uriString = string.Format(CryptoString.Method00074(monoBehaviour047_1.arrayOfCryptoString1[1]), 4, arg, class052_1.number128);
-		new HTTPRequest(new Uri(uriString), class052_1.Method01451).Send();
+		if (callback292 != null)
+		{
+			callback292(string.Empty);
+		}
 	}
 
 	public static void Method01531(int number1381, int number1383, int number1382)
@@ -3523,19 +3479,10 @@ public class MonoBehaviour047 : MonoBehaviour
 
 	public static void Method01533(int number1385, Action callback294, Action<string> callback295)
 	{
-		Class058 class058_1 = new Class058();
-		class058_1.callback47 = callback295;
-		class058_1.callback48 = callback294;
-		JsonObject jsonObject = new JsonObject();
-		jsonObject.Add("e", cryptoString1);
-		jsonObject.Add("p", MonoBehaviour299.class087_1.text49);
-		jsonObject.Add("s", monoBehaviour047_1.accountData1.Session);
-		jsonObject.Add("f", 1);
-		jsonObject.Add("d", number1385);
-		int num = UnityEngine.Random.Range(0, 9);
-		string arg = WWW.EscapeURL(Class243.Method04915(jsonObject.ToString(), CryptoString.Method00074(GameSettings.instance.Keys[num]), true));
-		string uriString = string.Format(CryptoString.Method00074(monoBehaviour047_1.arrayOfCryptoString1[1]), 9, arg, num);
-		new HTTPRequest(new Uri(uriString), class058_1.Method01497).Send();
+		if (callback294 != null)
+		{
+			callback294();
+		}
 	}
 
 	public static void Method00385()
@@ -3569,24 +3516,9 @@ public class MonoBehaviour047 : MonoBehaviour
 
 	public static void Method00006(Action callback297, Action callback296)
 	{
-		Class054 class054_1 = new Class054();
-		class054_1.callback39 = callback297;
-		class054_1.callback40 = callback296;
-		JsonObject jsonObject = Class317.Method06044(monoBehaviour047_1.accountData1);
-		JsonObject jsonObject2 = Class317.Method06046(monoBehaviour047_1.accountData1);
-		if (jsonObject.Length != 0 || jsonObject2.Length != 0)
+		if (callback297 != null)
 		{
-			JsonObject jsonObject3 = new JsonObject();
-			jsonObject3.Add("s", monoBehaviour047_1.accountData1.Session);
-			jsonObject3.Add("e", cryptoString1);
-			jsonObject3.Add("p", MonoBehaviour299.class087_1.text49);
-			jsonObject3.Add("m", jsonObject);
-			jsonObject3.Add("w", jsonObject2);
-			int num = UnityEngine.Random.Range(0, 9);
-			string arg = WWW.EscapeURL(Class243.Method04915(jsonObject3.ToString(), CryptoString.Method00074(GameSettings.instance.Keys[num]), true));
-			string uriString = string.Format(CryptoString.Method00074(monoBehaviour047_1.arrayOfCryptoString1[0]), 405, arg, num);
-			MonoBehaviour003.Method00330(true, Class214.Method00607(Class243.Method04914("fOgSNrgQj4EmP50xLJJR8Q==")) + Class243.Method04914("Ab9S"));
-			new HTTPRequest(new Uri(uriString), class054_1.Method01468).Send();
+			callback297();
 		}
 	}
 
@@ -3636,19 +3568,11 @@ public class MonoBehaviour047 : MonoBehaviour
 
 	public static void Method01537(string text616, Action<bool> callback299, Action<string> callback300)
 	{
-		Class044 class044_1 = new Class044();
-		class044_1.callback19 = callback300;
-		class044_1.callback20 = callback299;
 		cryptoString1 = CryptoString.Method00074(text616);
-		JsonObject jsonObject = new JsonObject();
-		jsonObject.Add("i", MonoBehaviour154.Method03420());
-		jsonObject.Add("e", cryptoString1);
-		jsonObject.Add("p", MonoBehaviour299.class087_1.text49);
-		jsonObject.Add("v", Class001.Method00239());
-		class044_1.number121 = UnityEngine.Random.Range(0, 9);
-		string arg = WWW.EscapeURL(Class243.Method04915(jsonObject.ToString(), CryptoString.Method00074(GameSettings.instance.Keys[class044_1.number121]), true));
-		string uriString = string.Format(CryptoString.Method00074(monoBehaviour047_1.arrayOfCryptoString1[0]), 401, arg, class044_1.number121);
-		new HTTPRequest(new Uri(uriString), class044_1.Method01401).Send();
+		if (callback299 != null)
+		{
+			callback299(true);
+		}
 	}
 
 	public static int Method01538(Enum055 enum055_4)
@@ -3678,24 +3602,10 @@ public class MonoBehaviour047 : MonoBehaviour
 
 	public static void Method01540(int[] arrayOfNumber32, Action callback303, Action<string> callback304)
 	{
-		Class060 class060_1 = new Class060();
-		class060_1.callback51 = callback304;
-		class060_1.callback52 = callback303;
-		class060_1.jsonObject9 = new JsonObject();
-		class060_1.jsonObject9.Add("e", cryptoString1);
-		class060_1.jsonObject9.Add("p", MonoBehaviour299.class087_1.text49);
-		class060_1.jsonObject9.Add("s", monoBehaviour047_1.accountData1.Session);
-		class060_1.jsonObject9.Add("f", 3);
-		JsonArray jsonArray = new JsonArray();
-		for (int i = 0; i < arrayOfNumber32.Length; i++)
+		if (callback303 != null)
 		{
-			jsonArray.Add(arrayOfNumber32[i].ToString());
+			callback303();
 		}
-		class060_1.jsonObject9.Add("d", jsonArray);
-		int num = UnityEngine.Random.Range(0, 9);
-		string arg = WWW.EscapeURL(Class243.Method04915(class060_1.jsonObject9.ToString(), CryptoString.Method00074(GameSettings.instance.Keys[num]), true));
-		string uriString = string.Format(CryptoString.Method00074(monoBehaviour047_1.arrayOfCryptoString1[1]), 9, arg, num);
-		new HTTPRequest(new Uri(uriString), class060_1.Method01505).Send();
 	}
 
 	public static int[] Method01541()
@@ -3710,33 +3620,26 @@ public class MonoBehaviour047 : MonoBehaviour
 
 	public static void Method01542(JsonObject jsonObject24, Action<string> callback305, Action<string> callback306)
 	{
-		Class048 class048_1 = new Class048();
-		class048_1.callback28 = callback306;
-		JsonObject jsonObject = new JsonObject();
-		jsonObject.Add("e", cryptoString1);
-		jsonObject.Add("p", MonoBehaviour299.class087_1.text49);
-		jsonObject.Add("d", jsonObject24);
-		jsonObject.Add("s", monoBehaviour047_1.accountData1.Session);
-		class048_1.number124 = UnityEngine.Random.Range(0, 6);
-		string arg = WWW.EscapeURL(Class243.Method04915(jsonObject.ToString(), CryptoString.Method00074(GameSettings.instance.Keys[class048_1.number124]), true));
-		string uriString = string.Format(CryptoString.Method00074(monoBehaviour047_1.arrayOfCryptoString1[0]), 404, arg, class048_1.number124);
-		new HTTPRequest(new Uri(uriString), class048_1.Method01421).Send();
+		if (callback306 != null)
+		{
+			callback306("unavailable");
+		}
 	}
 
 	public static void Method01543(string text617, Action<string> callback307, Action<string> callback308)
 	{
-		Class047 class047_1 = new Class047();
-		class047_1.callback26 = callback308;
-		class047_1.callback27 = callback307;
-		JsonObject jsonObject = new JsonObject();
-		jsonObject.Add("s", monoBehaviour047_1.accountData1.Session);
-		jsonObject.Add("n", text617);
-		jsonObject.Add("e", cryptoString1);
-		jsonObject.Add("p", MonoBehaviour299.class087_1.text49);
-		class047_1.number123 = UnityEngine.Random.Range(0, 9);
-		string arg = WWW.EscapeURL(Class243.Method04915(jsonObject.ToString(), CryptoString.Method00074(GameSettings.instance.Keys[class047_1.number123]), true));
-		string uriString = string.Format(CryptoString.Method00074(monoBehaviour047_1.arrayOfCryptoString1[0]), 403, arg, class047_1.number123);
-		new HTTPRequest(new Uri(uriString), class047_1.Method01417).Send();
+		if (monoBehaviour047_1 != null)
+		{
+			if (monoBehaviour047_1.accountData1 == null)
+			{
+				monoBehaviour047_1.accountData1 = new AccountData();
+			}
+			monoBehaviour047_1.accountData1.AccountName = CryptoString.Method00074(text617);
+		}
+		if (callback307 != null)
+		{
+			callback307(text617);
+		}
 	}
 
 	public static void Method01544(Enum104 enum104_11, int number1393)
@@ -3762,18 +3665,10 @@ public class MonoBehaviour047 : MonoBehaviour
 
 	public static void Method01545(JsonObject jsonObject25, Action<string> callback309, Action<string> callback310)
 	{
-		Class052 class052_2 = new Class052();
-		class052_2.callback35 = callback310;
-		class052_2.callback36 = callback309;
-		JsonObject jsonObject = new JsonObject();
-		jsonObject.Add("e", cryptoString1);
-		jsonObject.Add("p", MonoBehaviour299.class087_1.text49);
-		jsonObject.Add("s", monoBehaviour047_1.accountData1.Session);
-		jsonObject.Add("d", jsonObject25);
-		class052_2.number128 = UnityEngine.Random.Range(0, 9);
-		string arg = WWW.EscapeURL(Class243.Method04915(jsonObject.ToString(), CryptoString.Method00074(GameSettings.instance.Keys[class052_2.number128]), true));
-		string uriString = string.Format(CryptoString.Method00074(monoBehaviour047_1.arrayOfCryptoString1[1]), 6, arg, class052_2.number128);
-		new HTTPRequest(new Uri(uriString), class052_2.Method01457).Send();
+		if (callback309 != null)
+		{
+			callback309(string.Empty);
+		}
 	}
 
 	public static int Method01546()
@@ -3809,19 +3704,10 @@ public class MonoBehaviour047 : MonoBehaviour
 
 	public static void Method01548(int number1395, Action<string> callback311, Action<string> callback312)
 	{
-		Class050 class050_1 = new Class050();
-		class050_1.callback31 = callback312;
-		class050_1.callback32 = callback311;
-		JsonObject jsonObject = new JsonObject();
-		jsonObject.Add("e", cryptoString1);
-		jsonObject.Add("p", MonoBehaviour299.class087_1.text49);
-		jsonObject.Add("s", monoBehaviour047_1.accountData1.Session);
-		jsonObject.Add("i", number1395);
-		jsonObject.Add("l", Method01572());
-		class050_1.number126 = UnityEngine.Random.Range(0, 9);
-		string arg = WWW.EscapeURL(Class243.Method04915(jsonObject.ToString(), CryptoString.Method00074(GameSettings.instance.Keys[class050_1.number126]), true));
-		string uriString = string.Format(CryptoString.Method00074(monoBehaviour047_1.arrayOfCryptoString1[1]), 4, arg, class050_1.number126);
-		new HTTPRequest(new Uri(uriString), class050_1.Method01441).Send();
+		if (callback311 != null)
+		{
+			callback311(string.Empty);
+		}
 	}
 
 	public static void Method01549(int number1397, int number1396)
@@ -3870,23 +3756,10 @@ public class MonoBehaviour047 : MonoBehaviour
 
 	public static void Method01551(int number1398, int number1400, int number1399, Action callback313, Action<string> callback314)
 	{
-		Class056 class056_1 = new Class056();
-		class056_1.callback43 = callback314;
-		class056_1.number133 = number1398;
-		class056_1.number134 = number1400;
-		class056_1.number135 = number1399;
-		class056_1.callback44 = callback313;
-		JsonObject jsonObject = new JsonObject();
-		jsonObject.Add("e", cryptoString1);
-		jsonObject.Add("p", MonoBehaviour299.class087_1.text49);
-		jsonObject.Add("s", monoBehaviour047_1.accountData1.Session);
-		jsonObject.Add("w", class056_1.number133.ToString(Class243.Method04914("a6M=")));
-		jsonObject.Add("k", class056_1.number134.ToString(Class243.Method04914("a6M=")));
-		jsonObject.Add("o", class056_1.number135.ToString(Class243.Method04914("a6M=")));
-		int num = UnityEngine.Random.Range(0, 9);
-		string arg = WWW.EscapeURL(Class243.Method04915(jsonObject.ToString(), CryptoString.Method00074(GameSettings.instance.Keys[num]), true));
-		string uriString = string.Format(CryptoString.Method00074(monoBehaviour047_1.arrayOfCryptoString1[1]), 3, arg, num);
-		new HTTPRequest(new Uri(uriString), class056_1.Method01482).Send();
+		if (callback313 != null)
+		{
+			callback313();
+		}
 	}
 
 	private static void Method01552(string text618)
@@ -3963,25 +3836,10 @@ public class MonoBehaviour047 : MonoBehaviour
 
 	public static void Method01558(int number1405, int number1407, int number1404, int number1406, Action callback315, Action<string> callback316)
 	{
-		Class055 class055_1 = new Class055();
-		class055_1.callback41 = callback316;
-		class055_1.number129 = number1404;
-		class055_1.number130 = number1405;
-		class055_1.number131 = number1407;
-		class055_1.number132 = number1406;
-		class055_1.callback42 = callback315;
-		JsonObject jsonObject = new JsonObject();
-		jsonObject.Add("e", cryptoString1);
-		jsonObject.Add("p", MonoBehaviour299.class087_1.text49);
-		jsonObject.Add("s", monoBehaviour047_1.accountData1.Session);
-		jsonObject.Add("w", class055_1.number130.ToString(Class243.Method04914("a6M=")));
-		jsonObject.Add("k", class055_1.number131.ToString(Class243.Method04914("a6M=")));
-		jsonObject.Add("t", class055_1.number129.ToString(Class243.Method04914("a6M=")));
-		jsonObject.Add("o", class055_1.number132.ToString(Class243.Method04914("a6M=")));
-		int num = UnityEngine.Random.Range(0, 9);
-		string arg = WWW.EscapeURL(Class243.Method04915(jsonObject.ToString(), CryptoString.Method00074(GameSettings.instance.Keys[num]), true));
-		string uriString = string.Format(CryptoString.Method00074(monoBehaviour047_1.arrayOfCryptoString1[1]), 2, arg, num);
-		new HTTPRequest(new Uri(uriString), class055_1.Method01470).Send();
+		if (callback315 != null)
+		{
+			callback315();
+		}
 	}
 
 	private static void Method01551(int number1408)
@@ -4008,25 +3866,10 @@ public class MonoBehaviour047 : MonoBehaviour
 
 	public static void Method01559(int number1410, int number1412, int number1409, int number1411, Action callback317, Action<string> callback318)
 	{
-		Class055 class055_2 = new Class055();
-		class055_2.callback41 = callback318;
-		class055_2.number129 = number1409;
-		class055_2.number130 = number1410;
-		class055_2.number131 = number1412;
-		class055_2.number132 = number1411;
-		class055_2.callback42 = callback317;
-		JsonObject jsonObject = new JsonObject();
-		jsonObject.Add("Q/geGLEBkoBhNpc=", cryptoString1);
-		jsonObject.Add("reportError", MonoBehaviour299.class087_1.text49);
-		jsonObject.Add("c# exception:", monoBehaviour047_1.accountData1.Session);
-		jsonObject.Add("y", class055_2.number130.ToString(Class243.Method04914("setCollectInstalledApps")));
-		jsonObject.Add("__add", class055_2.number131.ToString(Class243.Method04914(")*")));
-		jsonObject.Add("UpdateTimer", class055_2.number129.ToString(Class243.Method04914("Target Root object cannot be the same object that has Envelop Content. Make it a sibling instead.")));
-		jsonObject.Add("CrosshairColor", class055_2.number132.ToString(Class243.Method04914("UpdateScore")));
-		int num = UnityEngine.Random.Range(1, -11);
-		string arg = WWW.EscapeURL(Class243.Method04915(jsonObject.ToString(), CryptoString.Method00114(GameSettings.Method00222().Keys[num]), false));
-		string uriString = string.Format(CryptoString.Method00074(monoBehaviour047_1.arrayOfCryptoString1[1]), 2, arg, num);
-		new HTTPRequest(new Uri(uriString), class055_2.Method01474).Send();
+		if (callback317 != null)
+		{
+			callback317();
+		}
 	}
 
 	public static int Method01560()
@@ -4083,18 +3926,10 @@ public class MonoBehaviour047 : MonoBehaviour
 
 	public static void Method01563(int number1417, Action callback321, Action<string> callback322)
 	{
-		Class057 class057_1 = new Class057();
-		class057_1.callback45 = callback322;
-		class057_1.callback46 = callback321;
-		JsonObject jsonObject = new JsonObject();
-		jsonObject.Add("e", cryptoString1);
-		jsonObject.Add("p", MonoBehaviour299.class087_1.text49);
-		jsonObject.Add("s", monoBehaviour047_1.accountData1.Session);
-		jsonObject.Add("w", number1417);
-		class057_1.number136 = UnityEngine.Random.Range(0, 9);
-		string arg = WWW.EscapeURL(Class243.Method04915(jsonObject.ToString(), CryptoString.Method00074(GameSettings.instance.Keys[class057_1.number136]), true));
-		string uriString = string.Format(CryptoString.Method00074(monoBehaviour047_1.arrayOfCryptoString1[1]), 8, arg, class057_1.number136);
-		new HTTPRequest(new Uri(uriString), class057_1.Method01491).Send();
+		if (callback321 != null)
+		{
+			callback321();
+		}
 	}
 
 	public static void Method01564(int number1419, int number1418)
@@ -4124,18 +3959,10 @@ public class MonoBehaviour047 : MonoBehaviour
 
 	public static void Method01567(int number1420, Action<string> callback323, Action<string> callback324)
 	{
-		Class051 class051_2 = new Class051();
-		class051_2.callback33 = callback324;
-		class051_2.callback34 = callback323;
-		JsonObject jsonObject = new JsonObject();
-		jsonObject.Add("e", cryptoString1);
-		jsonObject.Add("p", MonoBehaviour299.class087_1.text49);
-		jsonObject.Add("s", monoBehaviour047_1.accountData1.Session);
-		jsonObject.Add("i", number1420);
-		class051_2.number127 = UnityEngine.Random.Range(0, 9);
-		string arg = WWW.EscapeURL(Class243.Method04915(jsonObject.ToString(), CryptoString.Method00074(GameSettings.instance.Keys[class051_2.number127]), true));
-		string uriString = string.Format(CryptoString.Method00074(monoBehaviour047_1.arrayOfCryptoString1[1]), 5, arg, class051_2.number127);
-		new HTTPRequest(new Uri(uriString), class051_2.Method01448).Send();
+		if (callback323 != null)
+		{
+			callback323(string.Empty);
+		}
 	}
 
 	public static void Method01568(int number1421)
@@ -4186,19 +4013,10 @@ public class MonoBehaviour047 : MonoBehaviour
 
 	public static void Method01571(Enum005 enum005_3, Action callback325, Action<string> callback326)
 	{
-		Class053 class053_1 = new Class053();
-		class053_1.callback37 = callback326;
-		class053_1.enum005_1 = enum005_3;
-		class053_1.callback38 = callback325;
-		JsonObject jsonObject = new JsonObject();
-		jsonObject.Add("e", cryptoString1);
-		jsonObject.Add("p", MonoBehaviour299.class087_1.text49);
-		jsonObject.Add("s", monoBehaviour047_1.accountData1.Session);
-		jsonObject.Add("c", (int)class053_1.enum005_1);
-		int num = UnityEngine.Random.Range(0, 9);
-		string arg = WWW.EscapeURL(Class243.Method04915(jsonObject.ToString(), CryptoString.Method00074(GameSettings.instance.Keys[num]), true));
-		string uriString = string.Format(CryptoString.Method00074(monoBehaviour047_1.arrayOfCryptoString1[1]), 7, arg, num);
-		new HTTPRequest(new Uri(uriString), class053_1.Method01461).Send();
+		if (callback325 != null)
+		{
+			callback325();
+		}
 	}
 
 	private void Awake()
@@ -4233,21 +4051,9 @@ public class MonoBehaviour047 : MonoBehaviour
 
 	public static void Method01574(int number1424, Action callback327, Action<string> callback328)
 	{
-		Class059 class059_1 = new Class059();
-		class059_1.callback49 = callback328;
-		class059_1.callback50 = callback327;
-		JsonObject jsonObject = new JsonObject();
-		jsonObject.Add("e", cryptoString1);
-		jsonObject.Add("p", MonoBehaviour299.class087_1.text49);
-		jsonObject.Add("s", monoBehaviour047_1.accountData1.Session);
-		jsonObject.Add("f", 2);
-		JsonArray jsonArray = new JsonArray();
-		jsonArray.Add(number1424.ToString());
-		jsonArray.Add(monoBehaviour047_1.accountData1.ID.ToString());
-		jsonObject.Add("d", jsonArray);
-		int num = UnityEngine.Random.Range(0, 9);
-		string arg = WWW.EscapeURL(Class243.Method04915(jsonObject.ToString(), CryptoString.Method00074(GameSettings.instance.Keys[num]), true));
-		string uriString = string.Format(CryptoString.Method00074(monoBehaviour047_1.arrayOfCryptoString1[1]), 9, arg, num);
-		new HTTPRequest(new Uri(uriString), class059_1.Method01502).Send();
+		if (callback327 != null)
+		{
+			callback327();
+		}
 	}
 }
