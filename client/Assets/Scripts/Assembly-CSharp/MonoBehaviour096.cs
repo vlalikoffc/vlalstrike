@@ -47,7 +47,12 @@ public class MonoBehaviour096 : MonoBehaviour
 		{
 			return Method02514(enum001_4, Method00499(number1572));
 		}
-		return Method02514(enum001_4, CryptoInt.Method00074(playerWeaponData.FaceDamage), CryptoInt.Method00074(playerWeaponData.BodyDamage), CryptoInt.Method00074(playerWeaponData.HandDamage), CryptoInt.Method00074(playerWeaponData.LegDamage));
+		int damage = Method02514(enum001_4, CryptoInt.Method00074(playerWeaponData.FaceDamage), CryptoInt.Method00074(playerWeaponData.BodyDamage), CryptoInt.Method00074(playerWeaponData.HandDamage), CryptoInt.Method00074(playerWeaponData.LegDamage));
+		if (damage > 0)
+		{
+			return damage;
+		}
+		return Method02514(enum001_4, Method00499(number1572));
 	}
 
 	public static void Method00385()

@@ -78,7 +78,7 @@ public class MonoBehaviour325 : MonoBehaviour
 		}
 	}
 
-	private void Method00419(Struct016 struct016_65)
+	public void Method00419(Struct016 struct016_65)
 	{
 		if (enum001_2 == Enum001.Face)
 		{

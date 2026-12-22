@@ -44,7 +44,7 @@ public class MonoBehaviour150 : MonoBehaviour
 		base.transform.DOLocalRotate(endValue, number332);
 	}
 
-	private void Method00419(Struct016 struct016_32)
+	public void Method00419(Struct016 struct016_32)
 	{
 		if (flag222)
 		{
