@@ -1,6 +1,6 @@
 using System;
-using System.IO;
 using Microsoft.Data.Sqlite;
+using Vlbs.Server.Catalog;
 using Vlbs.Server.Security;
 
 namespace Vlbs.Server.Storage
@@ -11,20 +11,32 @@ namespace Vlbs.Server.Storage
 
         private const string SelectAccountColumns = @"
 SELECT a.id, a.login, a.display_name, a.money, a.gold, a.xp, a.level,
-       a.kills, a.deaths, a.headshots, a.play_time
+       a.kills, a.deaths, a.headshots, a.play_time,
+       a.revision, a.starter_granted, a.last_name_change_at, a.last_seen_at, a.social_revision
 FROM accounts a";
 
         private readonly string _connectionString;
+        private readonly StarterLoadout _starter;
+        private readonly int _startMoney;
+        private readonly int _startGold;
 
-        public AccountStore(string databasePath)
+        public string DatabasePath { get; }
+
+        public AccountStore(string databasePath, StarterLoadout starter = null, int startMoney = 999999, int startGold = 999999)
         {
-            string fullPath = Path.GetFullPath(databasePath);
-            string directory = Path.GetDirectoryName(fullPath);
-            if (!string.IsNullOrEmpty(directory))
+            if (startMoney < 0)
             {
-                Directory.CreateDirectory(directory);
+                throw new ArgumentOutOfRangeException(nameof(startMoney));
             }
-            _connectionString = "Data Source=" + fullPath + ";Foreign Keys=True;Default Timeout=5";
+            if (startGold < 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(startGold));
+            }
+            DatabasePath = databasePath;
+            _connectionString = SqliteDatabase.BuildConnectionString(databasePath);
+            _starter = starter ?? StarterDefaults.Create();
+            _startMoney = startMoney;
+            _startGold = startGold;
         }
 
         public void Initialize()
@@ -66,33 +78,46 @@ CREATE INDEX IF NOT EXISTS ix_sessions_account ON sessions(account_id);
 CREATE INDEX IF NOT EXISTS ix_sessions_expires ON sessions(expires_at);
 ";
             command.ExecuteNonQuery();
+            Migrations.Apply(connection);
         }
 
         public Account CreateAccount(string login, string loginLower, string displayName, PasswordHash password, DateTimeOffset now)
         {
             using SqliteConnection connection = Open();
-            using SqliteCommand command = connection.CreateCommand();
-            command.CommandText = @"
-INSERT INTO accounts (login, login_lower, display_name, password_salt, password_hash, password_iterations, created_at)
-VALUES ($login, $loginLower, $displayName, $salt, $hash, $iterations, $createdAt);";
-            command.Parameters.AddWithValue("$login", login);
-            command.Parameters.AddWithValue("$loginLower", loginLower);
-            command.Parameters.AddWithValue("$displayName", displayName);
-            command.Parameters.AddWithValue("$salt", Convert.ToBase64String(password.Salt));
-            command.Parameters.AddWithValue("$hash", Convert.ToBase64String(password.Hash));
-            command.Parameters.AddWithValue("$iterations", password.Iterations);
-            command.Parameters.AddWithValue("$createdAt", now.ToUnixTimeSeconds());
-            try
+            using SqliteTransaction transaction = connection.BeginTransaction(deferred: false);
+            using (SqliteCommand command = connection.CreateCommand())
             {
-                command.ExecuteNonQuery();
+                command.Transaction = transaction;
+                command.CommandText = @"
+INSERT INTO accounts (login, login_lower, display_name, password_salt, password_hash, password_iterations, money, gold, created_at)
+VALUES ($login, $loginLower, $displayName, $salt, $hash, $iterations, $money, $gold, $createdAt);";
+                command.Parameters.AddWithValue("$login", login);
+                command.Parameters.AddWithValue("$loginLower", loginLower);
+                command.Parameters.AddWithValue("$displayName", displayName);
+                command.Parameters.AddWithValue("$salt", Convert.ToBase64String(password.Salt));
+                command.Parameters.AddWithValue("$hash", Convert.ToBase64String(password.Hash));
+                command.Parameters.AddWithValue("$iterations", password.Iterations);
+                command.Parameters.AddWithValue("$money", _startMoney);
+                command.Parameters.AddWithValue("$gold", _startGold);
+                command.Parameters.AddWithValue("$createdAt", now.ToUnixTimeSeconds());
+                try
+                {
+                    command.ExecuteNonQuery();
+                }
+                catch (SqliteException exception) when (exception.SqliteErrorCode == SqliteConstraintError)
+                {
+                    return null;
+                }
             }
-            catch (SqliteException exception) when (exception.SqliteErrorCode == SqliteConstraintError)
+            long id;
+            using (SqliteCommand idCommand = connection.CreateCommand())
             {
-                return null;
+                idCommand.Transaction = transaction;
+                idCommand.CommandText = "SELECT last_insert_rowid();";
+                id = (long)idCommand.ExecuteScalar();
             }
-            using SqliteCommand idCommand = connection.CreateCommand();
-            idCommand.CommandText = "SELECT last_insert_rowid();";
-            long id = (long)idCommand.ExecuteScalar();
+            InventoryStore.GrantStarterSet(connection, transaction, id, _starter);
+            transaction.Commit();
             return GetById(connection, id);
         }
 
@@ -102,6 +127,7 @@ VALUES ($login, $loginLower, $displayName, $salt, $hash, $iterations, $createdAt
             using SqliteCommand command = connection.CreateCommand();
             command.CommandText = @"
 SELECT id, login, display_name, money, gold, xp, level, kills, deaths, headshots, play_time,
+       revision, starter_granted, last_name_change_at, last_seen_at, social_revision,
        password_salt, password_hash, password_iterations
 FROM accounts
 WHERE login_lower = $loginLower";
@@ -116,9 +142,9 @@ WHERE login_lower = $loginLower";
                 Account = ReadAccount(reader),
                 Password = new PasswordHash
                 {
-                    Salt = Convert.FromBase64String(reader.GetString(11)),
-                    Hash = Convert.FromBase64String(reader.GetString(12)),
-                    Iterations = reader.GetInt32(13)
+                    Salt = Convert.FromBase64String(reader.GetString(16)),
+                    Hash = Convert.FromBase64String(reader.GetString(17)),
+                    Iterations = reader.GetInt32(18)
                 }
             };
         }
@@ -150,7 +176,8 @@ VALUES ($tokenHash, $accountId, $createdAt, $expiresAt, $lastSeenAt);";
             using SqliteCommand command = connection.CreateCommand();
             command.CommandText = @"
 SELECT a.id, a.login, a.display_name, a.money, a.gold, a.xp, a.level,
-       a.kills, a.deaths, a.headshots, a.play_time
+       a.kills, a.deaths, a.headshots, a.play_time,
+       a.revision, a.starter_granted, a.last_name_change_at, a.last_seen_at, a.social_revision
 FROM sessions s
 JOIN accounts a ON a.id = s.account_id
 WHERE s.token_hash = $tokenHash AND s.expires_at > $now";
@@ -179,11 +206,51 @@ WHERE s.token_hash = $tokenHash AND s.expires_at > $now";
             command.ExecuteNonQuery();
         }
 
+        public void UpdateLastSeenAt(long accountId, DateTimeOffset now)
+        {
+            using SqliteConnection connection = Open();
+            using SqliteCommand command = connection.CreateCommand();
+            command.CommandText = "UPDATE accounts SET last_seen_at = $now WHERE id = $accountId";
+            command.Parameters.AddWithValue("$now", now.ToUnixTimeMilliseconds());
+            command.Parameters.AddWithValue("$accountId", accountId);
+            command.ExecuteNonQuery();
+        }
+
+        public string GetClanTag(long accountId)
+        {
+            using SqliteConnection connection = Open();
+            using SqliteCommand command = connection.CreateCommand();
+            command.CommandText = @"
+SELECT c.tag FROM clan_members m
+JOIN clans c ON c.id = m.clan_id
+WHERE m.account_id = $accountId";
+            command.Parameters.AddWithValue("$accountId", accountId);
+            object value = command.ExecuteScalar();
+            return value == null || value == DBNull.Value ? string.Empty : Convert.ToString(value);
+        }
+
+        public int[] GetFriendIds(long accountId)
+        {
+            using SqliteConnection connection = Open();
+            using SqliteCommand command = connection.CreateCommand();
+            command.CommandText = @"
+SELECT CASE WHEN account_id = $accountId THEN friend_id ELSE account_id END AS friend_id
+FROM account_friends
+WHERE account_id = $accountId OR friend_id = $accountId
+ORDER BY friend_id";
+            command.Parameters.AddWithValue("$accountId", accountId);
+            using SqliteDataReader reader = command.ExecuteReader();
+            System.Collections.Generic.List<int> ids = new System.Collections.Generic.List<int>();
+            while (reader.Read())
+            {
+                ids.Add(checked((int)reader.GetInt64(0)));
+            }
+            return ids.ToArray();
+        }
+
         private SqliteConnection Open()
         {
-            SqliteConnection connection = new SqliteConnection(_connectionString);
-            connection.Open();
-            return connection;
+            return SqliteDatabase.Open(_connectionString);
         }
 
         private static Account GetById(SqliteConnection connection, long id)
@@ -209,7 +276,12 @@ WHERE s.token_hash = $tokenHash AND s.expires_at > $now";
                 Kills = reader.GetInt32(7),
                 Deaths = reader.GetInt32(8),
                 Headshots = reader.GetInt32(9),
-                PlayTime = reader.GetInt64(10)
+                PlayTime = reader.GetInt64(10),
+                Revision = reader.GetInt64(11),
+                StarterGranted = reader.GetInt64(12) != 0,
+                LastNameChangeAt = reader.GetInt64(13),
+                LastSeenAt = reader.GetInt64(14),
+                SocialRevision = reader.GetInt64(15)
             };
         }
     }

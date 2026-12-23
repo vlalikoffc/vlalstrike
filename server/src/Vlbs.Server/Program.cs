@@ -29,9 +29,16 @@ namespace Vlbs.Server
                 return 2;
             }
 
-            AccountStore store = new AccountStore(options.DatabasePath);
+            AccountStore store = new AccountStore(options.DatabasePath, null, options.StartMoney, options.StartGold);
             store.Initialize();
             store.DeleteExpiredSessions(DateTimeOffset.UtcNow);
+
+            InventoryStore inventory = new InventoryStore(
+                options.DatabasePath,
+                log: message => Console.WriteLine("[vlbs] " + message));
+            int backfilled = inventory.BackfillExisting(options.StartMoney, options.StartGold);
+            int purgedReceipts = inventory.PurgeReceipts(DateTimeOffset.UtcNow.AddHours(-24).ToUnixTimeSeconds());
+            Console.WriteLine("[vlbs] backfilled accounts: " + backfilled + ", purged receipts: " + purgedReceipts);
 
             AuthService auth = new AuthService(store, new PasswordHasher(), () => DateTimeOffset.UtcNow);
             using VlbsServer server = new VlbsServer(options, auth, log: message => Console.WriteLine("[vlbs] " + message));

@@ -144,7 +144,7 @@ namespace Vlbs.Tests
             client.Send(VlbsPacketType.AuthRegister, new VlbsAuthRegister { Login = "abc", Password = "123456" });
             Assert.Equal(VlbsErrorCode.BadProtocol, client.Expect(VlbsPacketType.Error).As<VlbsError>().Code);
 
-            client.Send(VlbsPacketType.Hello, new VlbsHello { ClientVersion = 2, ClientId = "old", Nonce = 1 });
+            client.Send(VlbsPacketType.Hello, new VlbsHello { ClientVersion = 1, ClientId = "old", Nonce = 1 });
             Assert.Equal(VlbsErrorCode.BadVersion, client.Expect(VlbsPacketType.Error).As<VlbsError>().Code);
 
             client.Send(VlbsPacketType.Hello, new VlbsHello { ClientVersion = VlbsConstants.ProtocolVersion, ClientId = "ok", Nonce = 1 });

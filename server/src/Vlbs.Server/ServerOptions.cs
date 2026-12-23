@@ -11,6 +11,8 @@ namespace Vlbs.Server
         public string ServerName { get; set; } = VlbsConstants.DefaultServerName;
         public int MaxPlayers { get; set; } = VlbsConstants.DefaultMaxPlayers;
         public int TickDelayMs { get; set; } = 5;
+        public int StartMoney { get; set; } = 999999;
+        public int StartGold { get; set; } = 999999;
 
         public static ServerOptions Parse(string[] args)
         {
@@ -37,6 +39,14 @@ namespace Vlbs.Server
                 else if (arg == "--max-players")
                 {
                     options.MaxPlayers = ParseInt(ReadValue(args, ref i, arg), arg);
+                }
+                else if (arg == "--start-money")
+                {
+                    options.StartMoney = ParseInt(ReadValue(args, ref i, arg), arg);
+                }
+                else if (arg == "--start-gold")
+                {
+                    options.StartGold = ParseInt(ReadValue(args, ref i, arg), arg);
                 }
                 else
                 {
@@ -69,10 +79,19 @@ namespace Vlbs.Server
             {
                 throw new ArgumentException("Tick delay must be in range 1..1000 ms");
             }
+            if (StartMoney < 0)
+            {
+                throw new ArgumentException("Start money must be 0 or greater");
+            }
+            if (StartGold < 0)
+            {
+                throw new ArgumentException("Start gold must be 0 or greater");
+            }
         }
 
         public static string Usage =>
-            "Usage: Vlbs.Server [--port 14883] [--db data/vlbs.db] [--name \"VLBS Server\"] [--max-players 64]";
+            "Usage: Vlbs.Server [--port 14883] [--db data/vlbs.db] [--name \"VLBS Server\"] [--max-players 64]"
+            + " [--start-money 999999] [--start-gold 999999]";
 
         private static string ReadValue(string[] args, ref int index, string option)
         {

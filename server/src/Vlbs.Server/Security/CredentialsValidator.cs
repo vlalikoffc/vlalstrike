@@ -43,15 +43,28 @@ namespace Vlbs.Server.Security
             return true;
         }
 
+        public const int MinDisplayNameLength = 2;
+
         public static bool IsValidDisplayName(string displayName)
         {
-            if (string.IsNullOrEmpty(displayName) || displayName.Length > VlbsConstants.MaxDisplayNameLength)
+            if (displayName == null)
             {
                 return false;
             }
-            for (int i = 0; i < displayName.Length; i++)
+            string trimmed = displayName.Trim();
+            if (trimmed.Length < MinDisplayNameLength || trimmed.Length > VlbsConstants.MaxDisplayNameLength)
             {
-                if (char.IsControl(displayName[i]))
+                return false;
+            }
+            for (int i = 0; i < trimmed.Length; i++)
+            {
+                char c = trimmed[i];
+                if (char.IsControl(c))
+                {
+                    return false;
+                }
+                // Двоеточие ломает формат чата «Имя: текст», скобки — разметку NGUI.
+                if (c == ':' || c == '[' || c == ']' || c == '<' || c == '>')
                 {
                     return false;
                 }

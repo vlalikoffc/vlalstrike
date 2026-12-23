@@ -15,6 +15,11 @@ namespace Vlbs.Server.Storage
         public int Deaths { get; set; }
         public int Headshots { get; set; }
         public long PlayTime { get; set; }
+        public long Revision { get; set; }
+        public bool StarterGranted { get; set; }
+        public long LastNameChangeAt { get; set; }
+        public long LastSeenAt { get; set; }
+        public long SocialRevision { get; set; }
     }
 
     public sealed class AccountCredentials

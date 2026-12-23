@@ -3,7 +3,7 @@ namespace Vlbs.Protocol
     public static class VlbsConstants
     {
         public const int DefaultPort = 14883;
-        public const byte ProtocolVersion = 1;
+        public const byte ProtocolVersion = 2;
         public const string AppVersion = "6.1.4";
         public const string ConnectionKey = "VLBS";
 
@@ -21,5 +21,16 @@ namespace Vlbs.Protocol
         public const int HeartbeatIntervalMs = 5000;
         public const int DefaultMaxPlayers = 64;
         public const string DefaultServerName = "VLBS Server";
+
+        public const int MaxProfileWeapons = 128;
+        public const int MaxOwnedSkins = 1024;
+        public const int MaxFireStats = 1024;
+        public const int MaxWeaponStickers = 1024;
+        public const int MaxStickerSlots = 16;
+        public const int MaxStickerCounts = 64;
+        public const int MaxPlayerSkins = 64;
+        public const int MaxProfileFriends = 64;
+        public const int MaxSocialEntries = 64;
+        public const int MaxChatHistory = 100;
     }
 }

@@ -18,6 +18,17 @@ namespace Vlbs.Protocol
                 case VlbsPacketType.AuthResult: return VlbsMessages.EncodeAuthResult((VlbsAuthResult)message);
                 case VlbsPacketType.Ping: return VlbsMessages.EncodePing((VlbsPing)message);
                 case VlbsPacketType.Pong: return VlbsMessages.EncodePong((VlbsPong)message);
+                case VlbsPacketType.MenuRequest: return VlbsMenuMessages.EncodeRequest((VlbsMenuRequest)message);
+                case VlbsPacketType.MenuResponse: return VlbsMenuMessages.EncodeResponse((VlbsMenuResponse)message);
+                case VlbsPacketType.ProfileSync: return VlbsMenuMessages.EncodeProfileSync((VlbsProfileSync)message);
+                case VlbsPacketType.SocialRequest: return VlbsSocialMessages.EncodeRequest((VlbsSocialRequest)message);
+                case VlbsPacketType.SocialResponse: return VlbsSocialMessages.EncodeResponse((VlbsSocialResponse)message);
+                case VlbsPacketType.SocialSync: return VlbsSocialMessages.EncodeSync((VlbsSocialSync)message);
+                case VlbsPacketType.ChatSend: return VlbsChatMessages.EncodeSend((VlbsChatSend)message);
+                case VlbsPacketType.ChatResult: return VlbsChatMessages.EncodeResult((VlbsChatResult)message);
+                case VlbsPacketType.ChatHistory: return VlbsChatMessages.EncodeHistory((VlbsChatHistory)message);
+                case VlbsPacketType.ChatHistoryResult: return VlbsChatMessages.EncodeHistoryResult((VlbsChatHistoryResult)message);
+                case VlbsPacketType.ChatPush: return VlbsChatMessages.EncodePush((VlbsChatPush)message);
                 case VlbsPacketType.Error: return VlbsMessages.EncodeError((VlbsError)message);
                 default: throw new VlbsProtocolException("Unsupported packet type " + type);
             }
@@ -37,6 +48,17 @@ namespace Vlbs.Protocol
                 case VlbsPacketType.AuthResult: return VlbsMessages.ParseAuthResult(payload);
                 case VlbsPacketType.Ping: return VlbsMessages.ParsePing(payload);
                 case VlbsPacketType.Pong: return VlbsMessages.ParsePong(payload);
+                case VlbsPacketType.MenuRequest: return VlbsMenuMessages.ParseRequest(payload);
+                case VlbsPacketType.MenuResponse: return VlbsMenuMessages.ParseResponse(payload);
+                case VlbsPacketType.ProfileSync: return VlbsMenuMessages.ParseProfileSync(payload);
+                case VlbsPacketType.SocialRequest: return VlbsSocialMessages.ParseRequest(payload);
+                case VlbsPacketType.SocialResponse: return VlbsSocialMessages.ParseResponse(payload);
+                case VlbsPacketType.SocialSync: return VlbsSocialMessages.ParseSync(payload);
+                case VlbsPacketType.ChatSend: return VlbsChatMessages.ParseSend(payload);
+                case VlbsPacketType.ChatResult: return VlbsChatMessages.ParseResult(payload);
+                case VlbsPacketType.ChatHistory: return VlbsChatMessages.ParseHistory(payload);
+                case VlbsPacketType.ChatHistoryResult: return VlbsChatMessages.ParseHistoryResult(payload);
+                case VlbsPacketType.ChatPush: return VlbsChatMessages.ParsePush(payload);
                 case VlbsPacketType.Error: return VlbsMessages.ParseError(payload);
                 default: throw new VlbsProtocolException("Unsupported packet type " + type);
             }

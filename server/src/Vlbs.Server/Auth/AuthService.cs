@@ -1,5 +1,6 @@
 using System;
 using Vlbs.Protocol;
+using Vlbs.Server.Menu;
 using Vlbs.Server.Security;
 using Vlbs.Server.Storage;
 
@@ -8,17 +9,20 @@ namespace Vlbs.Server.Auth
     public sealed class AuthService
     {
         private readonly AccountStore _store;
+        private readonly InventoryStore _inventory;
         private readonly PasswordHasher _hasher;
         private readonly Func<DateTimeOffset> _clock;
 
-        public AuthService(AccountStore store, PasswordHasher hasher, Func<DateTimeOffset> clock)
+        public AuthService(AccountStore store, PasswordHasher hasher, Func<DateTimeOffset> clock,
+            InventoryStore inventory = null)
         {
             _store = store;
             _hasher = hasher;
             _clock = clock;
+            _inventory = inventory ?? new InventoryStore(store.DatabasePath);
         }
 
-        public AuthOutcome Register(string login, string password, string displayName)
+        public AuthOutcome Register(string login, string password, string displayName, ulong sessionId = 0)
         {
             if (!CredentialsValidator.IsValidLogin(login))
             {
@@ -46,10 +50,11 @@ namespace Vlbs.Server.Auth
             {
                 return AuthOutcome.Fail(VlbsErrorCode.LoginTaken);
             }
-            return IssueSession(account, now);
+            _store.UpdateLastSeenAt(account.Id, now);
+            return IssueSession(account, now, sessionId);
         }
 
-        public AuthOutcome Login(string login, string password)
+        public AuthOutcome Login(string login, string password, ulong sessionId = 0)
         {
             if (!CredentialsValidator.IsValidLogin(login) || !CredentialsValidator.IsValidPassword(password))
             {
@@ -64,10 +69,12 @@ namespace Vlbs.Server.Auth
             {
                 return AuthOutcome.Fail(VlbsErrorCode.BadCredentials);
             }
-            return IssueSession(credentials.Account, _clock());
+            DateTimeOffset now = _clock();
+            _store.UpdateLastSeenAt(credentials.Account.Id, now);
+            return IssueSession(credentials.Account, now, sessionId);
         }
 
-        public AuthOutcome Resume(string token)
+        public AuthOutcome Resume(string token, ulong sessionId = 0)
         {
             if (string.IsNullOrEmpty(token))
             {
@@ -81,15 +88,27 @@ namespace Vlbs.Server.Auth
                 return AuthOutcome.Fail(VlbsErrorCode.SessionExpired);
             }
             _store.TouchSession(tokenHash, now);
-            return AuthOutcome.Success(token, ToProfile(account));
+            _store.UpdateLastSeenAt(account.Id, now);
+            return AuthOutcome.Success(token, BuildProfile(account, sessionId));
         }
 
-        private AuthOutcome IssueSession(Account account, DateTimeOffset now)
+        private AuthOutcome IssueSession(Account account, DateTimeOffset now, ulong sessionId)
         {
             string token = TokenGenerator.GenerateToken();
             DateTimeOffset expiresAt = now.AddDays(VlbsConstants.SessionLifetimeDays);
             _store.CreateSession(account.Id, TokenGenerator.HashToken(token), now, expiresAt);
-            return AuthOutcome.Success(token, ToProfile(account));
+            return AuthOutcome.Success(token, BuildProfile(account, sessionId));
+        }
+
+        private VlbsProfile BuildProfile(Account account, ulong sessionId)
+        {
+            MenuState state = _inventory.LoadState(account.Id);
+            return ProfileBuilder.Build(
+                account,
+                state,
+                _store.GetClanTag(account.Id),
+                _store.GetFriendIds(account.Id),
+                sessionId);
         }
 
         private static string ResolveDisplayName(string displayName, string login)
@@ -100,24 +119,6 @@ namespace Vlbs.Server.Auth
             }
             string trimmed = displayName.Trim();
             return trimmed.Length == 0 ? login : trimmed;
-        }
-
-        private static VlbsProfile ToProfile(Account account)
-        {
-            return new VlbsProfile
-            {
-                AccountId = account.Id,
-                Login = account.Login,
-                DisplayName = account.DisplayName,
-                Money = account.Money,
-                Gold = account.Gold,
-                Xp = account.Xp,
-                Level = account.Level,
-                Kills = account.Kills,
-                Deaths = account.Deaths,
-                Headshots = account.Headshots,
-                PlayTime = account.PlayTime
-            };
         }
     }
 }

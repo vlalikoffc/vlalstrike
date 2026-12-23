@@ -165,17 +165,7 @@ namespace Vlbs.Protocol
             writer.WriteBool(message.Ok);
             writer.WriteByte((byte)message.ErrorCode);
             writer.WriteString(message.Token ?? string.Empty);
-            writer.WriteInt64(profile.AccountId);
-            writer.WriteString(profile.Login ?? string.Empty);
-            writer.WriteString(profile.DisplayName ?? string.Empty);
-            writer.WriteInt64(profile.Money);
-            writer.WriteInt64(profile.Gold);
-            writer.WriteInt64(profile.Xp);
-            writer.WriteInt32(profile.Level);
-            writer.WriteInt32(profile.Kills);
-            writer.WriteInt32(profile.Deaths);
-            writer.WriteInt32(profile.Headshots);
-            writer.WriteInt64(profile.PlayTime);
+            VlbsProfileCodec.Write(writer, profile);
             return writer.ToArray();
         }
 
@@ -187,20 +177,7 @@ namespace Vlbs.Protocol
                 Ok = reader.ReadBool(),
                 ErrorCode = (VlbsErrorCode)reader.ReadByte(),
                 Token = reader.ReadString(),
-                Profile = new VlbsProfile
-                {
-                    AccountId = reader.ReadInt64(),
-                    Login = reader.ReadString(),
-                    DisplayName = reader.ReadString(),
-                    Money = reader.ReadInt64(),
-                    Gold = reader.ReadInt64(),
-                    Xp = reader.ReadInt64(),
-                    Level = reader.ReadInt32(),
-                    Kills = reader.ReadInt32(),
-                    Deaths = reader.ReadInt32(),
-                    Headshots = reader.ReadInt32(),
-                    PlayTime = reader.ReadInt64()
-                }
+                Profile = VlbsProfileCodec.Read(reader)
             };
             reader.EnsureEnded();
             return message;

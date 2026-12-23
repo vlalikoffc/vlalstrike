@@ -13,7 +13,7 @@ namespace Vlbs.Tests
             byte[] datagram = VlbsMessageCodec.EncodeDatagram(VlbsPacketType.Ping, new VlbsPing { Nonce = 0x0102030405060708UL }, 0x1122334455667788UL, 7);
             Assert.Equal(22 + 8, datagram.Length);
             Assert.Equal(new byte[] { 0x56, 0x4C, 0x42, 0x53 }, datagram[0..4]);
-            Assert.Equal(1, datagram[4]);
+            Assert.Equal(2, datagram[4]);
             Assert.Equal((byte)VlbsPacketType.Ping, datagram[5]);
             Assert.Equal(0, datagram[6]);
             Assert.Equal(0, datagram[7]);
@@ -86,7 +86,7 @@ namespace Vlbs.Tests
             Assert.Throws<VlbsProtocolException>(() => VlbsPacketCodec.Decode(badMagic));
 
             byte[] badVersion = (byte[])valid.Clone();
-            badVersion[4] = 2;
+            badVersion[4] = 1;
             VlbsProtocolException versionError = Assert.Throws<VlbsProtocolException>(() => VlbsPacketCodec.Decode(badVersion));
             Assert.Equal(VlbsErrorCode.BadVersion, versionError.ErrorCode);
 

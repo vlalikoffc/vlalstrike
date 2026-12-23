@@ -32,7 +32,8 @@ namespace Vlbs.Tests
             Assert.Equal(Login, outcome.Profile.Login);
             Assert.Equal("Игрок", outcome.Profile.DisplayName);
             Assert.Equal(1, outcome.Profile.Level);
-            Assert.Equal(0, outcome.Profile.Money);
+            Assert.Equal(999999, outcome.Profile.Money);
+            Assert.Equal(999999, outcome.Profile.Gold);
         }
 
         [Fact]

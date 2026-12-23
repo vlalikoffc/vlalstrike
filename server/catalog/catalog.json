@@ -1,0 +1,9708 @@
+{
+  "weapons": [
+    {
+      "id": 1,
+      "type": "Rifle",
+      "lock": false,
+      "secret": false,
+      "price": 4800,
+      "currency": 0
+    },
+    {
+      "id": 2,
+      "type": "Pistol",
+      "lock": false,
+      "secret": false,
+      "price": 3600,
+      "currency": 0
+    },
+    {
+      "id": 3,
+      "type": "Pistol",
+      "lock": false,
+      "secret": false,
+      "price": 0,
+      "currency": 0
+    },
+    {
+      "id": 4,
+      "type": "Knife",
+      "lock": false,
+      "secret": false,
+      "price": 0,
+      "currency": 0
+    },
+    {
+      "id": 5,
+      "type": "Rifle",
+      "lock": false,
+      "secret": false,
+      "price": 5200,
+      "currency": 0
+    },
+    {
+      "id": 6,
+      "type": "Pistol",
+      "lock": false,
+      "secret": false,
+      "price": 3300,
+      "currency": 0
+    },
+    {
+      "id": 7,
+      "type": "Rifle",
+      "lock": false,
+      "secret": false,
+      "price": 2400,
+      "currency": 0
+    },
+    {
+      "id": 8,
+      "type": "Rifle",
+      "lock": false,
+      "secret": false,
+      "price": 8100,
+      "currency": 0
+    },
+    {
+      "id": 9,
+      "type": "Rifle",
+      "lock": false,
+      "secret": false,
+      "price": 2600,
+      "currency": 0
+    },
+    {
+      "id": 10,
+      "type": "Knife",
+      "lock": false,
+      "secret": false,
+      "price": 75,
+      "currency": 1
+    },
+    {
+      "id": 11,
+      "type": "Knife",
+      "lock": false,
+      "secret": false,
+      "price": 50,
+      "currency": 1
+    },
+    {
+      "id": 12,
+      "type": "Rifle",
+      "lock": false,
+      "secret": false,
+      "price": 0,
+      "currency": 0
+    },
+    {
+      "id": 13,
+      "type": "Pistol",
+      "lock": false,
+      "secret": false,
+      "price": 1900,
+      "currency": 0
+    },
+    {
+      "id": 14,
+      "type": "Rifle",
+      "lock": false,
+      "secret": false,
+      "price": 3600,
+      "currency": 0
+    },
+    {
+      "id": 15,
+      "type": "Rifle",
+      "lock": false,
+      "secret": false,
+      "price": 5400,
+      "currency": 0
+    },
+    {
+      "id": 16,
+      "type": "Knife",
+      "lock": false,
+      "secret": false,
+      "price": 100,
+      "currency": 1
+    },
+    {
+      "id": 17,
+      "type": "Knife",
+      "lock": true,
+      "secret": false,
+      "price": 0,
+      "currency": 0
+    },
+    {
+      "id": 18,
+      "type": "Rifle",
+      "lock": false,
+      "secret": false,
+      "price": 4200,
+      "currency": 0
+    },
+    {
+      "id": 19,
+      "type": "Rifle",
+      "lock": false,
+      "secret": false,
+      "price": 3900,
+      "currency": 0
+    },
+    {
+      "id": 20,
+      "type": "Rifle",
+      "lock": true,
+      "secret": false,
+      "price": 200,
+      "currency": 1
+    },
+    {
+      "id": 21,
+      "type": "Pistol",
+      "lock": false,
+      "secret": false,
+      "price": 2800,
+      "currency": 0
+    },
+    {
+      "id": 22,
+      "type": "Knife",
+      "lock": false,
+      "secret": false,
+      "price": 200,
+      "currency": 1
+    },
+    {
+      "id": 23,
+      "type": "Rifle",
+      "lock": false,
+      "secret": false,
+      "price": 6800,
+      "currency": 0
+    },
+    {
+      "id": 24,
+      "type": "Rifle",
+      "lock": false,
+      "secret": false,
+      "price": 8400,
+      "currency": 0
+    },
+    {
+      "id": 25,
+      "type": "Rifle",
+      "lock": false,
+      "secret": false,
+      "price": 3600,
+      "currency": 0
+    },
+    {
+      "id": 26,
+      "type": "Rifle",
+      "lock": false,
+      "secret": false,
+      "price": 4800,
+      "currency": 0
+    },
+    {
+      "id": 27,
+      "type": "Pistol",
+      "lock": false,
+      "secret": false,
+      "price": 2800,
+      "currency": 0
+    },
+    {
+      "id": 28,
+      "type": "Rifle",
+      "lock": false,
+      "secret": false,
+      "price": 3800,
+      "currency": 0
+    },
+    {
+      "id": 29,
+      "type": "Rifle",
+      "lock": false,
+      "secret": false,
+      "price": 5500,
+      "currency": 0
+    },
+    {
+      "id": 30,
+      "type": "Rifle",
+      "lock": false,
+      "secret": false,
+      "price": 7600,
+      "currency": 0
+    },
+    {
+      "id": 31,
+      "type": "Knife",
+      "lock": false,
+      "secret": true,
+      "price": 0,
+      "currency": 0
+    },
+    {
+      "id": 32,
+      "type": "Knife",
+      "lock": false,
+      "secret": true,
+      "price": 0,
+      "currency": 0
+    },
+    {
+      "id": 33,
+      "type": "Knife",
+      "lock": false,
+      "secret": true,
+      "price": 0,
+      "currency": 0
+    },
+    {
+      "id": 34,
+      "type": "Knife",
+      "lock": false,
+      "secret": true,
+      "price": 0,
+      "currency": 0
+    },
+    {
+      "id": 35,
+      "type": "Knife",
+      "lock": false,
+      "secret": true,
+      "price": 0,
+      "currency": 0
+    },
+    {
+      "id": 36,
+      "type": "Pistol",
+      "lock": false,
+      "secret": false,
+      "price": 200,
+      "currency": 1
+    },
+    {
+      "id": 37,
+      "type": "Rifle",
+      "lock": false,
+      "secret": false,
+      "price": 200,
+      "currency": 1
+    },
+    {
+      "id": 38,
+      "type": "Rifle",
+      "lock": false,
+      "secret": false,
+      "price": 6500,
+      "currency": 0
+    },
+    {
+      "id": 39,
+      "type": "Rifle",
+      "lock": false,
+      "secret": false,
+      "price": 2600,
+      "currency": 0
+    },
+    {
+      "id": 40,
+      "type": "Knife",
+      "lock": false,
+      "secret": true,
+      "price": 0,
+      "currency": 0
+    },
+    {
+      "id": 41,
+      "type": "Rifle",
+      "lock": false,
+      "secret": false,
+      "price": 8400,
+      "currency": 0
+    },
+    {
+      "id": 42,
+      "type": "Pistol",
+      "lock": false,
+      "secret": false,
+      "price": 2800,
+      "currency": 0
+    },
+    {
+      "id": 43,
+      "type": "Knife",
+      "lock": false,
+      "secret": false,
+      "price": 125,
+      "currency": 1
+    },
+    {
+      "id": 44,
+      "type": "Knife",
+      "lock": false,
+      "secret": true,
+      "price": 0,
+      "currency": 0
+    },
+    {
+      "id": 45,
+      "type": "Knife",
+      "lock": false,
+      "secret": true,
+      "price": 0,
+      "currency": 0
+    },
+    {
+      "id": 46,
+      "type": "Knife",
+      "lock": true,
+      "secret": false,
+      "price": 0,
+      "currency": 0
+    },
+    {
+      "id": 47,
+      "type": "Knife",
+      "lock": true,
+      "secret": false,
+      "price": 0,
+      "currency": 0
+    },
+    {
+      "id": 48,
+      "type": "Knife",
+      "lock": false,
+      "secret": true,
+      "price": 0,
+      "currency": 0
+    },
+    {
+      "id": 49,
+      "type": "Pistol",
+      "lock": false,
+      "secret": false,
+      "price": 3200,
+      "currency": 0
+    },
+    {
+      "id": 50,
+      "type": "Rifle",
+      "lock": false,
+      "secret": false,
+      "price": 3500,
+      "currency": 0
+    },
+    {
+      "id": 51,
+      "type": "Knife",
+      "lock": false,
+      "secret": false,
+      "price": 200,
+      "currency": 1
+    },
+    {
+      "id": 52,
+      "type": "Rifle",
+      "lock": true,
+      "secret": false,
+      "price": 0,
+      "currency": 0
+    },
+    {
+      "id": 53,
+      "type": "Knife",
+      "lock": false,
+      "secret": true,
+      "price": 0,
+      "currency": 0
+    }
+  ],
+  "weaponSkins": [
+    {
+      "weaponId": 1,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 1,
+      "quality": 1,
+      "name": "Blue Team",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 2,
+      "quality": 2,
+      "name": "Carbonite",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 3,
+      "quality": 2,
+      "name": "Forest",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 4,
+      "quality": 3,
+      "name": "Frosted Edge",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 5,
+      "quality": 4,
+      "name": "Opressor",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 6,
+      "quality": 1,
+      "name": "Red Team",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 7,
+      "quality": 3,
+      "name": "Zeblue",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 8,
+      "quality": 2,
+      "name": "Black Steel",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 9,
+      "quality": 3,
+      "name": "Orange",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 10,
+      "quality": 3,
+      "name": "Drumcore Redux",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 11,
+      "quality": 2,
+      "name": "Marshmall",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 12,
+      "quality": 2,
+      "name": "Ice Titan",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 13,
+      "quality": 4,
+      "name": "Host",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 14,
+      "quality": 4,
+      "name": "Sands Of Time",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 15,
+      "quality": 3,
+      "name": "Real Power",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 16,
+      "quality": 4,
+      "name": "Experienced",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 17,
+      "quality": 3,
+      "name": "Three Colour",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 18,
+      "quality": 3,
+      "name": "Trexx",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 19,
+      "quality": 3,
+      "name": "Gold Sky",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 20,
+      "quality": 4,
+      "name": "Carnage",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 21,
+      "quality": 3,
+      "name": "Easy",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 22,
+      "quality": 3,
+      "name": "Bio Ware",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 23,
+      "quality": 4,
+      "name": "Breezy",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 24,
+      "quality": 4,
+      "name": "Noisy",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 25,
+      "quality": 4,
+      "name": "Shock",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 26,
+      "quality": 3,
+      "name": "P-War",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 27,
+      "quality": 4,
+      "name": "Vomissa",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 28,
+      "quality": 3,
+      "name": "Jlister",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 29,
+      "quality": 3,
+      "name": "NEO",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 30,
+      "quality": 3,
+      "name": "Wilderness",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 31,
+      "quality": 3,
+      "name": "Morrison",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 32,
+      "quality": 4,
+      "name": "Suicide",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 33,
+      "quality": 3,
+      "name": "Raft",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 34,
+      "quality": 3,
+      "name": "Continious",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 35,
+      "quality": 3,
+      "name": "Retrowave",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 36,
+      "quality": 3,
+      "name": "Suppression",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 37,
+      "quality": 4,
+      "name": "Nureal",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 38,
+      "quality": 4,
+      "name": "Cisterna",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 39,
+      "quality": 3,
+      "name": "Karamba",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 40,
+      "quality": 3,
+      "name": "Rebirth",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 41,
+      "quality": 4,
+      "name": "Veisuf",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 1,
+      "skinId": 42,
+      "quality": 4,
+      "name": "Halloween",
+      "temporaryUntil": "10.11.18"
+    },
+    {
+      "weaponId": 1,
+      "skinId": 43,
+      "quality": 4,
+      "name": "Snowman",
+      "temporaryUntil": "10.01.19"
+    },
+    {
+      "weaponId": 2,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 2,
+      "skinId": 1,
+      "quality": 3,
+      "name": "G42A",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 2,
+      "skinId": 2,
+      "quality": 4,
+      "name": "Agent",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 2,
+      "skinId": 3,
+      "quality": 4,
+      "name": "Execution",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 2,
+      "skinId": 4,
+      "quality": 3,
+      "name": "Fade",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 2,
+      "skinId": 5,
+      "quality": 2,
+      "name": "Night Fog",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 2,
+      "skinId": 6,
+      "quality": 1,
+      "name": "Sandy",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 2,
+      "skinId": 7,
+      "quality": 2,
+      "name": "Ice Titan",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 2,
+      "skinId": 8,
+      "quality": 4,
+      "name": "Sands Of Time",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 2,
+      "skinId": 9,
+      "quality": 3,
+      "name": "Darkside",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 2,
+      "skinId": 10,
+      "quality": 3,
+      "name": "Navy",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 2,
+      "skinId": 11,
+      "quality": 3,
+      "name": "Leveling",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 2,
+      "skinId": 12,
+      "quality": 3,
+      "name": "Bloody Pink",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 2,
+      "skinId": 13,
+      "quality": 3,
+      "name": "NEO",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 2,
+      "skinId": 14,
+      "quality": 2,
+      "name": "Redmag",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 2,
+      "skinId": 15,
+      "quality": 2,
+      "name": "Future",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 2,
+      "skinId": 16,
+      "quality": 3,
+      "name": "Invader",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 2,
+      "skinId": 17,
+      "quality": 3,
+      "name": "Evolution",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 2,
+      "skinId": 18,
+      "quality": 3,
+      "name": "GuSix",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 2,
+      "skinId": 19,
+      "quality": 4,
+      "name": "Chefir",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 2,
+      "skinId": 20,
+      "quality": 4,
+      "name": "EdEx",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 2,
+      "skinId": 21,
+      "quality": 3,
+      "name": "Disgusting Unicorn",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 2,
+      "skinId": 22,
+      "quality": 4,
+      "name": "EnIX",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 2,
+      "skinId": 23,
+      "quality": 4,
+      "name": "Heartburn",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 3,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 3,
+      "skinId": 1,
+      "quality": 2,
+      "name": "3-4",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 3,
+      "skinId": 2,
+      "quality": 1,
+      "name": "Baye",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 3,
+      "skinId": 3,
+      "quality": 2,
+      "name": "Blured",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 3,
+      "skinId": 4,
+      "quality": 4,
+      "name": "Galactic",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 3,
+      "skinId": 5,
+      "quality": 3,
+      "name": "Ice Cream",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 3,
+      "skinId": 6,
+      "quality": 3,
+      "name": "Infinity",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 3,
+      "skinId": 7,
+      "quality": 1,
+      "name": "Lava",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 3,
+      "skinId": 8,
+      "quality": 2,
+      "name": "Lizard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 3,
+      "skinId": 9,
+      "quality": 1,
+      "name": "Toxic",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 3,
+      "skinId": 10,
+      "quality": 4,
+      "name": "Uchi",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 3,
+      "skinId": 11,
+      "quality": 2,
+      "name": "Violet Flowers",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 3,
+      "skinId": 12,
+      "quality": 4,
+      "name": "Vomissa",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 3,
+      "skinId": 13,
+      "quality": 2,
+      "name": "Banana",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 3,
+      "skinId": 14,
+      "quality": 2,
+      "name": "Nozzle",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 3,
+      "skinId": 15,
+      "quality": 2,
+      "name": "Rose",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 3,
+      "skinId": 16,
+      "quality": 2,
+      "name": "Ice Titan",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 3,
+      "skinId": 17,
+      "quality": 4,
+      "name": "Sands Of Time",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 3,
+      "skinId": 18,
+      "quality": 3,
+      "name": "Water Elemental",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 3,
+      "skinId": 19,
+      "quality": 3,
+      "name": "Deadly Tornado",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 3,
+      "skinId": 20,
+      "quality": 3,
+      "name": "NEO",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 3,
+      "skinId": 21,
+      "quality": 3,
+      "name": "Retrowave",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 3,
+      "skinId": 22,
+      "quality": 4,
+      "name": "Heros",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 3,
+      "skinId": 23,
+      "quality": 4,
+      "name": "P-O-Y",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 3,
+      "skinId": 24,
+      "quality": 3,
+      "name": "Dragon's Dynasty",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 3,
+      "skinId": 25,
+      "quality": 4,
+      "name": "Sandeternity",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 4,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 4,
+      "skinId": 1,
+      "quality": 2,
+      "name": "Blacknife",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 4,
+      "skinId": 2,
+      "quality": 3,
+      "name": "Bright",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 4,
+      "skinId": 3,
+      "quality": 4,
+      "name": "Cyan",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 4,
+      "skinId": 4,
+      "quality": 4,
+      "name": "Fade",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 4,
+      "skinId": 5,
+      "quality": 3,
+      "name": "Gold",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 4,
+      "skinId": 6,
+      "quality": 1,
+      "name": "Ocean",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 4,
+      "skinId": 7,
+      "quality": 4,
+      "name": "Rusty",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 4,
+      "skinId": 8,
+      "quality": 2,
+      "name": "Japan Edge",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 4,
+      "skinId": 9,
+      "quality": 3,
+      "name": "Echotek",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 4,
+      "skinId": 10,
+      "quality": 2,
+      "name": "Ultraviolet",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 4,
+      "skinId": 11,
+      "quality": 3,
+      "name": "Green Dream",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 4,
+      "skinId": 12,
+      "quality": 3,
+      "name": "Booster",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 4,
+      "skinId": 13,
+      "quality": 4,
+      "name": "Sands Of Time",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 4,
+      "skinId": 14,
+      "quality": 3,
+      "name": "Nightmare",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 4,
+      "skinId": 15,
+      "quality": 3,
+      "name": "Necromor",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 4,
+      "skinId": 16,
+      "quality": 3,
+      "name": "Revenge",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 4,
+      "skinId": 17,
+      "quality": 3,
+      "name": "Elite Coloring",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 4,
+      "skinId": 18,
+      "quality": 3,
+      "name": "Wasteland",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 4,
+      "skinId": 19,
+      "quality": 4,
+      "name": "Opium",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 4,
+      "skinId": 20,
+      "quality": 4,
+      "name": "Insanity",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 4,
+      "skinId": 21,
+      "quality": 4,
+      "name": "Trexout",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 4,
+      "skinId": 22,
+      "quality": 4,
+      "name": "RexoRave",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 4,
+      "skinId": 23,
+      "quality": 2,
+      "name": "Royalblade",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 1,
+      "quality": 2,
+      "name": "A12",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 2,
+      "quality": 2,
+      "name": "Bloody Rain",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 3,
+      "quality": 3,
+      "name": "Just Red",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 4,
+      "quality": 1,
+      "name": "Poisoned",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 5,
+      "quality": 4,
+      "name": "Vomissa",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 6,
+      "quality": 3,
+      "name": "Lighting Strike",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 7,
+      "quality": 3,
+      "name": "War Fox",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 8,
+      "quality": 2,
+      "name": "Hunger",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 9,
+      "quality": 3,
+      "name": "Lime",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 10,
+      "quality": 3,
+      "name": "Evo",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 11,
+      "quality": 2,
+      "name": "Grass",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 12,
+      "quality": 4,
+      "name": "Sands Of Time",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 13,
+      "quality": 4,
+      "name": "Trooper",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 14,
+      "quality": 3,
+      "name": "Nano",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 15,
+      "quality": 3,
+      "name": "Jlister",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 16,
+      "quality": 2,
+      "name": "Avernade",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 17,
+      "quality": 3,
+      "name": "NEO",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 18,
+      "quality": 3,
+      "name": "Revenge",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 19,
+      "quality": 2,
+      "name": "Uprising",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 20,
+      "quality": 3,
+      "name": "Cybotex",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 21,
+      "quality": 3,
+      "name": "Retrowave",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 22,
+      "quality": 3,
+      "name": "Suppression",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 23,
+      "quality": 3,
+      "name": "Toxic Shark",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 24,
+      "quality": 2,
+      "name": "Falled",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 25,
+      "quality": 3,
+      "name": "B-BOSMO",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 26,
+      "quality": 3,
+      "name": "Rufter",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 27,
+      "quality": 3,
+      "name": "Maxwell",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 28,
+      "quality": 4,
+      "name": "Hamelion",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 29,
+      "quality": 3,
+      "name": "Heidegger",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 30,
+      "quality": 3,
+      "name": "BUCCANER",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 31,
+      "quality": 4,
+      "name": "Exquisite",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 5,
+      "skinId": 32,
+      "quality": 4,
+      "name": "Halloween",
+      "temporaryUntil": "10.11.18"
+    },
+    {
+      "weaponId": 5,
+      "skinId": 33,
+      "quality": 4,
+      "name": "Snowman",
+      "temporaryUntil": "10.01.19"
+    },
+    {
+      "weaponId": 6,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 6,
+      "skinId": 1,
+      "quality": 2,
+      "name": "Alien",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 6,
+      "skinId": 2,
+      "quality": 4,
+      "name": "Deep",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 6,
+      "skinId": 3,
+      "quality": 3,
+      "name": "Drago",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 6,
+      "skinId": 4,
+      "quality": 1,
+      "name": "Dream",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 6,
+      "skinId": 5,
+      "quality": 1,
+      "name": "Fake Gold",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 6,
+      "skinId": 6,
+      "quality": 3,
+      "name": "Voodoo",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 6,
+      "skinId": 7,
+      "quality": 4,
+      "name": "Bandage",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 6,
+      "skinId": 8,
+      "quality": 2,
+      "name": "Ice Titan",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 6,
+      "skinId": 9,
+      "quality": 3,
+      "name": "Unicron",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 6,
+      "skinId": 10,
+      "quality": 3,
+      "name": "Retrowave",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 6,
+      "skinId": 11,
+      "quality": 4,
+      "name": "Lazerskull",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 6,
+      "skinId": 12,
+      "quality": 4,
+      "name": "Weenklock",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 6,
+      "skinId": 13,
+      "quality": 4,
+      "name": "Rauter",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 6,
+      "skinId": 14,
+      "quality": 3,
+      "name": "Nilaziphys",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 7,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 7,
+      "skinId": 1,
+      "quality": 2,
+      "name": "Nizoro",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 7,
+      "skinId": 2,
+      "quality": 1,
+      "name": "Ghost",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 7,
+      "skinId": 3,
+      "quality": 2,
+      "name": "Red Racer",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 7,
+      "skinId": 4,
+      "quality": 3,
+      "name": "Retro",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 7,
+      "skinId": 5,
+      "quality": 3,
+      "name": "Violeta",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 7,
+      "skinId": 6,
+      "quality": 2,
+      "name": "Night Line",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 7,
+      "skinId": 7,
+      "quality": 3,
+      "name": "SkyLine",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 7,
+      "skinId": 8,
+      "quality": 4,
+      "name": "Bandage",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 7,
+      "skinId": 9,
+      "quality": 2,
+      "name": "Impuls",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 7,
+      "skinId": 10,
+      "quality": 3,
+      "name": "Revenge",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 7,
+      "skinId": 11,
+      "quality": 3,
+      "name": "Nano",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 7,
+      "skinId": 12,
+      "quality": 3,
+      "name": "Ultimate",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 7,
+      "skinId": 13,
+      "quality": 3,
+      "name": "Retrowave",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 7,
+      "skinId": 14,
+      "quality": 4,
+      "name": "Croze",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 7,
+      "skinId": 15,
+      "quality": 4,
+      "name": "EnIX",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 7,
+      "skinId": 16,
+      "quality": 4,
+      "name": "Exosten",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 7,
+      "skinId": 17,
+      "quality": 3,
+      "name": "Anigeo",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 1,
+      "quality": 2,
+      "name": "Banana",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 2,
+      "quality": 4,
+      "name": "Desert Lord",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 3,
+      "quality": 3,
+      "name": "Dice",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 4,
+      "quality": 3,
+      "name": "Frosted Edge",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 5,
+      "quality": 4,
+      "name": "Hyper Least",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 6,
+      "quality": 2,
+      "name": "Neon",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 7,
+      "quality": 3,
+      "name": "Red Line",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 8,
+      "quality": 1,
+      "name": "Tiger Edge",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 9,
+      "quality": 1,
+      "name": "Watermelon",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 10,
+      "quality": 3,
+      "name": "Blood Strike",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 11,
+      "quality": 2,
+      "name": "White Pattern",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 12,
+      "quality": 2,
+      "name": "Another Day",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 13,
+      "quality": 2,
+      "name": "Bull",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 14,
+      "quality": 3,
+      "name": "Drumcore Redux",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 15,
+      "quality": 3,
+      "name": "Lava Splash",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 16,
+      "quality": 4,
+      "name": "Neon Shadow",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 17,
+      "quality": 2,
+      "name": "Knight",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 18,
+      "quality": 3,
+      "name": "Radioactive",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 19,
+      "quality": 2,
+      "name": "Ice Titan",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 20,
+      "quality": 4,
+      "name": "Sands Of Time",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 21,
+      "quality": 2,
+      "name": "Super Strenght",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 22,
+      "quality": 3,
+      "name": "Universe",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 23,
+      "quality": 3,
+      "name": "Sector",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 24,
+      "quality": 3,
+      "name": "Gold Sky",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 25,
+      "quality": 4,
+      "name": "Vomissa",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 26,
+      "quality": 3,
+      "name": "Nano",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 27,
+      "quality": 4,
+      "name": "Injection",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 28,
+      "quality": 2,
+      "name": "Purple Charge",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 29,
+      "quality": 4,
+      "name": "Guardian Elite",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 30,
+      "quality": 3,
+      "name": "Black Pearl",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 8,
+      "skinId": 31,
+      "quality": 4,
+      "name": "Sidelined",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 9,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 9,
+      "skinId": 1,
+      "quality": 2,
+      "name": "Classic",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 9,
+      "skinId": 2,
+      "quality": 2,
+      "name": "Classic ++",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 9,
+      "skinId": 3,
+      "quality": 1,
+      "name": "Greed Speed",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 9,
+      "skinId": 4,
+      "quality": 3,
+      "name": "Strange",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 9,
+      "skinId": 5,
+      "quality": 3,
+      "name": "Western",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 9,
+      "skinId": 6,
+      "quality": 4,
+      "name": "Colorite",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 9,
+      "skinId": 7,
+      "quality": 2,
+      "name": "Splasher",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 9,
+      "skinId": 8,
+      "quality": 4,
+      "name": "Booster",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 9,
+      "skinId": 9,
+      "quality": 2,
+      "name": "Ice Titan",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 9,
+      "skinId": 10,
+      "quality": 3,
+      "name": "Macro",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 9,
+      "skinId": 11,
+      "quality": 3,
+      "name": "Jlister",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 9,
+      "skinId": 12,
+      "quality": 3,
+      "name": "Zonez-X",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 9,
+      "skinId": 13,
+      "quality": 3,
+      "name": "Revenge",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 9,
+      "skinId": 14,
+      "quality": 3,
+      "name": "Bloody Pink",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 9,
+      "skinId": 15,
+      "quality": 2,
+      "name": "Rexy",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 9,
+      "skinId": 16,
+      "quality": 3,
+      "name": "Arizona",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 9,
+      "skinId": 17,
+      "quality": 3,
+      "name": "Werol",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 9,
+      "skinId": 18,
+      "quality": 3,
+      "name": "Percent",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 9,
+      "skinId": 19,
+      "quality": 4,
+      "name": "Genoz",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 9,
+      "skinId": 20,
+      "quality": 3,
+      "name": "Rainex",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 10,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 10,
+      "skinId": 1,
+      "quality": 1,
+      "name": "Deserted",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 10,
+      "skinId": 2,
+      "quality": 3,
+      "name": "Elementary",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 10,
+      "skinId": 3,
+      "quality": 3,
+      "name": "Fire",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 10,
+      "skinId": 4,
+      "quality": 2,
+      "name": "Killer",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 10,
+      "skinId": 5,
+      "quality": 4,
+      "name": "Vomissa",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 10,
+      "skinId": 6,
+      "quality": 2,
+      "name": "Grader",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 10,
+      "skinId": 7,
+      "quality": 2,
+      "name": "OW",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 10,
+      "skinId": 8,
+      "quality": 3,
+      "name": "Enerfy Filled",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 10,
+      "skinId": 9,
+      "quality": 2,
+      "name": "Ice Titan",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 10,
+      "skinId": 10,
+      "quality": 3,
+      "name": "Radcool",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 10,
+      "skinId": 11,
+      "quality": 3,
+      "name": "Elite Coloring",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 10,
+      "skinId": 12,
+      "quality": 4,
+      "name": "EnIX",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 10,
+      "skinId": 13,
+      "quality": 3,
+      "name": "Bonecrusher",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 10,
+      "skinId": 14,
+      "quality": 4,
+      "name": "Acordy",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 10,
+      "skinId": 15,
+      "quality": 3,
+      "name": "Polar",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 10,
+      "skinId": 16,
+      "quality": 3,
+      "name": "Royal Empire",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 11,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 11,
+      "skinId": 1,
+      "quality": 1,
+      "name": "Black Tooth",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 11,
+      "skinId": 2,
+      "quality": 2,
+      "name": "Bump",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 11,
+      "skinId": 3,
+      "quality": 1,
+      "name": "Red Tooth",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 11,
+      "skinId": 4,
+      "quality": 3,
+      "name": "Wooden",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 11,
+      "skinId": 5,
+      "quality": 4,
+      "name": "Sands Of Time",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 11,
+      "skinId": 6,
+      "quality": 2,
+      "name": "Tombvers",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 11,
+      "skinId": 7,
+      "quality": 4,
+      "name": "Ivy",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 11,
+      "skinId": 8,
+      "quality": 4,
+      "name": "XLoad",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 11,
+      "skinId": 9,
+      "quality": 4,
+      "name": "Horrible Dreams",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 12,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 12,
+      "skinId": 1,
+      "quality": 2,
+      "name": "Cherry",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 12,
+      "skinId": 2,
+      "quality": 2,
+      "name": "Dogface",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 12,
+      "skinId": 3,
+      "quality": 3,
+      "name": "Gradient",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 12,
+      "skinId": 4,
+      "quality": 4,
+      "name": "Vomissa",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 12,
+      "skinId": 5,
+      "quality": 1,
+      "name": "Worker",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 12,
+      "skinId": 6,
+      "quality": 2,
+      "name": "Bio",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 12,
+      "skinId": 7,
+      "quality": 2,
+      "name": "Ice Titan",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 12,
+      "skinId": 8,
+      "quality": 4,
+      "name": "Sands Of Time",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 12,
+      "skinId": 9,
+      "quality": 3,
+      "name": "NEO",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 12,
+      "skinId": 10,
+      "quality": 3,
+      "name": "Defeated",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 12,
+      "skinId": 11,
+      "quality": 3,
+      "name": "Revenge",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 12,
+      "skinId": 12,
+      "quality": 2,
+      "name": "Turismo Skull",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 12,
+      "skinId": 13,
+      "quality": 3,
+      "name": "Acid",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 12,
+      "skinId": 14,
+      "quality": 3,
+      "name": "Reweel",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 12,
+      "skinId": 15,
+      "quality": 4,
+      "name": "Rasof",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 12,
+      "skinId": 16,
+      "quality": 3,
+      "name": "Backups",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 12,
+      "skinId": 17,
+      "quality": 4,
+      "name": "Hardlunch",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 12,
+      "skinId": 18,
+      "quality": 3,
+      "name": "XSaid",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 13,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 13,
+      "skinId": 1,
+      "quality": 3,
+      "name": "Acarus",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 13,
+      "skinId": 2,
+      "quality": 2,
+      "name": "Ampoule",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 13,
+      "skinId": 3,
+      "quality": 2,
+      "name": "Green Dawn",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 13,
+      "skinId": 4,
+      "quality": 4,
+      "name": "Imperator",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 13,
+      "skinId": 5,
+      "quality": 2,
+      "name": "Japan Edge",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 13,
+      "skinId": 6,
+      "quality": 1,
+      "name": "S645",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 13,
+      "skinId": 7,
+      "quality": 4,
+      "name": "Tangle",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 13,
+      "skinId": 8,
+      "quality": 1,
+      "name": "Vortex",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 13,
+      "skinId": 9,
+      "quality": 1,
+      "name": "Silver",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 13,
+      "skinId": 10,
+      "quality": 3,
+      "name": "Vertex",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 13,
+      "skinId": 11,
+      "quality": 3,
+      "name": "Indirect",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 13,
+      "skinId": 12,
+      "quality": 3,
+      "name": "Neonplex",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 13,
+      "skinId": 13,
+      "quality": 2,
+      "name": "Ice Titan",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 13,
+      "skinId": 14,
+      "quality": 3,
+      "name": "Skylake",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 13,
+      "skinId": 15,
+      "quality": 3,
+      "name": "Nano",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 13,
+      "skinId": 16,
+      "quality": 3,
+      "name": "Retrowave",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 13,
+      "skinId": 17,
+      "quality": 2,
+      "name": "Patient",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 13,
+      "skinId": 18,
+      "quality": 4,
+      "name": "Rognar",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 13,
+      "skinId": 19,
+      "quality": 4,
+      "name": "Sandeternity",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 14,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 14,
+      "skinId": 1,
+      "quality": 1,
+      "name": "Gradline",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 14,
+      "skinId": 2,
+      "quality": 2,
+      "name": "Silver",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 14,
+      "skinId": 3,
+      "quality": 3,
+      "name": "Umissa",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 14,
+      "skinId": 4,
+      "quality": 3,
+      "name": "Future",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 14,
+      "skinId": 5,
+      "quality": 2,
+      "name": "Knight",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 14,
+      "skinId": 6,
+      "quality": 2,
+      "name": "Lake",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 14,
+      "skinId": 7,
+      "quality": 3,
+      "name": "SkyLine",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 14,
+      "skinId": 8,
+      "quality": 2,
+      "name": "Ice Titan",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 14,
+      "skinId": 9,
+      "quality": 4,
+      "name": "Sands Of Time",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 14,
+      "skinId": 10,
+      "quality": 3,
+      "name": "Nano",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 14,
+      "skinId": 11,
+      "quality": 3,
+      "name": "Bloody Pink",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 14,
+      "skinId": 12,
+      "quality": 4,
+      "name": "Phantox",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 15,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 15,
+      "skinId": 1,
+      "quality": 2,
+      "name": "Blur",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 15,
+      "skinId": 2,
+      "quality": 4,
+      "name": "Hyper Least",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 15,
+      "skinId": 3,
+      "quality": 3,
+      "name": "Orange",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 15,
+      "skinId": 4,
+      "quality": 1,
+      "name": "Silver",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 15,
+      "skinId": 5,
+      "quality": 3,
+      "name": "Supernova",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 15,
+      "skinId": 6,
+      "quality": 2,
+      "name": "Yellow Side",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 15,
+      "skinId": 7,
+      "quality": 2,
+      "name": "Blue Neon",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 15,
+      "skinId": 8,
+      "quality": 2,
+      "name": "Marshmall",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 15,
+      "skinId": 9,
+      "quality": 2,
+      "name": "Defense",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 15,
+      "skinId": 10,
+      "quality": 4,
+      "name": "Diablo",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 15,
+      "skinId": 11,
+      "quality": 2,
+      "name": "Ice Titan",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 15,
+      "skinId": 12,
+      "quality": 4,
+      "name": "Sands Of Time",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 15,
+      "skinId": 13,
+      "quality": 3,
+      "name": "Gold Sky",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 15,
+      "skinId": 14,
+      "quality": 2,
+      "name": "Charms",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 15,
+      "skinId": 15,
+      "quality": 4,
+      "name": "Injection",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 15,
+      "skinId": 16,
+      "quality": 2,
+      "name": "First Blood",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 15,
+      "skinId": 17,
+      "quality": 4,
+      "name": "Elza",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 15,
+      "skinId": 18,
+      "quality": 4,
+      "name": "Devil",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 15,
+      "skinId": 19,
+      "quality": 4,
+      "name": "HunterX",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 16,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 16,
+      "skinId": 1,
+      "quality": 1,
+      "name": "Blue Team",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 16,
+      "skinId": 2,
+      "quality": 3,
+      "name": "Night",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 16,
+      "skinId": 3,
+      "quality": 2,
+      "name": "Candy",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 16,
+      "skinId": 4,
+      "quality": 4,
+      "name": "Five Lines",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 16,
+      "skinId": 5,
+      "quality": 3,
+      "name": "Nano",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 16,
+      "skinId": 6,
+      "quality": 3,
+      "name": "Overtech",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 16,
+      "skinId": 7,
+      "quality": 3,
+      "name": "Revenge",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 16,
+      "skinId": 8,
+      "quality": 3,
+      "name": "Elite Coloring",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 16,
+      "skinId": 9,
+      "quality": 4,
+      "name": "EnIX",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 16,
+      "skinId": 10,
+      "quality": 3,
+      "name": "Bonecrusher",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 16,
+      "skinId": 11,
+      "quality": 4,
+      "name": "Bride",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 16,
+      "skinId": 12,
+      "quality": 2,
+      "name": "Cyberspace",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 16,
+      "skinId": 13,
+      "quality": 3,
+      "name": "Oversone",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 18,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 18,
+      "skinId": 1,
+      "quality": 2,
+      "name": "Marshmall",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 18,
+      "skinId": 2,
+      "quality": 3,
+      "name": "Radioactive",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 18,
+      "skinId": 3,
+      "quality": 1,
+      "name": "Arms",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 18,
+      "skinId": 4,
+      "quality": 1,
+      "name": "Whitest",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 18,
+      "skinId": 5,
+      "quality": 4,
+      "name": "Hyper Least",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 18,
+      "skinId": 6,
+      "quality": 2,
+      "name": "Turbine",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 18,
+      "skinId": 7,
+      "quality": 4,
+      "name": "Booster",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 18,
+      "skinId": 8,
+      "quality": 3,
+      "name": "White Tiger",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 18,
+      "skinId": 9,
+      "quality": 3,
+      "name": "High Tech",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 18,
+      "skinId": 10,
+      "quality": 4,
+      "name": "Sands Of Time",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 18,
+      "skinId": 11,
+      "quality": 4,
+      "name": "Penguin",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 18,
+      "skinId": 12,
+      "quality": 3,
+      "name": "Three Colour",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 18,
+      "skinId": 13,
+      "quality": 3,
+      "name": "NEO",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 18,
+      "skinId": 14,
+      "quality": 3,
+      "name": "Nightmare",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 18,
+      "skinId": 15,
+      "quality": 3,
+      "name": "Antiques",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 18,
+      "skinId": 16,
+      "quality": 3,
+      "name": "Razor",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 18,
+      "skinId": 17,
+      "quality": 3,
+      "name": "Genius",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 18,
+      "skinId": 18,
+      "quality": 3,
+      "name": "Revenge",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 18,
+      "skinId": 19,
+      "quality": 3,
+      "name": "Uncertainty",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 18,
+      "skinId": 20,
+      "quality": 3,
+      "name": "Neoz",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 18,
+      "skinId": 21,
+      "quality": 4,
+      "name": "Underwater",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 18,
+      "skinId": 22,
+      "quality": 3,
+      "name": "Eenezyy",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 18,
+      "skinId": 23,
+      "quality": 3,
+      "name": "Soft",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 18,
+      "skinId": 24,
+      "quality": 4,
+      "name": "Turbocock",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 18,
+      "skinId": 25,
+      "quality": 4,
+      "name": "The Monstrous Kraken",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 18,
+      "skinId": 26,
+      "quality": 4,
+      "name": "Yatagarasu",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 19,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 19,
+      "skinId": 1,
+      "quality": 2,
+      "name": "Marshmall",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 19,
+      "skinId": 2,
+      "quality": 4,
+      "name": "Red Power",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 19,
+      "skinId": 3,
+      "quality": 3,
+      "name": "Roper Death",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 19,
+      "skinId": 4,
+      "quality": 2,
+      "name": "Captain",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 19,
+      "skinId": 5,
+      "quality": 2,
+      "name": "SkyLine",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 19,
+      "skinId": 6,
+      "quality": 3,
+      "name": "Evo",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 19,
+      "skinId": 7,
+      "quality": 4,
+      "name": "Sands Of Time",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 19,
+      "skinId": 8,
+      "quality": 4,
+      "name": "Trooper",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 19,
+      "skinId": 9,
+      "quality": 2,
+      "name": "Impuls",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 19,
+      "skinId": 10,
+      "quality": 3,
+      "name": "NEO",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 19,
+      "skinId": 11,
+      "quality": 3,
+      "name": "Cybernetic",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 19,
+      "skinId": 12,
+      "quality": 3,
+      "name": "First Blood",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 19,
+      "skinId": 13,
+      "quality": 3,
+      "name": "Gigabyte",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 19,
+      "skinId": 14,
+      "quality": 3,
+      "name": "Eenezyy",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 19,
+      "skinId": 15,
+      "quality": 4,
+      "name": "Under Water",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 19,
+      "skinId": 16,
+      "quality": 4,
+      "name": "Yatagarasu",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 20,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 21,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 21,
+      "skinId": 1,
+      "quality": 3,
+      "name": "Fioletta",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 21,
+      "skinId": 2,
+      "quality": 3,
+      "name": "Radioactive",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 21,
+      "skinId": 3,
+      "quality": 2,
+      "name": "Rare Water",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 21,
+      "skinId": 4,
+      "quality": 2,
+      "name": "Ice Titan",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 21,
+      "skinId": 5,
+      "quality": 2,
+      "name": "Filled",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 21,
+      "skinId": 6,
+      "quality": 3,
+      "name": "Shell",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 21,
+      "skinId": 7,
+      "quality": 2,
+      "name": "Sirs",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 21,
+      "skinId": 8,
+      "quality": 3,
+      "name": "Sundown",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 21,
+      "skinId": 9,
+      "quality": 4,
+      "name": "Sands Of Time",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 21,
+      "skinId": 10,
+      "quality": 3,
+      "name": "Sunset",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 21,
+      "skinId": 11,
+      "quality": 3,
+      "name": "Nano",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 21,
+      "skinId": 12,
+      "quality": 3,
+      "name": "Slider",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 21,
+      "skinId": 13,
+      "quality": 3,
+      "name": "Mansky",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 21,
+      "skinId": 14,
+      "quality": 2,
+      "name": "Rose",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 21,
+      "skinId": 15,
+      "quality": 3,
+      "name": "Piranha",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 21,
+      "skinId": 16,
+      "quality": 3,
+      "name": "Retrowave",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 21,
+      "skinId": 17,
+      "quality": 4,
+      "name": "Cyborg",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 22,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 22,
+      "skinId": 1,
+      "quality": 3,
+      "name": "Echotek",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 22,
+      "skinId": 2,
+      "quality": 3,
+      "name": "Booster",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 22,
+      "skinId": 3,
+      "quality": 2,
+      "name": "Hot Steel",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 22,
+      "skinId": 4,
+      "quality": 2,
+      "name": "Emerald",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 22,
+      "skinId": 5,
+      "quality": 4,
+      "name": "Sands Of Time",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 22,
+      "skinId": 6,
+      "quality": 3,
+      "name": "Magma",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 22,
+      "skinId": 7,
+      "quality": 3,
+      "name": "Dark Revenge",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 22,
+      "skinId": 8,
+      "quality": 3,
+      "name": "Nightmare",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 22,
+      "skinId": 9,
+      "quality": 3,
+      "name": "Orion Path",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 22,
+      "skinId": 10,
+      "quality": 3,
+      "name": "Revenge",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 22,
+      "skinId": 11,
+      "quality": 3,
+      "name": "Elite Coloring",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 22,
+      "skinId": 12,
+      "quality": 4,
+      "name": "LocketZet",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 22,
+      "skinId": 13,
+      "quality": 4,
+      "name": "Horrible Dreams",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 23,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 23,
+      "skinId": 1,
+      "quality": 2,
+      "name": "Ice Titan",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 23,
+      "skinId": 2,
+      "quality": 3,
+      "name": "Macro",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 23,
+      "skinId": 3,
+      "quality": 4,
+      "name": "Sands Of Time",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 23,
+      "skinId": 4,
+      "quality": 3,
+      "name": "Nano",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 23,
+      "skinId": 5,
+      "quality": 3,
+      "name": "First Blood",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 24,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 24,
+      "skinId": 1,
+      "quality": 2,
+      "name": "Ice Titan",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 24,
+      "skinId": 2,
+      "quality": 3,
+      "name": "Macro",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 24,
+      "skinId": 3,
+      "quality": 4,
+      "name": "Host",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 24,
+      "skinId": 4,
+      "quality": 4,
+      "name": "Sands Of Time",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 24,
+      "skinId": 5,
+      "quality": 1,
+      "name": "Modern",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 24,
+      "skinId": 6,
+      "quality": 4,
+      "name": "Baron of Hell",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 24,
+      "skinId": 7,
+      "quality": 3,
+      "name": "Elemental",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 24,
+      "skinId": 8,
+      "quality": 3,
+      "name": "Nemesis",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 24,
+      "skinId": 9,
+      "quality": 3,
+      "name": "Revenge",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 24,
+      "skinId": 10,
+      "quality": 3,
+      "name": "Genius",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 24,
+      "skinId": 11,
+      "quality": 3,
+      "name": "Dagar",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 24,
+      "skinId": 12,
+      "quality": 2,
+      "name": "Apashe",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 24,
+      "skinId": 13,
+      "quality": 3,
+      "name": "Annihilator",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 24,
+      "skinId": 14,
+      "quality": 4,
+      "name": "Subwer",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 24,
+      "skinId": 15,
+      "quality": 4,
+      "name": "Imagal",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 24,
+      "skinId": 16,
+      "quality": 4,
+      "name": "Warrior Code",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 25,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 25,
+      "skinId": 1,
+      "quality": 2,
+      "name": "Lime",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 25,
+      "skinId": 2,
+      "quality": 4,
+      "name": "Sands Of Time",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 25,
+      "skinId": 3,
+      "quality": 3,
+      "name": "Nightmare",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 25,
+      "skinId": 4,
+      "quality": 3,
+      "name": "NEO",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 25,
+      "skinId": 5,
+      "quality": 3,
+      "name": "Outnex",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 25,
+      "skinId": 6,
+      "quality": 3,
+      "name": "FoS",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 25,
+      "skinId": 7,
+      "quality": 2,
+      "name": "Ultra",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 25,
+      "skinId": 8,
+      "quality": 3,
+      "name": "Auto",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 25,
+      "skinId": 9,
+      "quality": 2,
+      "name": "Classic",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 25,
+      "skinId": 10,
+      "quality": 2,
+      "name": "Experiensed",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 26,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 26,
+      "skinId": 1,
+      "quality": 2,
+      "name": "Ice Titan",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 26,
+      "skinId": 2,
+      "quality": 3,
+      "name": "Macro",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 26,
+      "skinId": 3,
+      "quality": 2,
+      "name": "Impuls",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 26,
+      "skinId": 4,
+      "quality": 2,
+      "name": "Lime",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 26,
+      "skinId": 5,
+      "quality": 3,
+      "name": "Gold Sky",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 26,
+      "skinId": 6,
+      "quality": 3,
+      "name": "Nightmare",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 26,
+      "skinId": 7,
+      "quality": 3,
+      "name": "Outnex",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 26,
+      "skinId": 8,
+      "quality": 3,
+      "name": "NEO",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 26,
+      "skinId": 9,
+      "quality": 3,
+      "name": "RIOT",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 26,
+      "skinId": 10,
+      "quality": 3,
+      "name": "Genius",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 26,
+      "skinId": 11,
+      "quality": 3,
+      "name": "Raft",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 26,
+      "skinId": 12,
+      "quality": 3,
+      "name": "Retrowave",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 26,
+      "skinId": 13,
+      "quality": 3,
+      "name": "Suppression",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 26,
+      "skinId": 14,
+      "quality": 4,
+      "name": "BlueZero",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 26,
+      "skinId": 15,
+      "quality": 4,
+      "name": "Fighter",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 26,
+      "skinId": 16,
+      "quality": 2,
+      "name": "Sunrise",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 26,
+      "skinId": 17,
+      "quality": 4,
+      "name": "Shytan",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 26,
+      "skinId": 18,
+      "quality": 3,
+      "name": "Rizer",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 26,
+      "skinId": 19,
+      "quality": 4,
+      "name": "Star Rebel",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 27,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 27,
+      "skinId": 1,
+      "quality": 1,
+      "name": "Tactic",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 27,
+      "skinId": 2,
+      "quality": 3,
+      "name": "Macro",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 27,
+      "skinId": 3,
+      "quality": 2,
+      "name": "Day",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 27,
+      "skinId": 4,
+      "quality": 3,
+      "name": "Shark",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 27,
+      "skinId": 5,
+      "quality": 3,
+      "name": "Accurated Blu",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 27,
+      "skinId": 6,
+      "quality": 3,
+      "name": "Bright Flame",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 27,
+      "skinId": 7,
+      "quality": 3,
+      "name": "Carribes",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 27,
+      "skinId": 8,
+      "quality": 2,
+      "name": "Cold Breath",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 27,
+      "skinId": 9,
+      "quality": 3,
+      "name": "Xposted",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 27,
+      "skinId": 10,
+      "quality": 3,
+      "name": "NEO",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 27,
+      "skinId": 11,
+      "quality": 4,
+      "name": "Phoenix",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 27,
+      "skinId": 12,
+      "quality": 3,
+      "name": "Frosty Windstorm",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 27,
+      "skinId": 13,
+      "quality": 4,
+      "name": "Sandeternity",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 28,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 28,
+      "skinId": 1,
+      "quality": 3,
+      "name": "Nano",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 28,
+      "skinId": 2,
+      "quality": 3,
+      "name": "Battle Heart",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 28,
+      "skinId": 3,
+      "quality": 4,
+      "name": "Sands Of Time",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 28,
+      "skinId": 4,
+      "quality": 2,
+      "name": "Impuls",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 28,
+      "skinId": 5,
+      "quality": 3,
+      "name": "Frozen",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 28,
+      "skinId": 6,
+      "quality": 2,
+      "name": "Nature",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 28,
+      "skinId": 7,
+      "quality": 2,
+      "name": "Head Hunter",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 28,
+      "skinId": 8,
+      "quality": 3,
+      "name": "Jlister",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 28,
+      "skinId": 9,
+      "quality": 3,
+      "name": "FoS",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 28,
+      "skinId": 10,
+      "quality": 3,
+      "name": "Revenge",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 28,
+      "skinId": 11,
+      "quality": 3,
+      "name": "Plasma",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 28,
+      "skinId": 12,
+      "quality": 3,
+      "name": "Edmund",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 28,
+      "skinId": 13,
+      "quality": 4,
+      "name": "Predator X5",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 28,
+      "skinId": 14,
+      "quality": 4,
+      "name": "Snowman",
+      "temporaryUntil": "10.01.19"
+    },
+    {
+      "weaponId": 28,
+      "skinId": 15,
+      "quality": 3,
+      "name": "Maisot",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 29,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 29,
+      "skinId": 1,
+      "quality": 3,
+      "name": "Frozen",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 29,
+      "skinId": 2,
+      "quality": 2,
+      "name": "Impuls",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 29,
+      "skinId": 3,
+      "quality": 2,
+      "name": "Mandarine",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 29,
+      "skinId": 4,
+      "quality": 3,
+      "name": "Outnex",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 29,
+      "skinId": 5,
+      "quality": 3,
+      "name": "Nano",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 29,
+      "skinId": 6,
+      "quality": 3,
+      "name": "Jlister",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 29,
+      "skinId": 7,
+      "quality": 3,
+      "name": "Revenge",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 29,
+      "skinId": 8,
+      "quality": 3,
+      "name": "NANOOK",
+      "temporaryUntil": "10.01.19"
+    },
+    {
+      "weaponId": 30,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 30,
+      "skinId": 1,
+      "quality": 2,
+      "name": "RIM",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 30,
+      "skinId": 2,
+      "quality": 2,
+      "name": "Water Flame",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 30,
+      "skinId": 3,
+      "quality": 3,
+      "name": "Bloody Pink",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 30,
+      "skinId": 4,
+      "quality": 3,
+      "name": "Camouflage",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 30,
+      "skinId": 5,
+      "quality": 2,
+      "name": "Vinci",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 30,
+      "skinId": 6,
+      "quality": 4,
+      "name": "Injection",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 30,
+      "skinId": 7,
+      "quality": 3,
+      "name": "Elemental",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 30,
+      "skinId": 8,
+      "quality": 3,
+      "name": "Twister",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 30,
+      "skinId": 9,
+      "quality": 4,
+      "name": "Dragonize",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 30,
+      "skinId": 10,
+      "quality": 3,
+      "name": "Blosum",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 30,
+      "skinId": 11,
+      "quality": 3,
+      "name": "Revenge",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 30,
+      "skinId": 12,
+      "quality": 3,
+      "name": "Retrowave",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 30,
+      "skinId": 13,
+      "quality": 2,
+      "name": "Spring Blade",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 30,
+      "skinId": 14,
+      "quality": 4,
+      "name": "Xiotuz",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 30,
+      "skinId": 15,
+      "quality": 3,
+      "name": "Clasoramtor",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 30,
+      "skinId": 16,
+      "quality": 4,
+      "name": "Motoran",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 30,
+      "skinId": 17,
+      "quality": 2,
+      "name": "Wexet",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 30,
+      "skinId": 18,
+      "quality": 2,
+      "name": "X-Force",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 30,
+      "skinId": 19,
+      "quality": 3,
+      "name": "Decron",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 30,
+      "skinId": 20,
+      "quality": 4,
+      "name": "Wistorn",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 31,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 31,
+      "skinId": 1,
+      "quality": 4,
+      "name": "Galactic",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 31,
+      "skinId": 2,
+      "quality": 4,
+      "name": "Fade",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 31,
+      "skinId": 3,
+      "quality": 4,
+      "name": "Dora",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 31,
+      "skinId": 4,
+      "quality": 2,
+      "name": "Ultraviolet",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 31,
+      "skinId": 5,
+      "quality": 2,
+      "name": "Laminate",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 31,
+      "skinId": 6,
+      "quality": 3,
+      "name": "Daddy",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 31,
+      "skinId": 7,
+      "quality": 4,
+      "name": "Overflow",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 31,
+      "skinId": 8,
+      "quality": 3,
+      "name": "Revenge",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 31,
+      "skinId": 9,
+      "quality": 3,
+      "name": "Toucan",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 31,
+      "skinId": 10,
+      "quality": 3,
+      "name": "Nightmare",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 31,
+      "skinId": 11,
+      "quality": 3,
+      "name": "Elite Coloring",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 31,
+      "skinId": 12,
+      "quality": 4,
+      "name": "Basilisk",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 31,
+      "skinId": 13,
+      "quality": 4,
+      "name": "Rusty",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 31,
+      "skinId": 14,
+      "quality": 4,
+      "name": "Crystal Corruption",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 31,
+      "skinId": 15,
+      "quality": 3,
+      "name": "Dezertrag",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 32,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 32,
+      "skinId": 1,
+      "quality": 4,
+      "name": "Galactic",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 32,
+      "skinId": 2,
+      "quality": 4,
+      "name": "Fade",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 32,
+      "skinId": 3,
+      "quality": 3,
+      "name": "Night",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 32,
+      "skinId": 4,
+      "quality": 2,
+      "name": "Ultraviolet",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 32,
+      "skinId": 5,
+      "quality": 3,
+      "name": "Daddy",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 32,
+      "skinId": 6,
+      "quality": 2,
+      "name": "Safari",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 32,
+      "skinId": 7,
+      "quality": 3,
+      "name": "Revenge",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 32,
+      "skinId": 8,
+      "quality": 3,
+      "name": "Nightmare",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 32,
+      "skinId": 9,
+      "quality": 4,
+      "name": "Cyberpunk",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 32,
+      "skinId": 10,
+      "quality": 3,
+      "name": "Hyperfunk",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 33,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 33,
+      "skinId": 1,
+      "quality": 4,
+      "name": "Fade",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 33,
+      "skinId": 2,
+      "quality": 3,
+      "name": "Night",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 33,
+      "skinId": 3,
+      "quality": 2,
+      "name": "Ultraviolet",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 33,
+      "skinId": 4,
+      "quality": 4,
+      "name": "Dora",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 33,
+      "skinId": 5,
+      "quality": 3,
+      "name": "Daddy",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 33,
+      "skinId": 6,
+      "quality": 3,
+      "name": "Revenge",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 33,
+      "skinId": 7,
+      "quality": 2,
+      "name": "Safari",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 33,
+      "skinId": 8,
+      "quality": 3,
+      "name": "Thrash",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 33,
+      "skinId": 9,
+      "quality": 4,
+      "name": "Fridet",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 33,
+      "skinId": 10,
+      "quality": 3,
+      "name": "Nightmare",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 33,
+      "skinId": 11,
+      "quality": 3,
+      "name": "Wasteland",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 33,
+      "skinId": 12,
+      "quality": 4,
+      "name": "Treasure",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 33,
+      "skinId": 13,
+      "quality": 4,
+      "name": "Trexout",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 33,
+      "skinId": 14,
+      "quality": 3,
+      "name": "Atlant",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 33,
+      "skinId": 15,
+      "quality": 4,
+      "name": "Bride",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 33,
+      "skinId": 16,
+      "quality": 4,
+      "name": "Horrible Dreams",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 33,
+      "skinId": 17,
+      "quality": 3,
+      "name": "Overtaker",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 34,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 34,
+      "skinId": 1,
+      "quality": 4,
+      "name": "Fade",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 34,
+      "skinId": 2,
+      "quality": 3,
+      "name": "Night",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 34,
+      "skinId": 3,
+      "quality": 4,
+      "name": "Galactic",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 34,
+      "skinId": 4,
+      "quality": 2,
+      "name": "Ultraviolet",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 34,
+      "skinId": 5,
+      "quality": 3,
+      "name": "Daddy",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 34,
+      "skinId": 6,
+      "quality": 2,
+      "name": "Safari",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 34,
+      "skinId": 7,
+      "quality": 3,
+      "name": "Neon Beam",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 34,
+      "skinId": 8,
+      "quality": 3,
+      "name": "Revenge",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 34,
+      "skinId": 9,
+      "quality": 3,
+      "name": "Gazelle",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 34,
+      "skinId": 10,
+      "quality": 4,
+      "name": "Opium",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 34,
+      "skinId": 11,
+      "quality": 3,
+      "name": "Hyperfunk",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 34,
+      "skinId": 12,
+      "quality": 2,
+      "name": "Royalblade",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 34,
+      "skinId": 13,
+      "quality": 4,
+      "name": "Treasure",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 35,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 35,
+      "skinId": 1,
+      "quality": 4,
+      "name": "Fade",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 35,
+      "skinId": 2,
+      "quality": 2,
+      "name": "Ultraviolet",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 35,
+      "skinId": 3,
+      "quality": 3,
+      "name": "Night",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 35,
+      "skinId": 4,
+      "quality": 4,
+      "name": "Galactic",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 35,
+      "skinId": 5,
+      "quality": 3,
+      "name": "Daddy",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 35,
+      "skinId": 6,
+      "quality": 3,
+      "name": "Revenge",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 35,
+      "skinId": 7,
+      "quality": 2,
+      "name": "Yanga",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 35,
+      "skinId": 8,
+      "quality": 3,
+      "name": "Sambo",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 35,
+      "skinId": 9,
+      "quality": 4,
+      "name": "Treasure",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 36,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 36,
+      "skinId": 1,
+      "quality": 2,
+      "name": "Makarov",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 36,
+      "skinId": 2,
+      "quality": 3,
+      "name": "Skylake",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 36,
+      "skinId": 3,
+      "quality": 3,
+      "name": "1337",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 36,
+      "skinId": 4,
+      "quality": 3,
+      "name": "Redmag",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 36,
+      "skinId": 5,
+      "quality": 3,
+      "name": "Mansky",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 36,
+      "skinId": 6,
+      "quality": 3,
+      "name": "Synthoid",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 36,
+      "skinId": 7,
+      "quality": 3,
+      "name": "Imperial Dragon",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 36,
+      "skinId": 8,
+      "quality": 3,
+      "name": "Droffer",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 36,
+      "skinId": 9,
+      "quality": 3,
+      "name": "Evolution",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 37,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 37,
+      "skinId": 1,
+      "quality": 3,
+      "name": "Lethal",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 37,
+      "skinId": 2,
+      "quality": 2,
+      "name": "Diamond",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 37,
+      "skinId": 3,
+      "quality": 3,
+      "name": "Outnex",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 37,
+      "skinId": 4,
+      "quality": 3,
+      "name": "Nano",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 37,
+      "skinId": 5,
+      "quality": 2,
+      "name": "Marshmall",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 37,
+      "skinId": 6,
+      "quality": 3,
+      "name": "Mansky",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 37,
+      "skinId": 7,
+      "quality": 2,
+      "name": "XTREME",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 37,
+      "skinId": 8,
+      "quality": 3,
+      "name": "MATRIX 1",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 37,
+      "skinId": 9,
+      "quality": 3,
+      "name": "Volter",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 37,
+      "skinId": 10,
+      "quality": 3,
+      "name": "RealyX",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 37,
+      "skinId": 11,
+      "quality": 3,
+      "name": "Macro",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 37,
+      "skinId": 12,
+      "quality": 3,
+      "name": "Overload",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 37,
+      "skinId": 13,
+      "quality": 3,
+      "name": "Twister",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 37,
+      "skinId": 14,
+      "quality": 4,
+      "name": "Treasure",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 37,
+      "skinId": 15,
+      "quality": 4,
+      "name": "Trexout",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 38,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 38,
+      "skinId": 1,
+      "quality": 3,
+      "name": "Volter",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 38,
+      "skinId": 2,
+      "quality": 3,
+      "name": "Nano",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 38,
+      "skinId": 3,
+      "quality": 3,
+      "name": "First Blood",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 38,
+      "skinId": 4,
+      "quality": 4,
+      "name": "Sands Of Time",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 38,
+      "skinId": 5,
+      "quality": 4,
+      "name": "Skilfull",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 38,
+      "skinId": 6,
+      "quality": 3,
+      "name": "Skypka",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 38,
+      "skinId": 7,
+      "quality": 3,
+      "name": "Chaos Rebel",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 38,
+      "skinId": 8,
+      "quality": 4,
+      "name": "Jillzay",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 39,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 39,
+      "skinId": 1,
+      "quality": 3,
+      "name": "Revenge",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 39,
+      "skinId": 2,
+      "quality": 3,
+      "name": "Nano",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 39,
+      "skinId": 3,
+      "quality": 4,
+      "name": "Sands Of Time",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 39,
+      "skinId": 4,
+      "quality": 2,
+      "name": "Filter",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 39,
+      "skinId": 5,
+      "quality": 3,
+      "name": "Croze",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 39,
+      "skinId": 6,
+      "quality": 4,
+      "name": "Hardened",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 40,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 40,
+      "skinId": 1,
+      "quality": 4,
+      "name": "Fade",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 40,
+      "skinId": 2,
+      "quality": 3,
+      "name": "Night",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 40,
+      "skinId": 3,
+      "quality": 2,
+      "name": "Ultraviolet",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 40,
+      "skinId": 4,
+      "quality": 3,
+      "name": "Daddy",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 40,
+      "skinId": 5,
+      "quality": 4,
+      "name": "Dora",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 40,
+      "skinId": 6,
+      "quality": 4,
+      "name": "Galactic",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 40,
+      "skinId": 7,
+      "quality": 4,
+      "name": "Barracuda",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 40,
+      "skinId": 8,
+      "quality": 4,
+      "name": "Insanity",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 41,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 41,
+      "skinId": 1,
+      "quality": 3,
+      "name": "Scorpion",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 41,
+      "skinId": 2,
+      "quality": 4,
+      "name": "Celestial guard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 41,
+      "skinId": 3,
+      "quality": 2,
+      "name": "Evening Lord",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 41,
+      "skinId": 4,
+      "quality": 3,
+      "name": "Derait",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 41,
+      "skinId": 5,
+      "quality": 4,
+      "name": "Dragon Age",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 41,
+      "skinId": 6,
+      "quality": 3,
+      "name": "Eenezyy",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 41,
+      "skinId": 7,
+      "quality": 4,
+      "name": "The Fallen Dragon",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 41,
+      "skinId": 8,
+      "quality": 3,
+      "name": "Mosquito",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 41,
+      "skinId": 9,
+      "quality": 3,
+      "name": "NANOOK",
+      "temporaryUntil": "10.01.19"
+    },
+    {
+      "weaponId": 42,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 42,
+      "skinId": 1,
+      "quality": 3,
+      "name": "Evolution",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 42,
+      "skinId": 2,
+      "quality": 3,
+      "name": "Bonecrusher",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 42,
+      "skinId": 3,
+      "quality": 3,
+      "name": "Hermit",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 42,
+      "skinId": 4,
+      "quality": 3,
+      "name": "Radcool",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 42,
+      "skinId": 5,
+      "quality": 4,
+      "name": "Envoy of Death",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 42,
+      "skinId": 6,
+      "quality": 4,
+      "name": "Bad Baby",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 42,
+      "skinId": 7,
+      "quality": 4,
+      "name": "TSUNAMI",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 42,
+      "skinId": 8,
+      "quality": 3,
+      "name": "Meltdown",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 43,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 43,
+      "skinId": 1,
+      "quality": 3,
+      "name": "Fire",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 43,
+      "skinId": 2,
+      "quality": 3,
+      "name": "Elite Coloring",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 43,
+      "skinId": 3,
+      "quality": 3,
+      "name": "Bonecrusher",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 43,
+      "skinId": 4,
+      "quality": 4,
+      "name": "Color King",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 43,
+      "skinId": 5,
+      "quality": 3,
+      "name": "Radcool",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 44,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 44,
+      "skinId": 1,
+      "quality": 4,
+      "name": "Galactic",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 44,
+      "skinId": 2,
+      "quality": 4,
+      "name": "Fade",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 44,
+      "skinId": 3,
+      "quality": 4,
+      "name": "Dora",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 44,
+      "skinId": 4,
+      "quality": 2,
+      "name": "Ultraviolet",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 44,
+      "skinId": 5,
+      "quality": 3,
+      "name": "Night",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 44,
+      "skinId": 6,
+      "quality": 3,
+      "name": "Daddy",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 44,
+      "skinId": 7,
+      "quality": 3,
+      "name": "Revenge",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 44,
+      "skinId": 8,
+      "quality": 4,
+      "name": "Barracuda",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 44,
+      "skinId": 9,
+      "quality": 3,
+      "name": "Orline",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 44,
+      "skinId": 10,
+      "quality": 4,
+      "name": "Insanity",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 44,
+      "skinId": 11,
+      "quality": 4,
+      "name": "Trexout",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 44,
+      "skinId": 12,
+      "quality": 4,
+      "name": "Inlaiced",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 44,
+      "skinId": 13,
+      "quality": 3,
+      "name": "Hyperfunk",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 45,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 45,
+      "skinId": 1,
+      "quality": 4,
+      "name": "Galactic",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 45,
+      "skinId": 2,
+      "quality": 4,
+      "name": "Fade",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 45,
+      "skinId": 3,
+      "quality": 4,
+      "name": "Dora",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 45,
+      "skinId": 4,
+      "quality": 2,
+      "name": "Ultraviolet",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 45,
+      "skinId": 5,
+      "quality": 3,
+      "name": "Night",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 45,
+      "skinId": 6,
+      "quality": 3,
+      "name": "Daddy",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 45,
+      "skinId": 7,
+      "quality": 4,
+      "name": "Barracuda",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 45,
+      "skinId": 8,
+      "quality": 4,
+      "name": "Filita",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 45,
+      "skinId": 9,
+      "quality": 4,
+      "name": "Phoenix",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 45,
+      "skinId": 10,
+      "quality": 3,
+      "name": "Rowdy",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 45,
+      "skinId": 11,
+      "quality": 4,
+      "name": "Resizer",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 45,
+      "skinId": 12,
+      "quality": 4,
+      "name": "Treasure",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 45,
+      "skinId": 13,
+      "quality": 3,
+      "name": "7-X",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 45,
+      "skinId": 14,
+      "quality": 3,
+      "name": "Death King",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 45,
+      "skinId": 15,
+      "quality": 4,
+      "name": "Uchiha",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 45,
+      "skinId": 16,
+      "quality": 4,
+      "name": "Insanity",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 45,
+      "skinId": 17,
+      "quality": 4,
+      "name": "CulSoby",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 45,
+      "skinId": 18,
+      "quality": 4,
+      "name": "Cursed Guard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 45,
+      "skinId": 19,
+      "quality": 3,
+      "name": "Thundra",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 46,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Grenade",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 48,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 48,
+      "skinId": 1,
+      "quality": 4,
+      "name": "Galactic",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 48,
+      "skinId": 2,
+      "quality": 4,
+      "name": "Fade",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 48,
+      "skinId": 3,
+      "quality": 4,
+      "name": "Dora",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 48,
+      "skinId": 4,
+      "quality": 2,
+      "name": "Ultraviolet",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 48,
+      "skinId": 5,
+      "quality": 4,
+      "name": "Cyberpunk",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 48,
+      "skinId": 6,
+      "quality": 4,
+      "name": "Trexout",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 48,
+      "skinId": 7,
+      "quality": 4,
+      "name": "Insanity",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 48,
+      "skinId": 8,
+      "quality": 4,
+      "name": "Savannah",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 48,
+      "skinId": 9,
+      "quality": 4,
+      "name": "Wause",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 49,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 49,
+      "skinId": 1,
+      "quality": 3,
+      "name": "Fade",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 49,
+      "skinId": 2,
+      "quality": 4,
+      "name": "Vomissa",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 49,
+      "skinId": 3,
+      "quality": 1,
+      "name": "Colorsea",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 49,
+      "skinId": 4,
+      "quality": 3,
+      "name": "Nefrit",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 49,
+      "skinId": 5,
+      "quality": 3,
+      "name": "Dragon's Dynasty",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 49,
+      "skinId": 6,
+      "quality": 4,
+      "name": "Macros",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 49,
+      "skinId": 7,
+      "quality": 4,
+      "name": "Furious",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 49,
+      "skinId": 8,
+      "quality": 3,
+      "name": "KissXsis",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 49,
+      "skinId": 9,
+      "quality": 4,
+      "name": "Sunrise",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 49,
+      "skinId": 10,
+      "quality": 4,
+      "name": "Sorder",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 49,
+      "skinId": 11,
+      "quality": 4,
+      "name": "Retro Samurai",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 49,
+      "skinId": 12,
+      "quality": 4,
+      "name": "Heartburn",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 49,
+      "skinId": 13,
+      "quality": 3,
+      "name": "Drake Steal",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 49,
+      "skinId": 14,
+      "quality": 4,
+      "name": "NoXx",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 50,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 50,
+      "skinId": 1,
+      "quality": 4,
+      "name": "Dinasty",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 50,
+      "skinId": 2,
+      "quality": 3,
+      "name": "GENJURO",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 50,
+      "skinId": 3,
+      "quality": 4,
+      "name": "Hardened",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 50,
+      "skinId": 4,
+      "quality": 4,
+      "name": "Wild West",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 51,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 51,
+      "skinId": 1,
+      "quality": 2,
+      "name": "Ultraviolet",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 51,
+      "skinId": 2,
+      "quality": 3,
+      "name": "Basement",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 51,
+      "skinId": 3,
+      "quality": 4,
+      "name": "Insanity",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 51,
+      "skinId": 4,
+      "quality": 3,
+      "name": "Deathblade",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 51,
+      "skinId": 5,
+      "quality": 4,
+      "name": "Justice",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 51,
+      "skinId": 6,
+      "quality": 4,
+      "name": "RexoRave",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 51,
+      "skinId": 7,
+      "quality": 4,
+      "name": "Horrible Dreams",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 51,
+      "skinId": 8,
+      "quality": 4,
+      "name": "Bride",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 52,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 53,
+      "skinId": 0,
+      "quality": 0,
+      "name": "Standard",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 53,
+      "skinId": 1,
+      "quality": 4,
+      "name": "Fade",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 53,
+      "skinId": 2,
+      "quality": 4,
+      "name": "Galactic",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 53,
+      "skinId": 3,
+      "quality": 4,
+      "name": "Dora",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 53,
+      "skinId": 4,
+      "quality": 3,
+      "name": "Doclar",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 53,
+      "skinId": 5,
+      "quality": 3,
+      "name": "Hyperfunk",
+      "temporaryUntil": null
+    },
+    {
+      "weaponId": 53,
+      "skinId": 6,
+      "quality": 2,
+      "name": "Royalblade",
+      "temporaryUntil": null
+    }
+  ],
+  "playerSkins": [
+    {
+      "part": 0,
+      "skinId": 0,
+      "price": 0,
+      "currency": 0
+    },
+    {
+      "part": 0,
+      "skinId": 1,
+      "price": 6000,
+      "currency": 0
+    },
+    {
+      "part": 0,
+      "skinId": 2,
+      "price": 4000,
+      "currency": 0
+    },
+    {
+      "part": 0,
+      "skinId": 3,
+      "price": 7000,
+      "currency": 0
+    },
+    {
+      "part": 0,
+      "skinId": 4,
+      "price": 70,
+      "currency": 1
+    },
+    {
+      "part": 0,
+      "skinId": 5,
+      "price": 60,
+      "currency": 1
+    },
+    {
+      "part": 0,
+      "skinId": 6,
+      "price": 65,
+      "currency": 1
+    },
+    {
+      "part": 0,
+      "skinId": 7,
+      "price": 70,
+      "currency": 1
+    },
+    {
+      "part": 0,
+      "skinId": 8,
+      "price": 0,
+      "currency": 0
+    },
+    {
+      "part": 0,
+      "skinId": 9,
+      "price": 60,
+      "currency": 1
+    },
+    {
+      "part": 0,
+      "skinId": 10,
+      "price": 55,
+      "currency": 1
+    },
+    {
+      "part": 0,
+      "skinId": 11,
+      "price": 70,
+      "currency": 1
+    },
+    {
+      "part": 0,
+      "skinId": 12,
+      "price": 7000,
+      "currency": 0
+    },
+    {
+      "part": 0,
+      "skinId": 13,
+      "price": 70,
+      "currency": 1
+    },
+    {
+      "part": 0,
+      "skinId": 14,
+      "price": 75,
+      "currency": 1
+    },
+    {
+      "part": 0,
+      "skinId": 15,
+      "price": 7000,
+      "currency": 0
+    },
+    {
+      "part": 0,
+      "skinId": 16,
+      "price": 7000,
+      "currency": 0
+    },
+    {
+      "part": 0,
+      "skinId": 17,
+      "price": 75,
+      "currency": 1
+    },
+    {
+      "part": 0,
+      "skinId": 18,
+      "price": 65,
+      "currency": 1
+    },
+    {
+      "part": 0,
+      "skinId": 19,
+      "price": 65,
+      "currency": 1
+    },
+    {
+      "part": 1,
+      "skinId": 0,
+      "price": 0,
+      "currency": 0
+    },
+    {
+      "part": 1,
+      "skinId": 1,
+      "price": 4000,
+      "currency": 0
+    },
+    {
+      "part": 1,
+      "skinId": 2,
+      "price": 5000,
+      "currency": 0
+    },
+    {
+      "part": 1,
+      "skinId": 3,
+      "price": 5500,
+      "currency": 0
+    },
+    {
+      "part": 1,
+      "skinId": 4,
+      "price": 5000,
+      "currency": 0
+    },
+    {
+      "part": 1,
+      "skinId": 5,
+      "price": 80,
+      "currency": 1
+    },
+    {
+      "part": 1,
+      "skinId": 6,
+      "price": 80,
+      "currency": 1
+    },
+    {
+      "part": 1,
+      "skinId": 7,
+      "price": 6000,
+      "currency": 0
+    },
+    {
+      "part": 1,
+      "skinId": 8,
+      "price": 5000,
+      "currency": 0
+    },
+    {
+      "part": 1,
+      "skinId": 9,
+      "price": 60,
+      "currency": 1
+    },
+    {
+      "part": 1,
+      "skinId": 10,
+      "price": 70,
+      "currency": 1
+    },
+    {
+      "part": 1,
+      "skinId": 11,
+      "price": 65,
+      "currency": 1
+    },
+    {
+      "part": 1,
+      "skinId": 12,
+      "price": 80,
+      "currency": 1
+    },
+    {
+      "part": 1,
+      "skinId": 13,
+      "price": 70,
+      "currency": 1
+    },
+    {
+      "part": 1,
+      "skinId": 14,
+      "price": 80,
+      "currency": 1
+    },
+    {
+      "part": 1,
+      "skinId": 15,
+      "price": 80,
+      "currency": 1
+    },
+    {
+      "part": 1,
+      "skinId": 16,
+      "price": 70,
+      "currency": 1
+    },
+    {
+      "part": 1,
+      "skinId": 17,
+      "price": 80,
+      "currency": 1
+    },
+    {
+      "part": 1,
+      "skinId": 18,
+      "price": 60,
+      "currency": 1
+    },
+    {
+      "part": 1,
+      "skinId": 19,
+      "price": 75,
+      "currency": 1
+    },
+    {
+      "part": 2,
+      "skinId": 0,
+      "price": 0,
+      "currency": 0
+    },
+    {
+      "part": 2,
+      "skinId": 1,
+      "price": 4000,
+      "currency": 0
+    },
+    {
+      "part": 2,
+      "skinId": 2,
+      "price": 4000,
+      "currency": 0
+    },
+    {
+      "part": 2,
+      "skinId": 3,
+      "price": 4000,
+      "currency": 0
+    },
+    {
+      "part": 2,
+      "skinId": 4,
+      "price": 5000,
+      "currency": 0
+    },
+    {
+      "part": 2,
+      "skinId": 5,
+      "price": 5000,
+      "currency": 0
+    },
+    {
+      "part": 2,
+      "skinId": 6,
+      "price": 5000,
+      "currency": 0
+    },
+    {
+      "part": 2,
+      "skinId": 7,
+      "price": 5000,
+      "currency": 0
+    },
+    {
+      "part": 2,
+      "skinId": 8,
+      "price": 4000,
+      "currency": 0
+    },
+    {
+      "part": 2,
+      "skinId": 9,
+      "price": 80,
+      "currency": 1
+    },
+    {
+      "part": 2,
+      "skinId": 10,
+      "price": 80,
+      "currency": 1
+    },
+    {
+      "part": 2,
+      "skinId": 11,
+      "price": 75,
+      "currency": 1
+    }
+  ],
+  "stickers": [
+    {
+      "stickerId": 0,
+      "quality": 0,
+      "name": "Flask"
+    },
+    {
+      "stickerId": 1,
+      "quality": 0,
+      "name": "Cherry"
+    },
+    {
+      "stickerId": 2,
+      "quality": 0,
+      "name": "Sandwich"
+    },
+    {
+      "stickerId": 3,
+      "quality": 0,
+      "name": "Flask 2"
+    },
+    {
+      "stickerId": 4,
+      "quality": 0,
+      "name": "Fox"
+    },
+    {
+      "stickerId": 5,
+      "quality": 1,
+      "name": "Fox 2"
+    },
+    {
+      "stickerId": 6,
+      "quality": 1,
+      "name": "Lunar Wolf"
+    },
+    {
+      "stickerId": 7,
+      "quality": 1,
+      "name": "Conciliator"
+    },
+    {
+      "stickerId": 8,
+      "quality": 1,
+      "name": "Zombie"
+    },
+    {
+      "stickerId": 9,
+      "quality": 2,
+      "name": "I See You"
+    },
+    {
+      "stickerId": 10,
+      "quality": 2,
+      "name": "Pepe Frog"
+    },
+    {
+      "stickerId": 11,
+      "quality": 0,
+      "name": "Pixel Glasses"
+    },
+    {
+      "stickerId": 12,
+      "quality": 1,
+      "name": "Mystic Cat"
+    },
+    {
+      "stickerId": 13,
+      "quality": 0,
+      "name": "LOL"
+    },
+    {
+      "stickerId": 14,
+      "quality": 0,
+      "name": "Flavor"
+    },
+    {
+      "stickerId": 15,
+      "quality": 2,
+      "name": "Berserk"
+    },
+    {
+      "stickerId": 16,
+      "quality": 2,
+      "name": "SAN1C"
+    },
+    {
+      "stickerId": 17,
+      "quality": 1,
+      "name": "Demon Knight"
+    },
+    {
+      "stickerId": 18,
+      "quality": 2,
+      "name": "Escimo"
+    },
+    {
+      "stickerId": 19,
+      "quality": 2,
+      "name": "Turbo Killer"
+    },
+    {
+      "stickerId": 20,
+      "quality": 1,
+      "name": "UZI"
+    },
+    {
+      "stickerId": 21,
+      "quality": 2,
+      "name": "Skull"
+    },
+    {
+      "stickerId": 22,
+      "quality": 2,
+      "name": "1337"
+    },
+    {
+      "stickerId": 23,
+      "quality": 2,
+      "name": "Eye"
+    },
+    {
+      "stickerId": 24,
+      "quality": 1,
+      "name": "Jester"
+    },
+    {
+      "stickerId": 25,
+      "quality": 2,
+      "name": "Killer"
+    },
+    {
+      "stickerId": 26,
+      "quality": 2,
+      "name": "Rexenator"
+    },
+    {
+      "stickerId": 27,
+      "quality": 1,
+      "name": "Your Death"
+    },
+    {
+      "stickerId": 28,
+      "quality": 2,
+      "name": "Chucky"
+    },
+    {
+      "stickerId": 29,
+      "quality": 1,
+      "name": "Earth"
+    },
+    {
+      "stickerId": 30,
+      "quality": 0,
+      "name": "Whiskers"
+    },
+    {
+      "stickerId": 31,
+      "quality": 0,
+      "name": "YO"
+    },
+    {
+      "stickerId": 32,
+      "quality": 1,
+      "name": "Spicy"
+    },
+    {
+      "stickerId": 33,
+      "quality": 1,
+      "name": "Treant"
+    },
+    {
+      "stickerId": 34,
+      "quality": 1,
+      "name": "Insignia"
+    },
+    {
+      "stickerId": 35,
+      "quality": 2,
+      "name": "Retrowave"
+    },
+    {
+      "stickerId": 36,
+      "quality": 2,
+      "name": "DIE"
+    },
+    {
+      "stickerId": 37,
+      "quality": 2,
+      "name": "Dude"
+    },
+    {
+      "stickerId": 38,
+      "quality": 2,
+      "name": "Sinister"
+    },
+    {
+      "stickerId": 39,
+      "quality": 2,
+      "name": "Question Yellow"
+    },
+    {
+      "stickerId": 40,
+      "quality": 2,
+      "name": "Question Green"
+    },
+    {
+      "stickerId": 41,
+      "quality": 2,
+      "name": "Question Blue"
+    },
+    {
+      "stickerId": 42,
+      "quality": 2,
+      "name": "Teddy"
+    },
+    {
+      "stickerId": 43,
+      "quality": 2,
+      "name": "Blue Knuckles"
+    },
+    {
+      "stickerId": 44,
+      "quality": 2,
+      "name": "Red Knuckles"
+    },
+    {
+      "stickerId": 45,
+      "quality": 2,
+      "name": "Rick"
+    },
+    {
+      "stickerId": 46,
+      "quality": 1,
+      "name": "Woody"
+    },
+    {
+      "stickerId": 47,
+      "quality": 2,
+      "name": "Wasteland"
+    },
+    {
+      "stickerId": 48,
+      "quality": 2,
+      "name": "Sparta"
+    },
+    {
+      "stickerId": 49,
+      "quality": 1,
+      "name": "Sunny Smile"
+    },
+    {
+      "stickerId": 50,
+      "quality": 0,
+      "name": "Husky"
+    },
+    {
+      "stickerId": 51,
+      "quality": 2,
+      "name": "Viking"
+    },
+    {
+      "stickerId": 52,
+      "quality": 1,
+      "name": "Lunar Smile"
+    },
+    {
+      "stickerId": 53,
+      "quality": 2,
+      "name": "Capitan The Cat"
+    },
+    {
+      "stickerId": 54,
+      "quality": 2,
+      "name": "Pumpkin"
+    },
+    {
+      "stickerId": 55,
+      "quality": 0,
+      "name": "Bird"
+    },
+    {
+      "stickerId": 56,
+      "quality": 2,
+      "name": "Pump King"
+    },
+    {
+      "stickerId": 57,
+      "quality": 2,
+      "name": "Skull The Skill"
+    },
+    {
+      "stickerId": 58,
+      "quality": 2,
+      "name": "Venom"
+    },
+    {
+      "stickerId": 59,
+      "quality": 1,
+      "name": "Just A Car"
+    },
+    {
+      "stickerId": 60,
+      "quality": 2,
+      "name": "Raccoon"
+    },
+    {
+      "stickerId": 61,
+      "quality": 2,
+      "name": "BADSANTA"
+    },
+    {
+      "stickerId": 62,
+      "quality": 0,
+      "name": "Electro"
+    },
+    {
+      "stickerId": 63,
+      "quality": 1,
+      "name": "Knight"
+    }
+  ],
+  "cases": [
+    {
+      "kind": 0,
+      "index": 1,
+      "name": "Free",
+      "currency": 0,
+      "price": 0,
+      "weights": {
+        "normal": 30,
+        "base": 15,
+        "professional": 5,
+        "legendary": 0
+      },
+      "fireStat": 0,
+      "secretWeapon": 0,
+      "moneyChance": 50,
+      "adOnly": true
+    },
+    {
+      "kind": 0,
+      "index": 2,
+      "name": "Base",
+      "currency": 0,
+      "price": 3000,
+      "weights": {
+        "normal": 25,
+        "base": 60,
+        "professional": 10,
+        "legendary": 5
+      },
+      "fireStat": 0,
+      "secretWeapon": 0,
+      "moneyChance": 0,
+      "adOnly": false
+    },
+    {
+      "kind": 0,
+      "index": 3,
+      "name": "Professional",
+      "currency": 1,
+      "price": 25,
+      "weights": {
+        "normal": 5,
+        "base": 15,
+        "professional": 60,
+        "legendary": 20
+      },
+      "fireStat": 5,
+      "secretWeapon": 0,
+      "moneyChance": 0,
+      "adOnly": false
+    },
+    {
+      "kind": 0,
+      "index": 4,
+      "name": "Legendary",
+      "currency": 1,
+      "price": 75,
+      "weights": {
+        "normal": 2,
+        "base": 13,
+        "professional": 25,
+        "legendary": 60
+      },
+      "fireStat": 10,
+      "secretWeapon": 0,
+      "moneyChance": 0,
+      "adOnly": false
+    },
+    {
+      "kind": 0,
+      "index": 5,
+      "name": "Secret",
+      "currency": 1,
+      "price": 100,
+      "weights": {
+        "normal": 0,
+        "base": 8,
+        "professional": 15,
+        "legendary": 75
+      },
+      "fireStat": 20,
+      "secretWeapon": 2,
+      "moneyChance": 0,
+      "adOnly": false
+    },
+    {
+      "kind": 1,
+      "index": 1,
+      "name": "Base",
+      "currency": 0,
+      "price": 1500,
+      "weights": {
+        "normal": 0,
+        "base": 70,
+        "professional": 20,
+        "legendary": 10
+      },
+      "fireStat": 0,
+      "secretWeapon": 0,
+      "moneyChance": 0,
+      "adOnly": false
+    },
+    {
+      "kind": 1,
+      "index": 2,
+      "name": "Professional",
+      "currency": 1,
+      "price": 10,
+      "weights": {
+        "normal": 0,
+        "base": 30,
+        "professional": 50,
+        "legendary": 20
+      },
+      "fireStat": 0,
+      "secretWeapon": 0,
+      "moneyChance": 0,
+      "adOnly": false
+    },
+    {
+      "kind": 1,
+      "index": 3,
+      "name": "Legendary",
+      "currency": 1,
+      "price": 25,
+      "weights": {
+        "normal": 0,
+        "base": 10,
+        "professional": 30,
+        "legendary": 60
+      },
+      "fireStat": 0,
+      "secretWeapon": 0,
+      "moneyChance": 0,
+      "adOnly": false
+    }
+  ],
+  "starter": {
+    "weapons": [
+      3,
+      4,
+      12
+    ],
+    "head": [
+      0,
+      8
+    ],
+    "body": [
+      0
+    ],
+    "legs": [
+      0
+    ],
+    "money": 999999,
+    "gold": 999999
+  },
+  "rewards": {
+    "nameChangePriceGold": 0,
+    "nameChangeCooldownSeconds": 3600,
+    "adSilver": 50,
+    "adGold": 1,
+    "adCooldownSeconds": 10,
+    "freeCaseGoldReward": 2
+  },
+  "pools": [
+    {
+      "id": "weapon:1",
+      "kind": 0,
+      "quality": 1,
+      "items": [
+        {
+          "weaponId": 1,
+          "skinId": 1
+        },
+        {
+          "weaponId": 1,
+          "skinId": 6
+        },
+        {
+          "weaponId": 2,
+          "skinId": 6
+        },
+        {
+          "weaponId": 3,
+          "skinId": 2
+        },
+        {
+          "weaponId": 3,
+          "skinId": 7
+        },
+        {
+          "weaponId": 3,
+          "skinId": 9
+        },
+        {
+          "weaponId": 4,
+          "skinId": 6
+        },
+        {
+          "weaponId": 5,
+          "skinId": 4
+        },
+        {
+          "weaponId": 6,
+          "skinId": 4
+        },
+        {
+          "weaponId": 6,
+          "skinId": 5
+        },
+        {
+          "weaponId": 7,
+          "skinId": 2
+        },
+        {
+          "weaponId": 8,
+          "skinId": 8
+        },
+        {
+          "weaponId": 8,
+          "skinId": 9
+        },
+        {
+          "weaponId": 9,
+          "skinId": 3
+        },
+        {
+          "weaponId": 10,
+          "skinId": 1
+        },
+        {
+          "weaponId": 11,
+          "skinId": 1
+        },
+        {
+          "weaponId": 11,
+          "skinId": 3
+        },
+        {
+          "weaponId": 12,
+          "skinId": 5
+        },
+        {
+          "weaponId": 13,
+          "skinId": 6
+        },
+        {
+          "weaponId": 13,
+          "skinId": 8
+        },
+        {
+          "weaponId": 13,
+          "skinId": 9
+        },
+        {
+          "weaponId": 14,
+          "skinId": 1
+        },
+        {
+          "weaponId": 15,
+          "skinId": 4
+        },
+        {
+          "weaponId": 16,
+          "skinId": 1
+        },
+        {
+          "weaponId": 18,
+          "skinId": 3
+        },
+        {
+          "weaponId": 18,
+          "skinId": 4
+        },
+        {
+          "weaponId": 24,
+          "skinId": 5
+        },
+        {
+          "weaponId": 27,
+          "skinId": 1
+        },
+        {
+          "weaponId": 49,
+          "skinId": 3
+        }
+      ]
+    },
+    {
+      "id": "weapon:2",
+      "kind": 0,
+      "quality": 2,
+      "items": [
+        {
+          "weaponId": 1,
+          "skinId": 2
+        },
+        {
+          "weaponId": 1,
+          "skinId": 3
+        },
+        {
+          "weaponId": 1,
+          "skinId": 8
+        },
+        {
+          "weaponId": 1,
+          "skinId": 11
+        },
+        {
+          "weaponId": 1,
+          "skinId": 12
+        },
+        {
+          "weaponId": 2,
+          "skinId": 5
+        },
+        {
+          "weaponId": 2,
+          "skinId": 7
+        },
+        {
+          "weaponId": 2,
+          "skinId": 14
+        },
+        {
+          "weaponId": 2,
+          "skinId": 15
+        },
+        {
+          "weaponId": 3,
+          "skinId": 1
+        },
+        {
+          "weaponId": 3,
+          "skinId": 3
+        },
+        {
+          "weaponId": 3,
+          "skinId": 8
+        },
+        {
+          "weaponId": 3,
+          "skinId": 11
+        },
+        {
+          "weaponId": 3,
+          "skinId": 13
+        },
+        {
+          "weaponId": 3,
+          "skinId": 14
+        },
+        {
+          "weaponId": 3,
+          "skinId": 15
+        },
+        {
+          "weaponId": 3,
+          "skinId": 16
+        },
+        {
+          "weaponId": 4,
+          "skinId": 1
+        },
+        {
+          "weaponId": 4,
+          "skinId": 8
+        },
+        {
+          "weaponId": 4,
+          "skinId": 10
+        },
+        {
+          "weaponId": 4,
+          "skinId": 23
+        },
+        {
+          "weaponId": 5,
+          "skinId": 1
+        },
+        {
+          "weaponId": 5,
+          "skinId": 2
+        },
+        {
+          "weaponId": 5,
+          "skinId": 8
+        },
+        {
+          "weaponId": 5,
+          "skinId": 11
+        },
+        {
+          "weaponId": 5,
+          "skinId": 16
+        },
+        {
+          "weaponId": 5,
+          "skinId": 19
+        },
+        {
+          "weaponId": 5,
+          "skinId": 24
+        },
+        {
+          "weaponId": 6,
+          "skinId": 1
+        },
+        {
+          "weaponId": 6,
+          "skinId": 8
+        },
+        {
+          "weaponId": 7,
+          "skinId": 1
+        },
+        {
+          "weaponId": 7,
+          "skinId": 3
+        },
+        {
+          "weaponId": 7,
+          "skinId": 6
+        },
+        {
+          "weaponId": 7,
+          "skinId": 9
+        },
+        {
+          "weaponId": 8,
+          "skinId": 1
+        },
+        {
+          "weaponId": 8,
+          "skinId": 6
+        },
+        {
+          "weaponId": 8,
+          "skinId": 11
+        },
+        {
+          "weaponId": 8,
+          "skinId": 12
+        },
+        {
+          "weaponId": 8,
+          "skinId": 13
+        },
+        {
+          "weaponId": 8,
+          "skinId": 17
+        },
+        {
+          "weaponId": 8,
+          "skinId": 19
+        },
+        {
+          "weaponId": 8,
+          "skinId": 21
+        },
+        {
+          "weaponId": 8,
+          "skinId": 28
+        },
+        {
+          "weaponId": 9,
+          "skinId": 1
+        },
+        {
+          "weaponId": 9,
+          "skinId": 2
+        },
+        {
+          "weaponId": 9,
+          "skinId": 7
+        },
+        {
+          "weaponId": 9,
+          "skinId": 9
+        },
+        {
+          "weaponId": 9,
+          "skinId": 15
+        },
+        {
+          "weaponId": 10,
+          "skinId": 4
+        },
+        {
+          "weaponId": 10,
+          "skinId": 6
+        },
+        {
+          "weaponId": 10,
+          "skinId": 7
+        },
+        {
+          "weaponId": 10,
+          "skinId": 9
+        },
+        {
+          "weaponId": 11,
+          "skinId": 2
+        },
+        {
+          "weaponId": 11,
+          "skinId": 6
+        },
+        {
+          "weaponId": 12,
+          "skinId": 1
+        },
+        {
+          "weaponId": 12,
+          "skinId": 2
+        },
+        {
+          "weaponId": 12,
+          "skinId": 6
+        },
+        {
+          "weaponId": 12,
+          "skinId": 7
+        },
+        {
+          "weaponId": 12,
+          "skinId": 12
+        },
+        {
+          "weaponId": 13,
+          "skinId": 2
+        },
+        {
+          "weaponId": 13,
+          "skinId": 3
+        },
+        {
+          "weaponId": 13,
+          "skinId": 5
+        },
+        {
+          "weaponId": 13,
+          "skinId": 13
+        },
+        {
+          "weaponId": 13,
+          "skinId": 17
+        },
+        {
+          "weaponId": 14,
+          "skinId": 2
+        },
+        {
+          "weaponId": 14,
+          "skinId": 5
+        },
+        {
+          "weaponId": 14,
+          "skinId": 6
+        },
+        {
+          "weaponId": 14,
+          "skinId": 8
+        },
+        {
+          "weaponId": 15,
+          "skinId": 1
+        },
+        {
+          "weaponId": 15,
+          "skinId": 6
+        },
+        {
+          "weaponId": 15,
+          "skinId": 7
+        },
+        {
+          "weaponId": 15,
+          "skinId": 8
+        },
+        {
+          "weaponId": 15,
+          "skinId": 9
+        },
+        {
+          "weaponId": 15,
+          "skinId": 11
+        },
+        {
+          "weaponId": 15,
+          "skinId": 14
+        },
+        {
+          "weaponId": 15,
+          "skinId": 16
+        },
+        {
+          "weaponId": 16,
+          "skinId": 3
+        },
+        {
+          "weaponId": 16,
+          "skinId": 12
+        },
+        {
+          "weaponId": 18,
+          "skinId": 1
+        },
+        {
+          "weaponId": 18,
+          "skinId": 6
+        },
+        {
+          "weaponId": 19,
+          "skinId": 1
+        },
+        {
+          "weaponId": 19,
+          "skinId": 4
+        },
+        {
+          "weaponId": 19,
+          "skinId": 5
+        },
+        {
+          "weaponId": 19,
+          "skinId": 9
+        },
+        {
+          "weaponId": 21,
+          "skinId": 3
+        },
+        {
+          "weaponId": 21,
+          "skinId": 4
+        },
+        {
+          "weaponId": 21,
+          "skinId": 5
+        },
+        {
+          "weaponId": 21,
+          "skinId": 7
+        },
+        {
+          "weaponId": 21,
+          "skinId": 14
+        },
+        {
+          "weaponId": 22,
+          "skinId": 3
+        },
+        {
+          "weaponId": 22,
+          "skinId": 4
+        },
+        {
+          "weaponId": 23,
+          "skinId": 1
+        },
+        {
+          "weaponId": 24,
+          "skinId": 1
+        },
+        {
+          "weaponId": 24,
+          "skinId": 12
+        },
+        {
+          "weaponId": 25,
+          "skinId": 1
+        },
+        {
+          "weaponId": 25,
+          "skinId": 7
+        },
+        {
+          "weaponId": 25,
+          "skinId": 9
+        },
+        {
+          "weaponId": 25,
+          "skinId": 10
+        },
+        {
+          "weaponId": 26,
+          "skinId": 1
+        },
+        {
+          "weaponId": 26,
+          "skinId": 3
+        },
+        {
+          "weaponId": 26,
+          "skinId": 4
+        },
+        {
+          "weaponId": 26,
+          "skinId": 16
+        },
+        {
+          "weaponId": 27,
+          "skinId": 3
+        },
+        {
+          "weaponId": 27,
+          "skinId": 8
+        },
+        {
+          "weaponId": 28,
+          "skinId": 4
+        },
+        {
+          "weaponId": 28,
+          "skinId": 6
+        },
+        {
+          "weaponId": 28,
+          "skinId": 7
+        },
+        {
+          "weaponId": 29,
+          "skinId": 2
+        },
+        {
+          "weaponId": 29,
+          "skinId": 3
+        },
+        {
+          "weaponId": 30,
+          "skinId": 1
+        },
+        {
+          "weaponId": 30,
+          "skinId": 2
+        },
+        {
+          "weaponId": 30,
+          "skinId": 5
+        },
+        {
+          "weaponId": 30,
+          "skinId": 13
+        },
+        {
+          "weaponId": 30,
+          "skinId": 17
+        },
+        {
+          "weaponId": 30,
+          "skinId": 18
+        },
+        {
+          "weaponId": 36,
+          "skinId": 1
+        },
+        {
+          "weaponId": 37,
+          "skinId": 2
+        },
+        {
+          "weaponId": 37,
+          "skinId": 5
+        },
+        {
+          "weaponId": 37,
+          "skinId": 7
+        },
+        {
+          "weaponId": 39,
+          "skinId": 4
+        },
+        {
+          "weaponId": 41,
+          "skinId": 3
+        },
+        {
+          "weaponId": 51,
+          "skinId": 1
+        }
+      ]
+    },
+    {
+      "id": "weapon:3",
+      "kind": 0,
+      "quality": 3,
+      "items": [
+        {
+          "weaponId": 1,
+          "skinId": 4
+        },
+        {
+          "weaponId": 1,
+          "skinId": 7
+        },
+        {
+          "weaponId": 1,
+          "skinId": 9
+        },
+        {
+          "weaponId": 1,
+          "skinId": 10
+        },
+        {
+          "weaponId": 1,
+          "skinId": 15
+        },
+        {
+          "weaponId": 1,
+          "skinId": 17
+        },
+        {
+          "weaponId": 1,
+          "skinId": 18
+        },
+        {
+          "weaponId": 1,
+          "skinId": 19
+        },
+        {
+          "weaponId": 1,
+          "skinId": 21
+        },
+        {
+          "weaponId": 1,
+          "skinId": 22
+        },
+        {
+          "weaponId": 1,
+          "skinId": 26
+        },
+        {
+          "weaponId": 1,
+          "skinId": 28
+        },
+        {
+          "weaponId": 1,
+          "skinId": 29
+        },
+        {
+          "weaponId": 1,
+          "skinId": 30
+        },
+        {
+          "weaponId": 1,
+          "skinId": 31
+        },
+        {
+          "weaponId": 1,
+          "skinId": 33
+        },
+        {
+          "weaponId": 1,
+          "skinId": 34
+        },
+        {
+          "weaponId": 1,
+          "skinId": 35
+        },
+        {
+          "weaponId": 1,
+          "skinId": 36
+        },
+        {
+          "weaponId": 1,
+          "skinId": 39
+        },
+        {
+          "weaponId": 1,
+          "skinId": 40
+        },
+        {
+          "weaponId": 2,
+          "skinId": 1
+        },
+        {
+          "weaponId": 2,
+          "skinId": 4
+        },
+        {
+          "weaponId": 2,
+          "skinId": 9
+        },
+        {
+          "weaponId": 2,
+          "skinId": 10
+        },
+        {
+          "weaponId": 2,
+          "skinId": 11
+        },
+        {
+          "weaponId": 2,
+          "skinId": 12
+        },
+        {
+          "weaponId": 2,
+          "skinId": 13
+        },
+        {
+          "weaponId": 2,
+          "skinId": 16
+        },
+        {
+          "weaponId": 2,
+          "skinId": 17
+        },
+        {
+          "weaponId": 2,
+          "skinId": 18
+        },
+        {
+          "weaponId": 2,
+          "skinId": 21
+        },
+        {
+          "weaponId": 3,
+          "skinId": 5
+        },
+        {
+          "weaponId": 3,
+          "skinId": 6
+        },
+        {
+          "weaponId": 3,
+          "skinId": 18
+        },
+        {
+          "weaponId": 3,
+          "skinId": 19
+        },
+        {
+          "weaponId": 3,
+          "skinId": 20
+        },
+        {
+          "weaponId": 3,
+          "skinId": 21
+        },
+        {
+          "weaponId": 3,
+          "skinId": 24
+        },
+        {
+          "weaponId": 4,
+          "skinId": 2
+        },
+        {
+          "weaponId": 4,
+          "skinId": 5
+        },
+        {
+          "weaponId": 4,
+          "skinId": 9
+        },
+        {
+          "weaponId": 4,
+          "skinId": 11
+        },
+        {
+          "weaponId": 4,
+          "skinId": 12
+        },
+        {
+          "weaponId": 4,
+          "skinId": 14
+        },
+        {
+          "weaponId": 4,
+          "skinId": 15
+        },
+        {
+          "weaponId": 4,
+          "skinId": 16
+        },
+        {
+          "weaponId": 4,
+          "skinId": 17
+        },
+        {
+          "weaponId": 4,
+          "skinId": 18
+        },
+        {
+          "weaponId": 5,
+          "skinId": 3
+        },
+        {
+          "weaponId": 5,
+          "skinId": 6
+        },
+        {
+          "weaponId": 5,
+          "skinId": 7
+        },
+        {
+          "weaponId": 5,
+          "skinId": 9
+        },
+        {
+          "weaponId": 5,
+          "skinId": 10
+        },
+        {
+          "weaponId": 5,
+          "skinId": 14
+        },
+        {
+          "weaponId": 5,
+          "skinId": 15
+        },
+        {
+          "weaponId": 5,
+          "skinId": 17
+        },
+        {
+          "weaponId": 5,
+          "skinId": 18
+        },
+        {
+          "weaponId": 5,
+          "skinId": 20
+        },
+        {
+          "weaponId": 5,
+          "skinId": 21
+        },
+        {
+          "weaponId": 5,
+          "skinId": 22
+        },
+        {
+          "weaponId": 5,
+          "skinId": 23
+        },
+        {
+          "weaponId": 5,
+          "skinId": 25
+        },
+        {
+          "weaponId": 5,
+          "skinId": 26
+        },
+        {
+          "weaponId": 5,
+          "skinId": 27
+        },
+        {
+          "weaponId": 5,
+          "skinId": 29
+        },
+        {
+          "weaponId": 5,
+          "skinId": 30
+        },
+        {
+          "weaponId": 6,
+          "skinId": 3
+        },
+        {
+          "weaponId": 6,
+          "skinId": 6
+        },
+        {
+          "weaponId": 6,
+          "skinId": 9
+        },
+        {
+          "weaponId": 6,
+          "skinId": 10
+        },
+        {
+          "weaponId": 6,
+          "skinId": 14
+        },
+        {
+          "weaponId": 7,
+          "skinId": 4
+        },
+        {
+          "weaponId": 7,
+          "skinId": 5
+        },
+        {
+          "weaponId": 7,
+          "skinId": 7
+        },
+        {
+          "weaponId": 7,
+          "skinId": 10
+        },
+        {
+          "weaponId": 7,
+          "skinId": 11
+        },
+        {
+          "weaponId": 7,
+          "skinId": 12
+        },
+        {
+          "weaponId": 7,
+          "skinId": 13
+        },
+        {
+          "weaponId": 7,
+          "skinId": 17
+        },
+        {
+          "weaponId": 8,
+          "skinId": 3
+        },
+        {
+          "weaponId": 8,
+          "skinId": 4
+        },
+        {
+          "weaponId": 8,
+          "skinId": 7
+        },
+        {
+          "weaponId": 8,
+          "skinId": 10
+        },
+        {
+          "weaponId": 8,
+          "skinId": 14
+        },
+        {
+          "weaponId": 8,
+          "skinId": 15
+        },
+        {
+          "weaponId": 8,
+          "skinId": 18
+        },
+        {
+          "weaponId": 8,
+          "skinId": 22
+        },
+        {
+          "weaponId": 8,
+          "skinId": 23
+        },
+        {
+          "weaponId": 8,
+          "skinId": 24
+        },
+        {
+          "weaponId": 8,
+          "skinId": 26
+        },
+        {
+          "weaponId": 8,
+          "skinId": 30
+        },
+        {
+          "weaponId": 9,
+          "skinId": 4
+        },
+        {
+          "weaponId": 9,
+          "skinId": 5
+        },
+        {
+          "weaponId": 9,
+          "skinId": 10
+        },
+        {
+          "weaponId": 9,
+          "skinId": 11
+        },
+        {
+          "weaponId": 9,
+          "skinId": 12
+        },
+        {
+          "weaponId": 9,
+          "skinId": 13
+        },
+        {
+          "weaponId": 9,
+          "skinId": 14
+        },
+        {
+          "weaponId": 9,
+          "skinId": 16
+        },
+        {
+          "weaponId": 9,
+          "skinId": 17
+        },
+        {
+          "weaponId": 9,
+          "skinId": 18
+        },
+        {
+          "weaponId": 9,
+          "skinId": 20
+        },
+        {
+          "weaponId": 10,
+          "skinId": 2
+        },
+        {
+          "weaponId": 10,
+          "skinId": 3
+        },
+        {
+          "weaponId": 10,
+          "skinId": 8
+        },
+        {
+          "weaponId": 10,
+          "skinId": 10
+        },
+        {
+          "weaponId": 10,
+          "skinId": 11
+        },
+        {
+          "weaponId": 10,
+          "skinId": 13
+        },
+        {
+          "weaponId": 10,
+          "skinId": 15
+        },
+        {
+          "weaponId": 10,
+          "skinId": 16
+        },
+        {
+          "weaponId": 11,
+          "skinId": 4
+        },
+        {
+          "weaponId": 12,
+          "skinId": 3
+        },
+        {
+          "weaponId": 12,
+          "skinId": 9
+        },
+        {
+          "weaponId": 12,
+          "skinId": 10
+        },
+        {
+          "weaponId": 12,
+          "skinId": 11
+        },
+        {
+          "weaponId": 12,
+          "skinId": 13
+        },
+        {
+          "weaponId": 12,
+          "skinId": 14
+        },
+        {
+          "weaponId": 12,
+          "skinId": 16
+        },
+        {
+          "weaponId": 12,
+          "skinId": 18
+        },
+        {
+          "weaponId": 13,
+          "skinId": 1
+        },
+        {
+          "weaponId": 13,
+          "skinId": 10
+        },
+        {
+          "weaponId": 13,
+          "skinId": 11
+        },
+        {
+          "weaponId": 13,
+          "skinId": 12
+        },
+        {
+          "weaponId": 13,
+          "skinId": 14
+        },
+        {
+          "weaponId": 13,
+          "skinId": 15
+        },
+        {
+          "weaponId": 13,
+          "skinId": 16
+        },
+        {
+          "weaponId": 14,
+          "skinId": 3
+        },
+        {
+          "weaponId": 14,
+          "skinId": 4
+        },
+        {
+          "weaponId": 14,
+          "skinId": 7
+        },
+        {
+          "weaponId": 14,
+          "skinId": 10
+        },
+        {
+          "weaponId": 14,
+          "skinId": 11
+        },
+        {
+          "weaponId": 15,
+          "skinId": 3
+        },
+        {
+          "weaponId": 15,
+          "skinId": 5
+        },
+        {
+          "weaponId": 15,
+          "skinId": 13
+        },
+        {
+          "weaponId": 16,
+          "skinId": 2
+        },
+        {
+          "weaponId": 16,
+          "skinId": 5
+        },
+        {
+          "weaponId": 16,
+          "skinId": 6
+        },
+        {
+          "weaponId": 16,
+          "skinId": 7
+        },
+        {
+          "weaponId": 16,
+          "skinId": 8
+        },
+        {
+          "weaponId": 16,
+          "skinId": 10
+        },
+        {
+          "weaponId": 16,
+          "skinId": 13
+        },
+        {
+          "weaponId": 18,
+          "skinId": 2
+        },
+        {
+          "weaponId": 18,
+          "skinId": 8
+        },
+        {
+          "weaponId": 18,
+          "skinId": 9
+        },
+        {
+          "weaponId": 18,
+          "skinId": 12
+        },
+        {
+          "weaponId": 18,
+          "skinId": 13
+        },
+        {
+          "weaponId": 18,
+          "skinId": 14
+        },
+        {
+          "weaponId": 18,
+          "skinId": 15
+        },
+        {
+          "weaponId": 18,
+          "skinId": 16
+        },
+        {
+          "weaponId": 18,
+          "skinId": 17
+        },
+        {
+          "weaponId": 18,
+          "skinId": 18
+        },
+        {
+          "weaponId": 18,
+          "skinId": 19
+        },
+        {
+          "weaponId": 18,
+          "skinId": 20
+        },
+        {
+          "weaponId": 18,
+          "skinId": 22
+        },
+        {
+          "weaponId": 18,
+          "skinId": 23
+        },
+        {
+          "weaponId": 19,
+          "skinId": 3
+        },
+        {
+          "weaponId": 19,
+          "skinId": 6
+        },
+        {
+          "weaponId": 19,
+          "skinId": 10
+        },
+        {
+          "weaponId": 19,
+          "skinId": 11
+        },
+        {
+          "weaponId": 19,
+          "skinId": 12
+        },
+        {
+          "weaponId": 19,
+          "skinId": 13
+        },
+        {
+          "weaponId": 19,
+          "skinId": 14
+        },
+        {
+          "weaponId": 21,
+          "skinId": 1
+        },
+        {
+          "weaponId": 21,
+          "skinId": 2
+        },
+        {
+          "weaponId": 21,
+          "skinId": 6
+        },
+        {
+          "weaponId": 21,
+          "skinId": 8
+        },
+        {
+          "weaponId": 21,
+          "skinId": 10
+        },
+        {
+          "weaponId": 21,
+          "skinId": 11
+        },
+        {
+          "weaponId": 21,
+          "skinId": 12
+        },
+        {
+          "weaponId": 21,
+          "skinId": 13
+        },
+        {
+          "weaponId": 21,
+          "skinId": 15
+        },
+        {
+          "weaponId": 21,
+          "skinId": 16
+        },
+        {
+          "weaponId": 22,
+          "skinId": 1
+        },
+        {
+          "weaponId": 22,
+          "skinId": 2
+        },
+        {
+          "weaponId": 22,
+          "skinId": 6
+        },
+        {
+          "weaponId": 22,
+          "skinId": 7
+        },
+        {
+          "weaponId": 22,
+          "skinId": 8
+        },
+        {
+          "weaponId": 22,
+          "skinId": 9
+        },
+        {
+          "weaponId": 22,
+          "skinId": 10
+        },
+        {
+          "weaponId": 22,
+          "skinId": 11
+        },
+        {
+          "weaponId": 23,
+          "skinId": 2
+        },
+        {
+          "weaponId": 23,
+          "skinId": 4
+        },
+        {
+          "weaponId": 23,
+          "skinId": 5
+        },
+        {
+          "weaponId": 24,
+          "skinId": 2
+        },
+        {
+          "weaponId": 24,
+          "skinId": 7
+        },
+        {
+          "weaponId": 24,
+          "skinId": 8
+        },
+        {
+          "weaponId": 24,
+          "skinId": 9
+        },
+        {
+          "weaponId": 24,
+          "skinId": 10
+        },
+        {
+          "weaponId": 24,
+          "skinId": 11
+        },
+        {
+          "weaponId": 24,
+          "skinId": 13
+        },
+        {
+          "weaponId": 25,
+          "skinId": 3
+        },
+        {
+          "weaponId": 25,
+          "skinId": 4
+        },
+        {
+          "weaponId": 25,
+          "skinId": 5
+        },
+        {
+          "weaponId": 25,
+          "skinId": 6
+        },
+        {
+          "weaponId": 25,
+          "skinId": 8
+        },
+        {
+          "weaponId": 26,
+          "skinId": 2
+        },
+        {
+          "weaponId": 26,
+          "skinId": 5
+        },
+        {
+          "weaponId": 26,
+          "skinId": 6
+        },
+        {
+          "weaponId": 26,
+          "skinId": 7
+        },
+        {
+          "weaponId": 26,
+          "skinId": 8
+        },
+        {
+          "weaponId": 26,
+          "skinId": 9
+        },
+        {
+          "weaponId": 26,
+          "skinId": 10
+        },
+        {
+          "weaponId": 26,
+          "skinId": 11
+        },
+        {
+          "weaponId": 26,
+          "skinId": 12
+        },
+        {
+          "weaponId": 26,
+          "skinId": 13
+        },
+        {
+          "weaponId": 26,
+          "skinId": 18
+        },
+        {
+          "weaponId": 27,
+          "skinId": 2
+        },
+        {
+          "weaponId": 27,
+          "skinId": 4
+        },
+        {
+          "weaponId": 27,
+          "skinId": 5
+        },
+        {
+          "weaponId": 27,
+          "skinId": 6
+        },
+        {
+          "weaponId": 27,
+          "skinId": 7
+        },
+        {
+          "weaponId": 27,
+          "skinId": 9
+        },
+        {
+          "weaponId": 27,
+          "skinId": 10
+        },
+        {
+          "weaponId": 27,
+          "skinId": 12
+        },
+        {
+          "weaponId": 28,
+          "skinId": 1
+        },
+        {
+          "weaponId": 28,
+          "skinId": 2
+        },
+        {
+          "weaponId": 28,
+          "skinId": 5
+        },
+        {
+          "weaponId": 28,
+          "skinId": 8
+        },
+        {
+          "weaponId": 28,
+          "skinId": 9
+        },
+        {
+          "weaponId": 28,
+          "skinId": 10
+        },
+        {
+          "weaponId": 28,
+          "skinId": 11
+        },
+        {
+          "weaponId": 28,
+          "skinId": 12
+        },
+        {
+          "weaponId": 28,
+          "skinId": 15
+        },
+        {
+          "weaponId": 29,
+          "skinId": 1
+        },
+        {
+          "weaponId": 29,
+          "skinId": 4
+        },
+        {
+          "weaponId": 29,
+          "skinId": 5
+        },
+        {
+          "weaponId": 29,
+          "skinId": 6
+        },
+        {
+          "weaponId": 29,
+          "skinId": 7
+        },
+        {
+          "weaponId": 30,
+          "skinId": 3
+        },
+        {
+          "weaponId": 30,
+          "skinId": 4
+        },
+        {
+          "weaponId": 30,
+          "skinId": 7
+        },
+        {
+          "weaponId": 30,
+          "skinId": 8
+        },
+        {
+          "weaponId": 30,
+          "skinId": 10
+        },
+        {
+          "weaponId": 30,
+          "skinId": 11
+        },
+        {
+          "weaponId": 30,
+          "skinId": 12
+        },
+        {
+          "weaponId": 30,
+          "skinId": 15
+        },
+        {
+          "weaponId": 30,
+          "skinId": 19
+        },
+        {
+          "weaponId": 36,
+          "skinId": 2
+        },
+        {
+          "weaponId": 36,
+          "skinId": 3
+        },
+        {
+          "weaponId": 36,
+          "skinId": 4
+        },
+        {
+          "weaponId": 36,
+          "skinId": 5
+        },
+        {
+          "weaponId": 36,
+          "skinId": 6
+        },
+        {
+          "weaponId": 36,
+          "skinId": 7
+        },
+        {
+          "weaponId": 36,
+          "skinId": 8
+        },
+        {
+          "weaponId": 36,
+          "skinId": 9
+        },
+        {
+          "weaponId": 37,
+          "skinId": 1
+        },
+        {
+          "weaponId": 37,
+          "skinId": 3
+        },
+        {
+          "weaponId": 37,
+          "skinId": 4
+        },
+        {
+          "weaponId": 37,
+          "skinId": 6
+        },
+        {
+          "weaponId": 37,
+          "skinId": 8
+        },
+        {
+          "weaponId": 37,
+          "skinId": 9
+        },
+        {
+          "weaponId": 37,
+          "skinId": 10
+        },
+        {
+          "weaponId": 37,
+          "skinId": 11
+        },
+        {
+          "weaponId": 37,
+          "skinId": 12
+        },
+        {
+          "weaponId": 37,
+          "skinId": 13
+        },
+        {
+          "weaponId": 38,
+          "skinId": 1
+        },
+        {
+          "weaponId": 38,
+          "skinId": 2
+        },
+        {
+          "weaponId": 38,
+          "skinId": 3
+        },
+        {
+          "weaponId": 38,
+          "skinId": 6
+        },
+        {
+          "weaponId": 38,
+          "skinId": 7
+        },
+        {
+          "weaponId": 39,
+          "skinId": 1
+        },
+        {
+          "weaponId": 39,
+          "skinId": 2
+        },
+        {
+          "weaponId": 39,
+          "skinId": 5
+        },
+        {
+          "weaponId": 41,
+          "skinId": 1
+        },
+        {
+          "weaponId": 41,
+          "skinId": 4
+        },
+        {
+          "weaponId": 41,
+          "skinId": 6
+        },
+        {
+          "weaponId": 41,
+          "skinId": 8
+        },
+        {
+          "weaponId": 42,
+          "skinId": 1
+        },
+        {
+          "weaponId": 42,
+          "skinId": 2
+        },
+        {
+          "weaponId": 42,
+          "skinId": 3
+        },
+        {
+          "weaponId": 42,
+          "skinId": 4
+        },
+        {
+          "weaponId": 42,
+          "skinId": 8
+        },
+        {
+          "weaponId": 43,
+          "skinId": 1
+        },
+        {
+          "weaponId": 43,
+          "skinId": 2
+        },
+        {
+          "weaponId": 43,
+          "skinId": 3
+        },
+        {
+          "weaponId": 43,
+          "skinId": 5
+        },
+        {
+          "weaponId": 49,
+          "skinId": 1
+        },
+        {
+          "weaponId": 49,
+          "skinId": 4
+        },
+        {
+          "weaponId": 49,
+          "skinId": 5
+        },
+        {
+          "weaponId": 49,
+          "skinId": 8
+        },
+        {
+          "weaponId": 49,
+          "skinId": 13
+        },
+        {
+          "weaponId": 50,
+          "skinId": 2
+        },
+        {
+          "weaponId": 51,
+          "skinId": 2
+        },
+        {
+          "weaponId": 51,
+          "skinId": 4
+        }
+      ]
+    },
+    {
+      "id": "weapon:4",
+      "kind": 0,
+      "quality": 4,
+      "items": [
+        {
+          "weaponId": 1,
+          "skinId": 5
+        },
+        {
+          "weaponId": 1,
+          "skinId": 13
+        },
+        {
+          "weaponId": 1,
+          "skinId": 14
+        },
+        {
+          "weaponId": 1,
+          "skinId": 16
+        },
+        {
+          "weaponId": 1,
+          "skinId": 20
+        },
+        {
+          "weaponId": 1,
+          "skinId": 23
+        },
+        {
+          "weaponId": 1,
+          "skinId": 24
+        },
+        {
+          "weaponId": 1,
+          "skinId": 25
+        },
+        {
+          "weaponId": 1,
+          "skinId": 27
+        },
+        {
+          "weaponId": 1,
+          "skinId": 32
+        },
+        {
+          "weaponId": 1,
+          "skinId": 37
+        },
+        {
+          "weaponId": 1,
+          "skinId": 38
+        },
+        {
+          "weaponId": 1,
+          "skinId": 41
+        },
+        {
+          "weaponId": 2,
+          "skinId": 2
+        },
+        {
+          "weaponId": 2,
+          "skinId": 3
+        },
+        {
+          "weaponId": 2,
+          "skinId": 8
+        },
+        {
+          "weaponId": 2,
+          "skinId": 19
+        },
+        {
+          "weaponId": 2,
+          "skinId": 20
+        },
+        {
+          "weaponId": 2,
+          "skinId": 22
+        },
+        {
+          "weaponId": 2,
+          "skinId": 23
+        },
+        {
+          "weaponId": 3,
+          "skinId": 4
+        },
+        {
+          "weaponId": 3,
+          "skinId": 10
+        },
+        {
+          "weaponId": 3,
+          "skinId": 12
+        },
+        {
+          "weaponId": 3,
+          "skinId": 17
+        },
+        {
+          "weaponId": 3,
+          "skinId": 22
+        },
+        {
+          "weaponId": 3,
+          "skinId": 23
+        },
+        {
+          "weaponId": 3,
+          "skinId": 25
+        },
+        {
+          "weaponId": 4,
+          "skinId": 3
+        },
+        {
+          "weaponId": 4,
+          "skinId": 4
+        },
+        {
+          "weaponId": 4,
+          "skinId": 7
+        },
+        {
+          "weaponId": 4,
+          "skinId": 13
+        },
+        {
+          "weaponId": 4,
+          "skinId": 19
+        },
+        {
+          "weaponId": 4,
+          "skinId": 20
+        },
+        {
+          "weaponId": 4,
+          "skinId": 21
+        },
+        {
+          "weaponId": 4,
+          "skinId": 22
+        },
+        {
+          "weaponId": 5,
+          "skinId": 5
+        },
+        {
+          "weaponId": 5,
+          "skinId": 12
+        },
+        {
+          "weaponId": 5,
+          "skinId": 13
+        },
+        {
+          "weaponId": 5,
+          "skinId": 28
+        },
+        {
+          "weaponId": 5,
+          "skinId": 31
+        },
+        {
+          "weaponId": 6,
+          "skinId": 2
+        },
+        {
+          "weaponId": 6,
+          "skinId": 7
+        },
+        {
+          "weaponId": 6,
+          "skinId": 11
+        },
+        {
+          "weaponId": 6,
+          "skinId": 12
+        },
+        {
+          "weaponId": 6,
+          "skinId": 13
+        },
+        {
+          "weaponId": 7,
+          "skinId": 8
+        },
+        {
+          "weaponId": 7,
+          "skinId": 14
+        },
+        {
+          "weaponId": 7,
+          "skinId": 15
+        },
+        {
+          "weaponId": 7,
+          "skinId": 16
+        },
+        {
+          "weaponId": 8,
+          "skinId": 2
+        },
+        {
+          "weaponId": 8,
+          "skinId": 5
+        },
+        {
+          "weaponId": 8,
+          "skinId": 16
+        },
+        {
+          "weaponId": 8,
+          "skinId": 20
+        },
+        {
+          "weaponId": 8,
+          "skinId": 25
+        },
+        {
+          "weaponId": 8,
+          "skinId": 27
+        },
+        {
+          "weaponId": 8,
+          "skinId": 29
+        },
+        {
+          "weaponId": 8,
+          "skinId": 31
+        },
+        {
+          "weaponId": 9,
+          "skinId": 6
+        },
+        {
+          "weaponId": 9,
+          "skinId": 8
+        },
+        {
+          "weaponId": 9,
+          "skinId": 19
+        },
+        {
+          "weaponId": 10,
+          "skinId": 5
+        },
+        {
+          "weaponId": 10,
+          "skinId": 12
+        },
+        {
+          "weaponId": 10,
+          "skinId": 14
+        },
+        {
+          "weaponId": 11,
+          "skinId": 5
+        },
+        {
+          "weaponId": 11,
+          "skinId": 7
+        },
+        {
+          "weaponId": 11,
+          "skinId": 8
+        },
+        {
+          "weaponId": 11,
+          "skinId": 9
+        },
+        {
+          "weaponId": 12,
+          "skinId": 4
+        },
+        {
+          "weaponId": 12,
+          "skinId": 8
+        },
+        {
+          "weaponId": 12,
+          "skinId": 15
+        },
+        {
+          "weaponId": 12,
+          "skinId": 17
+        },
+        {
+          "weaponId": 13,
+          "skinId": 4
+        },
+        {
+          "weaponId": 13,
+          "skinId": 7
+        },
+        {
+          "weaponId": 13,
+          "skinId": 18
+        },
+        {
+          "weaponId": 13,
+          "skinId": 19
+        },
+        {
+          "weaponId": 14,
+          "skinId": 9
+        },
+        {
+          "weaponId": 14,
+          "skinId": 12
+        },
+        {
+          "weaponId": 15,
+          "skinId": 2
+        },
+        {
+          "weaponId": 15,
+          "skinId": 10
+        },
+        {
+          "weaponId": 15,
+          "skinId": 12
+        },
+        {
+          "weaponId": 15,
+          "skinId": 15
+        },
+        {
+          "weaponId": 15,
+          "skinId": 17
+        },
+        {
+          "weaponId": 15,
+          "skinId": 18
+        },
+        {
+          "weaponId": 15,
+          "skinId": 19
+        },
+        {
+          "weaponId": 16,
+          "skinId": 4
+        },
+        {
+          "weaponId": 16,
+          "skinId": 9
+        },
+        {
+          "weaponId": 16,
+          "skinId": 11
+        },
+        {
+          "weaponId": 18,
+          "skinId": 5
+        },
+        {
+          "weaponId": 18,
+          "skinId": 7
+        },
+        {
+          "weaponId": 18,
+          "skinId": 10
+        },
+        {
+          "weaponId": 18,
+          "skinId": 11
+        },
+        {
+          "weaponId": 18,
+          "skinId": 21
+        },
+        {
+          "weaponId": 18,
+          "skinId": 24
+        },
+        {
+          "weaponId": 18,
+          "skinId": 25
+        },
+        {
+          "weaponId": 18,
+          "skinId": 26
+        },
+        {
+          "weaponId": 19,
+          "skinId": 2
+        },
+        {
+          "weaponId": 19,
+          "skinId": 7
+        },
+        {
+          "weaponId": 19,
+          "skinId": 8
+        },
+        {
+          "weaponId": 19,
+          "skinId": 15
+        },
+        {
+          "weaponId": 19,
+          "skinId": 16
+        },
+        {
+          "weaponId": 21,
+          "skinId": 9
+        },
+        {
+          "weaponId": 21,
+          "skinId": 17
+        },
+        {
+          "weaponId": 22,
+          "skinId": 5
+        },
+        {
+          "weaponId": 22,
+          "skinId": 12
+        },
+        {
+          "weaponId": 22,
+          "skinId": 13
+        },
+        {
+          "weaponId": 23,
+          "skinId": 3
+        },
+        {
+          "weaponId": 24,
+          "skinId": 3
+        },
+        {
+          "weaponId": 24,
+          "skinId": 4
+        },
+        {
+          "weaponId": 24,
+          "skinId": 6
+        },
+        {
+          "weaponId": 24,
+          "skinId": 14
+        },
+        {
+          "weaponId": 24,
+          "skinId": 15
+        },
+        {
+          "weaponId": 24,
+          "skinId": 16
+        },
+        {
+          "weaponId": 25,
+          "skinId": 2
+        },
+        {
+          "weaponId": 26,
+          "skinId": 14
+        },
+        {
+          "weaponId": 26,
+          "skinId": 15
+        },
+        {
+          "weaponId": 26,
+          "skinId": 17
+        },
+        {
+          "weaponId": 26,
+          "skinId": 19
+        },
+        {
+          "weaponId": 27,
+          "skinId": 11
+        },
+        {
+          "weaponId": 27,
+          "skinId": 13
+        },
+        {
+          "weaponId": 28,
+          "skinId": 3
+        },
+        {
+          "weaponId": 28,
+          "skinId": 13
+        },
+        {
+          "weaponId": 30,
+          "skinId": 6
+        },
+        {
+          "weaponId": 30,
+          "skinId": 9
+        },
+        {
+          "weaponId": 30,
+          "skinId": 14
+        },
+        {
+          "weaponId": 30,
+          "skinId": 16
+        },
+        {
+          "weaponId": 30,
+          "skinId": 20
+        },
+        {
+          "weaponId": 37,
+          "skinId": 14
+        },
+        {
+          "weaponId": 37,
+          "skinId": 15
+        },
+        {
+          "weaponId": 38,
+          "skinId": 4
+        },
+        {
+          "weaponId": 38,
+          "skinId": 5
+        },
+        {
+          "weaponId": 38,
+          "skinId": 8
+        },
+        {
+          "weaponId": 39,
+          "skinId": 3
+        },
+        {
+          "weaponId": 39,
+          "skinId": 6
+        },
+        {
+          "weaponId": 41,
+          "skinId": 2
+        },
+        {
+          "weaponId": 41,
+          "skinId": 5
+        },
+        {
+          "weaponId": 41,
+          "skinId": 7
+        },
+        {
+          "weaponId": 42,
+          "skinId": 5
+        },
+        {
+          "weaponId": 42,
+          "skinId": 6
+        },
+        {
+          "weaponId": 42,
+          "skinId": 7
+        },
+        {
+          "weaponId": 43,
+          "skinId": 4
+        },
+        {
+          "weaponId": 49,
+          "skinId": 2
+        },
+        {
+          "weaponId": 49,
+          "skinId": 6
+        },
+        {
+          "weaponId": 49,
+          "skinId": 7
+        },
+        {
+          "weaponId": 49,
+          "skinId": 9
+        },
+        {
+          "weaponId": 49,
+          "skinId": 10
+        },
+        {
+          "weaponId": 49,
+          "skinId": 11
+        },
+        {
+          "weaponId": 49,
+          "skinId": 12
+        },
+        {
+          "weaponId": 49,
+          "skinId": 14
+        },
+        {
+          "weaponId": 50,
+          "skinId": 1
+        },
+        {
+          "weaponId": 50,
+          "skinId": 3
+        },
+        {
+          "weaponId": 50,
+          "skinId": 4
+        },
+        {
+          "weaponId": 51,
+          "skinId": 3
+        },
+        {
+          "weaponId": 51,
+          "skinId": 5
+        },
+        {
+          "weaponId": 51,
+          "skinId": 6
+        },
+        {
+          "weaponId": 51,
+          "skinId": 7
+        },
+        {
+          "weaponId": 51,
+          "skinId": 8
+        }
+      ]
+    },
+    {
+      "id": "weapon:secret",
+      "kind": 0,
+      "quality": 5,
+      "items": [
+        {
+          "weaponId": 31,
+          "skinId": 1
+        },
+        {
+          "weaponId": 31,
+          "skinId": 2
+        },
+        {
+          "weaponId": 31,
+          "skinId": 3
+        },
+        {
+          "weaponId": 31,
+          "skinId": 4
+        },
+        {
+          "weaponId": 31,
+          "skinId": 5
+        },
+        {
+          "weaponId": 31,
+          "skinId": 6
+        },
+        {
+          "weaponId": 31,
+          "skinId": 7
+        },
+        {
+          "weaponId": 31,
+          "skinId": 8
+        },
+        {
+          "weaponId": 31,
+          "skinId": 9
+        },
+        {
+          "weaponId": 31,
+          "skinId": 10
+        },
+        {
+          "weaponId": 31,
+          "skinId": 11
+        },
+        {
+          "weaponId": 31,
+          "skinId": 12
+        },
+        {
+          "weaponId": 31,
+          "skinId": 13
+        },
+        {
+          "weaponId": 31,
+          "skinId": 14
+        },
+        {
+          "weaponId": 31,
+          "skinId": 15
+        },
+        {
+          "weaponId": 32,
+          "skinId": 1
+        },
+        {
+          "weaponId": 32,
+          "skinId": 2
+        },
+        {
+          "weaponId": 32,
+          "skinId": 3
+        },
+        {
+          "weaponId": 32,
+          "skinId": 4
+        },
+        {
+          "weaponId": 32,
+          "skinId": 5
+        },
+        {
+          "weaponId": 32,
+          "skinId": 6
+        },
+        {
+          "weaponId": 32,
+          "skinId": 7
+        },
+        {
+          "weaponId": 32,
+          "skinId": 8
+        },
+        {
+          "weaponId": 32,
+          "skinId": 9
+        },
+        {
+          "weaponId": 32,
+          "skinId": 10
+        },
+        {
+          "weaponId": 33,
+          "skinId": 1
+        },
+        {
+          "weaponId": 33,
+          "skinId": 2
+        },
+        {
+          "weaponId": 33,
+          "skinId": 3
+        },
+        {
+          "weaponId": 33,
+          "skinId": 4
+        },
+        {
+          "weaponId": 33,
+          "skinId": 5
+        },
+        {
+          "weaponId": 33,
+          "skinId": 6
+        },
+        {
+          "weaponId": 33,
+          "skinId": 7
+        },
+        {
+          "weaponId": 33,
+          "skinId": 8
+        },
+        {
+          "weaponId": 33,
+          "skinId": 9
+        },
+        {
+          "weaponId": 33,
+          "skinId": 10
+        },
+        {
+          "weaponId": 33,
+          "skinId": 11
+        },
+        {
+          "weaponId": 33,
+          "skinId": 12
+        },
+        {
+          "weaponId": 33,
+          "skinId": 13
+        },
+        {
+          "weaponId": 33,
+          "skinId": 14
+        },
+        {
+          "weaponId": 33,
+          "skinId": 15
+        },
+        {
+          "weaponId": 33,
+          "skinId": 16
+        },
+        {
+          "weaponId": 33,
+          "skinId": 17
+        },
+        {
+          "weaponId": 34,
+          "skinId": 1
+        },
+        {
+          "weaponId": 34,
+          "skinId": 2
+        },
+        {
+          "weaponId": 34,
+          "skinId": 3
+        },
+        {
+          "weaponId": 34,
+          "skinId": 4
+        },
+        {
+          "weaponId": 34,
+          "skinId": 5
+        },
+        {
+          "weaponId": 34,
+          "skinId": 6
+        },
+        {
+          "weaponId": 34,
+          "skinId": 7
+        },
+        {
+          "weaponId": 34,
+          "skinId": 8
+        },
+        {
+          "weaponId": 34,
+          "skinId": 9
+        },
+        {
+          "weaponId": 34,
+          "skinId": 10
+        },
+        {
+          "weaponId": 34,
+          "skinId": 11
+        },
+        {
+          "weaponId": 34,
+          "skinId": 12
+        },
+        {
+          "weaponId": 34,
+          "skinId": 13
+        },
+        {
+          "weaponId": 35,
+          "skinId": 1
+        },
+        {
+          "weaponId": 35,
+          "skinId": 2
+        },
+        {
+          "weaponId": 35,
+          "skinId": 3
+        },
+        {
+          "weaponId": 35,
+          "skinId": 4
+        },
+        {
+          "weaponId": 35,
+          "skinId": 5
+        },
+        {
+          "weaponId": 35,
+          "skinId": 6
+        },
+        {
+          "weaponId": 35,
+          "skinId": 7
+        },
+        {
+          "weaponId": 35,
+          "skinId": 8
+        },
+        {
+          "weaponId": 35,
+          "skinId": 9
+        },
+        {
+          "weaponId": 40,
+          "skinId": 1
+        },
+        {
+          "weaponId": 40,
+          "skinId": 2
+        },
+        {
+          "weaponId": 40,
+          "skinId": 3
+        },
+        {
+          "weaponId": 40,
+          "skinId": 4
+        },
+        {
+          "weaponId": 40,
+          "skinId": 5
+        },
+        {
+          "weaponId": 40,
+          "skinId": 6
+        },
+        {
+          "weaponId": 40,
+          "skinId": 7
+        },
+        {
+          "weaponId": 40,
+          "skinId": 8
+        },
+        {
+          "weaponId": 44,
+          "skinId": 1
+        },
+        {
+          "weaponId": 44,
+          "skinId": 2
+        },
+        {
+          "weaponId": 44,
+          "skinId": 3
+        },
+        {
+          "weaponId": 44,
+          "skinId": 4
+        },
+        {
+          "weaponId": 44,
+          "skinId": 5
+        },
+        {
+          "weaponId": 44,
+          "skinId": 6
+        },
+        {
+          "weaponId": 44,
+          "skinId": 7
+        },
+        {
+          "weaponId": 44,
+          "skinId": 8
+        },
+        {
+          "weaponId": 44,
+          "skinId": 9
+        },
+        {
+          "weaponId": 44,
+          "skinId": 10
+        },
+        {
+          "weaponId": 44,
+          "skinId": 11
+        },
+        {
+          "weaponId": 44,
+          "skinId": 12
+        },
+        {
+          "weaponId": 44,
+          "skinId": 13
+        },
+        {
+          "weaponId": 45,
+          "skinId": 1
+        },
+        {
+          "weaponId": 45,
+          "skinId": 2
+        },
+        {
+          "weaponId": 45,
+          "skinId": 3
+        },
+        {
+          "weaponId": 45,
+          "skinId": 4
+        },
+        {
+          "weaponId": 45,
+          "skinId": 5
+        },
+        {
+          "weaponId": 45,
+          "skinId": 6
+        },
+        {
+          "weaponId": 45,
+          "skinId": 7
+        },
+        {
+          "weaponId": 45,
+          "skinId": 8
+        },
+        {
+          "weaponId": 45,
+          "skinId": 9
+        },
+        {
+          "weaponId": 45,
+          "skinId": 10
+        },
+        {
+          "weaponId": 45,
+          "skinId": 11
+        },
+        {
+          "weaponId": 45,
+          "skinId": 12
+        },
+        {
+          "weaponId": 45,
+          "skinId": 13
+        },
+        {
+          "weaponId": 45,
+          "skinId": 14
+        },
+        {
+          "weaponId": 45,
+          "skinId": 15
+        },
+        {
+          "weaponId": 45,
+          "skinId": 16
+        },
+        {
+          "weaponId": 45,
+          "skinId": 17
+        },
+        {
+          "weaponId": 45,
+          "skinId": 18
+        },
+        {
+          "weaponId": 45,
+          "skinId": 19
+        },
+        {
+          "weaponId": 48,
+          "skinId": 1
+        },
+        {
+          "weaponId": 48,
+          "skinId": 2
+        },
+        {
+          "weaponId": 48,
+          "skinId": 3
+        },
+        {
+          "weaponId": 48,
+          "skinId": 4
+        },
+        {
+          "weaponId": 48,
+          "skinId": 5
+        },
+        {
+          "weaponId": 48,
+          "skinId": 6
+        },
+        {
+          "weaponId": 48,
+          "skinId": 7
+        },
+        {
+          "weaponId": 48,
+          "skinId": 8
+        },
+        {
+          "weaponId": 48,
+          "skinId": 9
+        },
+        {
+          "weaponId": 53,
+          "skinId": 1
+        },
+        {
+          "weaponId": 53,
+          "skinId": 2
+        },
+        {
+          "weaponId": 53,
+          "skinId": 3
+        },
+        {
+          "weaponId": 53,
+          "skinId": 4
+        },
+        {
+          "weaponId": 53,
+          "skinId": 5
+        },
+        {
+          "weaponId": 53,
+          "skinId": 6
+        }
+      ]
+    },
+    {
+      "id": "sticker:0",
+      "kind": 1,
+      "quality": 0,
+      "items": [
+        {
+          "stickerId": 0
+        },
+        {
+          "stickerId": 1
+        },
+        {
+          "stickerId": 2
+        },
+        {
+          "stickerId": 3
+        },
+        {
+          "stickerId": 4
+        },
+        {
+          "stickerId": 11
+        },
+        {
+          "stickerId": 13
+        },
+        {
+          "stickerId": 14
+        },
+        {
+          "stickerId": 30
+        },
+        {
+          "stickerId": 31
+        },
+        {
+          "stickerId": 50
+        },
+        {
+          "stickerId": 55
+        },
+        {
+          "stickerId": 62
+        }
+      ]
+    },
+    {
+      "id": "sticker:1",
+      "kind": 1,
+      "quality": 1,
+      "items": [
+        {
+          "stickerId": 5
+        },
+        {
+          "stickerId": 6
+        },
+        {
+          "stickerId": 7
+        },
+        {
+          "stickerId": 8
+        },
+        {
+          "stickerId": 12
+        },
+        {
+          "stickerId": 17
+        },
+        {
+          "stickerId": 20
+        },
+        {
+          "stickerId": 24
+        },
+        {
+          "stickerId": 27
+        },
+        {
+          "stickerId": 29
+        },
+        {
+          "stickerId": 32
+        },
+        {
+          "stickerId": 33
+        },
+        {
+          "stickerId": 34
+        },
+        {
+          "stickerId": 46
+        },
+        {
+          "stickerId": 49
+        },
+        {
+          "stickerId": 52
+        },
+        {
+          "stickerId": 59
+        },
+        {
+          "stickerId": 63
+        }
+      ]
+    },
+    {
+      "id": "sticker:2",
+      "kind": 1,
+      "quality": 2,
+      "items": [
+        {
+          "stickerId": 9
+        },
+        {
+          "stickerId": 10
+        },
+        {
+          "stickerId": 15
+        },
+        {
+          "stickerId": 16
+        },
+        {
+          "stickerId": 18
+        },
+        {
+          "stickerId": 19
+        },
+        {
+          "stickerId": 21
+        },
+        {
+          "stickerId": 22
+        },
+        {
+          "stickerId": 23
+        },
+        {
+          "stickerId": 25
+        },
+        {
+          "stickerId": 26
+        },
+        {
+          "stickerId": 28
+        },
+        {
+          "stickerId": 35
+        },
+        {
+          "stickerId": 36
+        },
+        {
+          "stickerId": 37
+        },
+        {
+          "stickerId": 38
+        },
+        {
+          "stickerId": 39
+        },
+        {
+          "stickerId": 40
+        },
+        {
+          "stickerId": 41
+        },
+        {
+          "stickerId": 42
+        },
+        {
+          "stickerId": 43
+        },
+        {
+          "stickerId": 44
+        },
+        {
+          "stickerId": 45
+        },
+        {
+          "stickerId": 47
+        },
+        {
+          "stickerId": 48
+        },
+        {
+          "stickerId": 51
+        },
+        {
+          "stickerId": 53
+        },
+        {
+          "stickerId": 54
+        },
+        {
+          "stickerId": 56
+        },
+        {
+          "stickerId": 57
+        },
+        {
+          "stickerId": 58
+        },
+        {
+          "stickerId": 60
+        },
+        {
+          "stickerId": 61
+        }
+      ]
+    }
+  ]
+}

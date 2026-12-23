@@ -66,6 +66,17 @@ namespace Vlbs.Protocol
         public int Deaths { get; set; }
         public int Headshots { get; set; }
         public long PlayTime { get; set; }
+        public ulong Revision { get; set; }
+        public int SelectedRifle { get; set; }
+        public int SelectedPistol { get; set; }
+        public int SelectedKnife { get; set; }
+        public VlbsPlayerSkin PlayerSkin { get; set; } = new VlbsPlayerSkin();
+        public VlbsWeaponState[] Weapons { get; set; } = new VlbsWeaponState[0];
+        public VlbsWeaponSticker[] WeaponStickers { get; set; } = new VlbsWeaponSticker[0];
+        public VlbsStickerCount[] Stickers { get; set; } = new VlbsStickerCount[0];
+        public int Session { get; set; }
+        public string Clan { get; set; } = string.Empty;
+        public int[] Friends { get; set; } = new int[0];
     }
 
     public sealed class VlbsAuthResult
