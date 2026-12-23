@@ -50,9 +50,17 @@ public static class VlbsAccountMapper
         data.Deaths = CryptoInt2.Method00074(ClampToInt(profile.Deaths));
         data.Headshot = CryptoInt2.Method00074(ClampToInt(profile.Headshots));
         data.Time = profile.PlayTime;
-        data.Clan = CryptoString.Method00074(profile.Clan ?? string.Empty);
+        data.Clan = CryptoString.Method00074(
+            VlbsSocialStore.HasClan ? VlbsSocialStore.ClanTag : (profile.Clan ?? string.Empty));
         data.Session = CryptoInt.Method00074(profile.Session);
-        FillFriends(data, profile.Friends);
+        if (VlbsSocialStore.HasFriends)
+        {
+            VlbsSocialStore.WriteAccountFriends(data);
+        }
+        else
+        {
+            FillFriends(data, profile.Friends);
+        }
         VlbsInventoryMapper.Apply(data, profile);
     }
 

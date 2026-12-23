@@ -434,3 +434,46 @@ server_add_cancel,Cancel,Отмена,Cancel,Cancel,Cancel,Cancel,Cancel
 server_add_error_empty,Enter server address,Введите адрес сервера,Enter server address,Enter server address,Enter server address,Enter server address,Enter server address
 server_add_error_address,Invalid address (IP or IP:Port),Неверный адрес (IP или IP:Порт),Invalid address (IP or IP:Port),Invalid address (IP or IP:Port),Invalid address (IP or IP:Port),Invalid address (IP or IP:Port),Invalid address (IP or IP:Port)
 server_add_error_duplicate,Server already added,Этот сервер уже добавлен,Server already added,Server already added,Server already added,Server already added,Server already added
+social_error_not_allowed,Action is not allowed,Действие недоступно,Action is not allowed,Action is not allowed,Action is not allowed,Action is not allowed,Action is not allowed
+social_error_player_not_found,Player not found,Игрок не найден,Player not found,Player not found,Player not found,Player not found,Player not found
+social_error_already_friends,Already friends,Уже в друзьях,Already friends,Already friends,Already friends,Already friends,Already friends
+social_error_friend_list_full,Friend list is full,Список друзей заполнен,Friend list is full,Friend list is full,Friend list is full,Friend list is full,Friend list is full
+social_error_already_requested,Request already sent,Заявка уже отправлена,Request already sent,Request already sent,Request already sent,Request already sent,Request already sent
+social_error_request_not_found,Request not found,Заявка не найдена,Request not found,Request not found,Request not found,Request not found,Request not found
+social_error_already_in_clan,Already in a clan,Уже в клане,Already in a clan,Already in a clan,Already in a clan,Already in a clan,Already in a clan
+social_error_not_in_clan,Not in a clan,Не в клане,Not in a clan,Not in a clan,Not in a clan,Not in a clan,Not in a clan
+social_error_clan_tag_taken,Clan tag is taken,Тег клана занят,Clan tag is taken,Clan tag is taken,Clan tag is taken,Clan tag is taken,Clan tag is taken
+social_error_clan_full,Clan is full,Клан заполнен,Clan is full,Clan is full,Clan is full,Clan is full,Clan is full
+social_error_not_clan_leader,Only clan leader can do this,Это может сделать только лидер клана,Only clan leader can do this,Only clan leader can do this,Only clan leader can do this,Only clan leader can do this,Only clan leader can do this
+social_error_invite_not_found,Invite not found,Приглашение не найдено,Invite not found,Invite not found,Invite not found,Invite not found,Invite not found
+social_error_leader_cannot_leave,Leader cannot leave the clan,Лидер не может покинуть клан,Leader cannot leave the clan,Leader cannot leave the clan,Leader cannot leave the clan,Leader cannot leave the clan,Leader cannot leave the clan
+social_error_message_too_long,Message is too long,Сообщение слишком длинное,Message is too long,Message is too long,Message is too long,Message is too long,Message is too long
+social_error_invalid_text,Invalid text,Недопустимый текст,Invalid text,Invalid text,Invalid text,Invalid text,Invalid text
+social_error_invalid_tag,Invalid clan tag,Недопустимый тег клана,Invalid clan tag,Invalid clan tag,Invalid clan tag,Invalid clan tag,Invalid clan tag
+social_error_unknown_action,Unknown action,Неизвестное действие,Unknown action,Unknown action,Unknown action,Unknown action,Unknown action
+social_error_invalid_id,Invalid player ID,Некорректный ID игрока,Invalid player ID,Invalid player ID,Invalid player ID,Invalid player ID,Invalid player ID
+social_error_empty_message,Message is empty,Сообщение пустое,Message is empty,Message is empty,Message is empty,Message is empty,Message is empty
+social_add_friend,Add friend,Добавить в друзья,Add friend,Add friend,Add friend,Add friend,Add friend
+social_add_by_id,Add by ID,Добавить по ID,Add by ID,Add by ID,Add by ID,Add by ID,Add by ID
+social_input_placeholder,Player ID,ID игрока,Player ID,Player ID,Player ID,Player ID,Player ID
+social_friend_request_sent,Friend request sent,Заявка в друзья отправлена,Friend request sent,Friend request sent,Friend request sent,Friend request sent,Friend request sent
+social_friend_request_received,New friend request,Новая заявка в друзья,New friend request,New friend request,New friend request,New friend request,New friend request
+social_friend_removed,Friend removed,Друг удалён,Friend removed,Friend removed,Friend removed,Friend removed,Friend removed
+social_invite,Invite,Пригласить,Invite,Invite,Invite,Invite,Invite
+social_transfer,Transfer leadership,Передать лидерство,Transfer leadership,Transfer leadership,Transfer leadership,Transfer leadership,Transfer leadership
+social_invite_accept,Accept,Принять,Accept,Accept,Accept,Accept,Accept
+social_invite_decline,Decline,Отклонить,Decline,Decline,Decline,Decline,Decline
+social_confirm_transfer,Transfer clan leadership?,Передать лидерство клана?,Transfer clan leadership?,Transfer clan leadership?,Transfer clan leadership?,Transfer clan leadership?,Transfer clan leadership?
+social_confirm_kick,Kick this member?,Исключить этого участника?,Kick this member?,Kick this member?,Kick this member?,Kick this member?,Kick this member?
+social_confirm_leave,Leave the clan?,Покинуть клан?,Leave the clan?,Leave the clan?,Leave the clan?,Leave the clan?,Leave the clan?
+social_confirm_delete_clan,Delete the clan?,Удалить клан?,Delete the clan?,Delete the clan?,Delete the clan?,Delete the clan?,Delete the clan?
+social_requests_incoming,Incoming requests,Входящие заявки,Incoming requests,Incoming requests,Incoming requests,Incoming requests,Incoming requests
+chat_placeholder,Message,Сообщение,Message,Message,Message,Message,Message
+chat_send,Send,Отправить,Send,Send,Send,Send,Send
+chat_error_rate_limit,Too many messages - wait a bit,Слишком много сообщений — подождите,Too many messages - wait a bit,Too many messages - wait a bit,Too many messages - wait a bit,Too many messages - wait a bit,Too many messages - wait a bit
+chat_error_invalid,Invalid message,Недопустимое сообщение,Invalid message,Invalid message,Invalid message,Invalid message,Invalid message
+chat_error_not_connected,Not connected to server,Нет подключения к серверу,Not connected to server,Not connected to server,Not connected to server,Not connected to server,Not connected to server
+chat_error_empty,Message is empty,Сообщение пустое,Message is empty,Message is empty,Message is empty,Message is empty,Message is empty
+chat_error_too_long,Message is too long,Сообщение слишком длинное,Message is too long,Message is too long,Message is too long,Message is too long,Message is too long
+social_chat_placeholder,Clan message,Сообщение клану,Clan message,Clan message,Clan message,Clan message,Clan message
+social_chat_cooldown,Please wait a bit,Подождите немного,Please wait a bit,Please wait a bit,Please wait a bit,Please wait a bit,Please wait a bit

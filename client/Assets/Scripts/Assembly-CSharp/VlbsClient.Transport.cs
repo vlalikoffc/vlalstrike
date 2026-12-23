@@ -35,6 +35,21 @@ public sealed partial class VlbsClient : INetEventListener
                 case VlbsPacketType.IconChunk:
                     HandleIconChunk(VlbsIconMessages.ParseChunk(packet.Payload));
                     break;
+                case VlbsPacketType.SocialResponse:
+                    HandleSocialResponse(VlbsSocialMessages.ParseResponse(packet.Payload));
+                    break;
+                case VlbsPacketType.SocialSync:
+                    HandleSocialSync(VlbsSocialMessages.ParseSync(packet.Payload));
+                    break;
+                case VlbsPacketType.ChatResult:
+                    HandleChatResult(VlbsChatMessages.ParseResult(packet.Payload));
+                    break;
+                case VlbsPacketType.ChatHistoryResult:
+                    HandleChatHistoryResult(VlbsChatMessages.ParseHistoryResult(packet.Payload));
+                    break;
+                case VlbsPacketType.ChatPush:
+                    HandleChatPush(VlbsChatMessages.ParsePush(packet.Payload));
+                    break;
                 case VlbsPacketType.Error:
                     HandleServerError(VlbsMessages.ParseError(packet.Payload));
                     break;

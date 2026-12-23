@@ -3383,10 +3383,63 @@ public class MonoBehaviour047 : MonoBehaviour
 
 	public static void Method01527(int number1374, Action<string> callback290, Action<string> callback291)
 	{
-		if (callback291 != null)
+		VlbsSocialGateway.GetPlayerInfo(number1374, info =>
 		{
-			callback291("unavailable");
+			if (callback290 != null)
+			{
+				callback290(BuildPlayerInfoJson(info));
+			}
+		}, callback291);
+	}
+
+	private static string BuildPlayerInfoJson(Vlbs.Protocol.VlbsPlayerInfo info)
+	{
+		System.Text.StringBuilder builder = new System.Text.StringBuilder();
+		builder.Append("{\"0\":");
+		AppendJsonString(builder, info.Name ?? string.Empty);
+		builder.Append(",\"1\":\"").Append(info.AccountId).Append("\"");
+		builder.Append(",\"2\":").Append(info.Level);
+		builder.Append(",\"3\":").Append(info.Xp);
+		builder.Append(",\"4\":").Append(info.Deaths);
+		builder.Append(",\"5\":").Append(info.Kills);
+		builder.Append(",\"6\":").Append(info.Headshots);
+		builder.Append(",\"7\":").Append(info.PlaySeconds);
+		builder.Append(",\"8\":").Append(info.LastSeenAt);
+		builder.Append('}');
+		return builder.ToString();
+	}
+
+	private static void AppendJsonString(System.Text.StringBuilder builder, string value)
+	{
+		builder.Append('"');
+		if (value != null)
+		{
+			for (int i = 0; i < value.Length; i++)
+			{
+				char symbol = value[i];
+				switch (symbol)
+				{
+					case '"': builder.Append("\\\""); break;
+					case '\\': builder.Append("\\\\"); break;
+					case '\b': builder.Append("\\b"); break;
+					case '\f': builder.Append("\\f"); break;
+					case '\n': builder.Append("\\n"); break;
+					case '\r': builder.Append("\\r"); break;
+					case '\t': builder.Append("\\t"); break;
+					default:
+						if (symbol < ' ')
+						{
+							builder.Append("\\u").Append(((int)symbol).ToString("x4"));
+						}
+						else
+						{
+							builder.Append(symbol);
+						}
+						break;
+				}
+			}
 		}
+		builder.Append('"');
 	}
 
 	public static bool Method01528(int number1376, int number1375)
@@ -3476,10 +3529,7 @@ public class MonoBehaviour047 : MonoBehaviour
 
 	public static void Method01533(int number1385, Action callback294, Action<string> callback295)
 	{
-		if (callback294 != null)
-		{
-			callback294();
-		}
+		VlbsSocialGateway.SendFriendRequest(number1385, callback294, callback295);
 	}
 
 	public static void Method00385()
@@ -4016,9 +4066,6 @@ public class MonoBehaviour047 : MonoBehaviour
 
 	public static void Method01574(int number1424, Action callback327, Action<string> callback328)
 	{
-		if (callback327 != null)
-		{
-			callback327();
-		}
+		VlbsSocialGateway.RemoveFriend(number1424, callback327, callback328);
 	}
 }

@@ -199,6 +199,7 @@ public sealed class VlbsServerFlow : MonoBehaviour
         VlbsAccountMapper.Apply(result.Profile);
         MonoBehaviour005.Method00376("AccountConnected");
         MonoBehaviour005.Method00376("AccountUpdate");
+        VlbsSocialGateway.RefreshAll();
         MonoBehaviour096.Method00006();
         AuthPanel.Hide();
         AddServerPanel.Hide();

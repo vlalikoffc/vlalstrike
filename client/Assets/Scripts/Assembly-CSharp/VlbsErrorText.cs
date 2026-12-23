@@ -18,6 +18,23 @@ public static class VlbsErrorText
             case VlbsErrorCode.NotAvailable: return VlbsLocalization.Get("menu_error_not_available");
             case VlbsErrorCode.RateLimited: return VlbsLocalization.Get("menu_error_rate_limit");
             case VlbsErrorCode.InvalidName: return VlbsLocalization.Get("menu_error_invalid_name");
+            case VlbsErrorCode.UnknownAction: return VlbsLocalization.Get("social_error_unknown_action");
+            case VlbsErrorCode.NotAllowed: return VlbsLocalization.Get("social_error_not_allowed");
+            case VlbsErrorCode.PlayerNotFound: return VlbsLocalization.Get("social_error_player_not_found");
+            case VlbsErrorCode.AlreadyFriends: return VlbsLocalization.Get("social_error_already_friends");
+            case VlbsErrorCode.FriendListFull: return VlbsLocalization.Get("social_error_friend_list_full");
+            case VlbsErrorCode.AlreadyRequested: return VlbsLocalization.Get("social_error_already_requested");
+            case VlbsErrorCode.RequestNotFound: return VlbsLocalization.Get("social_error_request_not_found");
+            case VlbsErrorCode.AlreadyInClan: return VlbsLocalization.Get("social_error_already_in_clan");
+            case VlbsErrorCode.NotInClan: return VlbsLocalization.Get("social_error_not_in_clan");
+            case VlbsErrorCode.ClanTagTaken: return VlbsLocalization.Get("social_error_clan_tag_taken");
+            case VlbsErrorCode.ClanFull: return VlbsLocalization.Get("social_error_clan_full");
+            case VlbsErrorCode.NotClanLeader: return VlbsLocalization.Get("social_error_not_clan_leader");
+            case VlbsErrorCode.InviteNotFound: return VlbsLocalization.Get("social_error_invite_not_found");
+            case VlbsErrorCode.LeaderCannotLeave: return VlbsLocalization.Get("social_error_leader_cannot_leave");
+            case VlbsErrorCode.MessageTooLong: return VlbsLocalization.Get("social_error_message_too_long");
+            case VlbsErrorCode.InvalidText: return VlbsLocalization.Get("social_error_invalid_text");
+            case VlbsErrorCode.InvalidTag: return VlbsLocalization.Get("social_error_invalid_tag");
             default: return VlbsLocalization.Get("menu_error_internal");
         }
     }

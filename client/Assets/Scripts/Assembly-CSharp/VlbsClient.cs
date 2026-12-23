@@ -160,6 +160,8 @@ public sealed partial class VlbsClient : MonoBehaviour
         {
             return false;
         }
+        VlbsSocialStore.Reset();
+        VlbsChatGateway.Clear();
         if (_state != ClientState.Idle)
         {
             DropConnectionState(VlbsClientError.Disconnected, false);
@@ -396,6 +398,8 @@ public sealed partial class VlbsClient : MonoBehaviour
         _serverName = string.Empty;
         _connectionGeneration++;
         CancelIcon();
+        VlbsSocialStore.Reset();
+        VlbsChatGateway.Clear();
         FailPending(reason);
         FailAllPending(reason);
         if (peer != null && _net != null)
