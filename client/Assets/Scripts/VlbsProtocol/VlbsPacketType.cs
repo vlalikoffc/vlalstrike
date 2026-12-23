@@ -30,6 +30,9 @@ namespace Vlbs.Protocol
         ChatHistoryResult = 0x63,
         ChatPush = 0x64,
 
+        IconRequest = 0x70,
+        IconChunk = 0x71,
+
         Error = 0x7F
     }
 }

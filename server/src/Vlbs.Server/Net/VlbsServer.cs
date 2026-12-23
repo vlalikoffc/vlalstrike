@@ -9,15 +9,17 @@ using LiteNetLib.Utils;
 using Vlbs.Protocol;
 using Vlbs.Server.Auth;
 using Vlbs.Server.Security;
+using Vlbs.Server.Storage;
 
 namespace Vlbs.Server.Net
 {
-    public sealed class VlbsServer : INetEventListener, IDisposable
+    public sealed partial class VlbsServer : INetEventListener, IDisposable
     {
         private sealed class ClientSession
         {
             public NetPeer Peer;
             public ulong SessionId;
+            public long AccountId;
             public bool Welcomed;
             public uint Sequence;
         }
@@ -25,6 +27,9 @@ namespace Vlbs.Server.Net
         private readonly ServerOptions _options;
         private readonly AuthService _auth;
         private readonly RateLimiter _rateLimiter;
+        private readonly SessionRegistry _registry;
+        private readonly MenuRequestHandler _menuHandler;
+        private readonly IconStore _iconStore;
         private readonly Func<DateTimeOffset> _clock;
         private readonly Action<string> _log;
         private readonly object _sessionsLock = new object();
@@ -41,18 +46,26 @@ namespace Vlbs.Server.Net
             AuthService auth,
             Func<DateTimeOffset> clock = null,
             RateLimiter rateLimiter = null,
-            Action<string> log = null)
+            Action<string> log = null,
+            SessionRegistry sessionRegistry = null,
+            MenuRequestHandler menuHandler = null,
+            IconStore iconStore = null)
         {
             _options = options ?? throw new ArgumentNullException(nameof(options));
             _auth = auth ?? throw new ArgumentNullException(nameof(auth));
             _clock = clock ?? (() => DateTimeOffset.UtcNow);
             _rateLimiter = rateLimiter ?? new RateLimiter(10, TimeSpan.FromSeconds(60));
+            _registry = sessionRegistry ?? new SessionRegistry();
+            _menuHandler = menuHandler;
+            _iconStore = iconStore ?? new IconStore();
             _log = log ?? (_ => { });
             _serverId = BitConverter.ToUInt64(RandomNumberGenerator.GetBytes(8), 0);
             _lastSessionId = (long)(_serverId & 0x0000FFFFFFFFFFFFUL);
         }
 
         public bool IsRunning => _running;
+
+        public SessionRegistry Registry => _registry;
 
         public int ConnectedClients
         {
@@ -165,6 +178,7 @@ namespace Vlbs.Server.Net
             {
                 _sessions.Remove(peer.Id);
             }
+            _registry.Detach(peer.Id);
             _log("client disconnected, reason " + disconnectInfo.Reason + ", total " + ConnectedClients);
         }
 
@@ -242,7 +256,7 @@ namespace Vlbs.Server.Net
                     ServerName = _options.ServerName,
                     ProtocolVersion = VlbsConstants.ProtocolVersion,
                     AppVersion = VlbsConstants.AppVersion,
-                    Players = (ushort)Math.Min(ConnectedClients, ushort.MaxValue),
+                    Players = (ushort)Math.Min(_registry.OnlinePeerCount, ushort.MaxValue),
                     MaxPlayers = (ushort)_options.MaxPlayers,
                     Rooms = 0,
                     Features = 0,
@@ -307,6 +321,12 @@ namespace Vlbs.Server.Net
                     case VlbsPacketType.Ping:
                         HandlePing(session, VlbsMessages.ParsePing(packet.Payload));
                         break;
+                    case VlbsPacketType.MenuRequest:
+                        HandleMenuRequest(session, VlbsMenuMessages.ParseRequest(packet.Payload));
+                        break;
+                    case VlbsPacketType.IconRequest:
+                        HandleIconRequest(session, VlbsIconMessages.ParseRequest(packet.Payload));
+                        break;
                     default:
                         SendError(peer, VlbsErrorCode.BadProtocol, "Unsupported packet");
                         break;
@@ -359,9 +379,8 @@ namespace Vlbs.Server.Net
                 SendAuthResult(session, AuthOutcome.Fail(VlbsErrorCode.RateLimited));
                 return;
             }
-            AuthOutcome outcome = _auth.Register(request.Login, request.Password, request.DisplayName);
-            LogAuthResult(outcome);
-            SendAuthResult(session, outcome);
+            AuthOutcome outcome = _auth.Register(request.Login, request.Password, request.DisplayName, session.SessionId);
+            ApplyAuthOutcome(session, outcome);
         }
 
         private void HandleLogin(ClientSession session, VlbsAuthLogin request)
@@ -371,9 +390,8 @@ namespace Vlbs.Server.Net
                 SendAuthResult(session, AuthOutcome.Fail(VlbsErrorCode.RateLimited));
                 return;
             }
-            AuthOutcome outcome = _auth.Login(request.Login, request.Password);
-            LogAuthResult(outcome);
-            SendAuthResult(session, outcome);
+            AuthOutcome outcome = _auth.Login(request.Login, request.Password, session.SessionId);
+            ApplyAuthOutcome(session, outcome);
         }
 
         private void HandleResume(ClientSession session, VlbsAuthResume request)
@@ -383,9 +401,8 @@ namespace Vlbs.Server.Net
                 SendAuthResult(session, AuthOutcome.Fail(VlbsErrorCode.RateLimited));
                 return;
             }
-            AuthOutcome outcome = _auth.Resume(request.Token);
-            LogAuthResult(outcome);
-            SendAuthResult(session, outcome);
+            AuthOutcome outcome = _auth.Resume(request.Token, session.SessionId);
+            ApplyAuthOutcome(session, outcome);
         }
 
         private void HandlePing(ClientSession session, VlbsPing ping)

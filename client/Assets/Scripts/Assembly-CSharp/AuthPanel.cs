@@ -4,9 +4,6 @@ using Vlbs.Protocol;
 
 public sealed class AuthPanel : MonoBehaviour
 {
-    private const string TokenKey = "vlbs_token";
-    private const string LoginKey = "vlbs_login";
-
     private static readonly Regex LoginPattern = new Regex("^[a-zA-Z0-9_-]{3,16}$");
 
     private static AuthPanel _instance;
@@ -14,15 +11,27 @@ public sealed class AuthPanel : MonoBehaviour
     private AuthPanelView _view;
     private bool _loginMode;
     private bool _busy;
+    private VlbsServerEntry _entry;
+    private int _attempt;
 
-    public static void Show()
+    public static void Show(VlbsServerEntry entry, int attempt, bool skipResume = false, string errorKey = null)
     {
-        if (_instance == null)
+        AuthPanel panel = _instance;
+        if (panel == null)
         {
             GameObject host = new GameObject("AuthPanelController");
-            _instance = host.AddComponent<AuthPanel>();
+            panel = host.AddComponent<AuthPanel>();
+            _instance = panel;
         }
-        _instance.Open();
+        panel.Open(entry, attempt, skipResume, errorKey);
+    }
+
+    public static void Hide()
+    {
+        if (_instance != null)
+        {
+            _instance.HideInternal();
+        }
     }
 
     private void OnDestroy()
@@ -33,7 +42,19 @@ public sealed class AuthPanel : MonoBehaviour
         }
     }
 
-    private void Open()
+    private void HideInternal()
+    {
+        _busy = false;
+        _entry = null;
+        _attempt = 0;
+        MonoBehaviour003.Method00330(false, string.Empty);
+        if (_view != null && _view.Root != null)
+        {
+            _view.Root.SetActive(false);
+        }
+    }
+
+    private void Open(VlbsServerEntry entry, int attempt, bool skipResume, string errorKey)
     {
         if (_view == null || _view.Root == null)
         {
@@ -46,19 +67,25 @@ public sealed class AuthPanel : MonoBehaviour
             _view.ButtonClick.value37.AddListener(OnSubmitClicked);
             _view.ToggleClick.value37.AddListener(OnToggleClicked);
         }
+        _entry = entry;
+        _attempt = attempt;
         _view.Root.SetActive(true);
         _busy = false;
         ClearInputs();
         VlbsClient.EnsureExists();
-        string token = PlayerPrefs.GetString(TokenKey, string.Empty);
-        if (!string.IsNullOrEmpty(token))
+        string token = entry != null ? VlbsServerStore.GetToken(entry) : string.Empty;
+        if (!skipResume && !string.IsNullOrEmpty(token))
         {
             ApplyMode(true);
             SetBusy(true, VlbsLocalization.Get("auth_connecting"));
-            VlbsClient.Instance.Resume(token, OnResumeOutcome);
+            VlbsClient.Instance.Resume(token, outcome => OnResumeOutcome(attempt, outcome));
             return;
         }
-        ApplyMode(false);
+        ApplyMode(skipResume || !string.IsNullOrEmpty(errorKey));
+        if (!string.IsNullOrEmpty(errorKey))
+        {
+            ShowError(errorKey);
+        }
     }
 
     private void ApplyMode(bool loginMode)
@@ -91,7 +118,7 @@ public sealed class AuthPanel : MonoBehaviour
 
     private void PrefillSavedLogin()
     {
-        string saved = PlayerPrefs.GetString(LoginKey, string.Empty);
+        string saved = _entry != null ? VlbsServerStore.GetLogin(_entry) : string.Empty;
         if (saved.Length == 0)
         {
             return;
@@ -133,9 +160,10 @@ public sealed class AuthPanel : MonoBehaviour
             ShowError("auth_error_login_format");
             return;
         }
+        int attempt = _attempt;
         if (_loginMode)
         {
-            SubmitLogin(login, password);
+            SubmitLogin(login, password, attempt);
             return;
         }
         string repeat = _view.RepeatInput.TextProp34 ?? string.Empty;
@@ -156,14 +184,14 @@ public sealed class AuthPanel : MonoBehaviour
         }
         DeselectInputs();
         SetBusy(true, VlbsLocalization.Get("auth_registering"));
-        VlbsClient.Instance.Register(login, password, login, OnAuthOutcome);
+        VlbsClient.Instance.Register(login, password, login, outcome => OnAuthOutcome(attempt, outcome));
     }
 
-    private void SubmitLogin(string login, string password)
+    private void SubmitLogin(string login, string password, int attempt)
     {
         DeselectInputs();
         SetBusy(true, VlbsLocalization.Get("auth_logging_in"));
-        VlbsClient.Instance.Login(login, password, OnAuthOutcome);
+        VlbsClient.Instance.Login(login, password, outcome => OnAuthOutcome(attempt, outcome));
     }
 
     private void DeselectInputs()
@@ -173,43 +201,70 @@ public sealed class AuthPanel : MonoBehaviour
         _view.RepeatInput.Method03797(false);
     }
 
-    private void OnAuthOutcome(VlbsAuthOutcome outcome)
+    private void OnAuthOutcome(int attempt, VlbsAuthOutcome outcome)
     {
         if (this == null || _view == null)
         {
             return;
         }
-        SetBusy(false, string.Empty);
-        if (outcome.Ok)
+        if (attempt != _attempt || !VlbsServerFlow.IsCurrentAttempt(attempt))
         {
-            FinishSuccess(outcome.Result);
             return;
         }
-        ShowErrorFor(outcome.Error);
+        SetBusy(false, string.Empty);
+        if (outcome == null)
+        {
+            ShowErrorFor(VlbsClientError.BadResponse);
+            return;
+        }
+        if (outcome.Ok)
+        {
+            FinishSuccess(attempt, outcome.Result);
+            return;
+        }
+        if (IsFieldError(outcome.Error))
+        {
+            ShowErrorFor(outcome.Error);
+            return;
+        }
+        VlbsServerFlow.OnAuthNetworkError(attempt, outcome.Error);
     }
 
-    private void OnResumeOutcome(VlbsAuthOutcome outcome)
+    private void OnResumeOutcome(int attempt, VlbsAuthOutcome outcome)
     {
         if (this == null || _view == null)
         {
             return;
         }
+        if (attempt != _attempt || !VlbsServerFlow.IsCurrentAttempt(attempt))
+        {
+            return;
+        }
         SetBusy(false, string.Empty);
+        if (outcome == null)
+        {
+            VlbsServerFlow.OnAuthNetworkError(attempt, VlbsClientError.Internal);
+            return;
+        }
         if (outcome.Ok)
         {
-            FinishSuccess(outcome.Result);
+            FinishSuccess(attempt, outcome.Result);
             return;
         }
         if (outcome.Error == VlbsClientError.SessionExpired || outcome.Error == VlbsClientError.BadCredentials)
         {
-            PlayerPrefs.DeleteKey(TokenKey);
-            PlayerPrefs.Save();
+            if (_entry != null)
+            {
+                VlbsServerStore.ClearServerToken(_entry);
+            }
+            ApplyMode(true);
+            ShowErrorFor(outcome.Error);
+            return;
         }
-        ApplyMode(true);
-        ShowErrorFor(outcome.Error);
+        VlbsServerFlow.OnAuthNetworkError(attempt, outcome.Error);
     }
 
-    private void FinishSuccess(VlbsAuthResult result)
+    private void FinishSuccess(int attempt, VlbsAuthResult result)
     {
         if (result == null || result.Profile == null)
         {
@@ -217,19 +272,16 @@ public sealed class AuthPanel : MonoBehaviour
             ShowErrorFor(VlbsClientError.BadResponse);
             return;
         }
-        PlayerPrefs.SetString(TokenKey, result.Token ?? string.Empty);
-        PlayerPrefs.SetString(LoginKey, result.Profile.Login ?? string.Empty);
-        PlayerPrefs.Save();
-        VlbsAccountMapper.Apply(result.Profile);
-        SetBusy(false, string.Empty);
-        if (_view != null && _view.Root != null)
+        VlbsServerEntry entry = _entry;
+        if (entry != null)
         {
-            _view.Root.SetActive(false);
+            VlbsServerStore.SaveCredentials(entry, result.Token, result.Profile.Login);
         }
-        MonoBehaviour005.Method00376("AccountConnected");
-        MonoBehaviour005.Method00376("AccountUpdate");
-        MonoBehaviour096.Method00006();
-        MonoBehaviour003.Method00331("Menu");
+        HideInternal();
+        if (entry != null)
+        {
+            VlbsServerFlow.CompleteAuthentication(entry, attempt, result);
+        }
     }
 
     private void SetBusy(bool busy, string text)
@@ -246,6 +298,21 @@ public sealed class AuthPanel : MonoBehaviour
     private void ShowErrorFor(VlbsClientError error)
     {
         ShowError(ErrorKey(error));
+    }
+
+    private static bool IsFieldError(VlbsClientError error)
+    {
+        switch (error)
+        {
+            case VlbsClientError.InvalidLogin:
+            case VlbsClientError.WeakPassword:
+            case VlbsClientError.LoginTaken:
+            case VlbsClientError.BadCredentials:
+            case VlbsClientError.RateLimited:
+                return true;
+            default:
+                return false;
+        }
     }
 
     private static string ErrorKey(VlbsClientError error)

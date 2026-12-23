@@ -26,6 +26,15 @@ public sealed partial class VlbsClient : INetEventListener
                 case VlbsPacketType.Pong:
                     HandlePong(VlbsMessages.ParsePong(packet.Payload));
                     break;
+                case VlbsPacketType.MenuResponse:
+                    HandleMenuResponse(VlbsMenuMessages.ParseResponse(packet.Payload));
+                    break;
+                case VlbsPacketType.ProfileSync:
+                    HandleProfileSync(VlbsMenuMessages.ParseProfileSync(packet.Payload));
+                    break;
+                case VlbsPacketType.IconChunk:
+                    HandleIconChunk(VlbsIconMessages.ParseChunk(packet.Payload));
+                    break;
                 case VlbsPacketType.Error:
                     HandleServerError(VlbsMessages.ParseError(packet.Payload));
                     break;
@@ -33,8 +42,7 @@ public sealed partial class VlbsClient : INetEventListener
         }
         catch (VlbsProtocolException)
         {
-            ResetConnection();
-            FailPending(VlbsClientError.BadResponse);
+            DropConnection(VlbsClientError.BadResponse, true);
         }
     }
 
@@ -60,7 +68,7 @@ public sealed partial class VlbsClient : INetEventListener
         }
         _peer = peer;
         _state = ClientState.Handshaking;
-        _phaseDeadline = Time.unscaledTime + HandshakeTimeout;
+        _phaseDeadline = Time.unscaledTime + ConnectionTimeout;
         VlbsHello hello = new VlbsHello
         {
             ClientVersion = VlbsConstants.ProtocolVersion,
@@ -78,9 +86,7 @@ public sealed partial class VlbsClient : INetEventListener
             return;
         }
         _peer = null;
-        _sessionId = 0;
-        _state = ClientState.Idle;
-        FailPending(VlbsClientError.Disconnected);
+        DropConnectionState(VlbsClientError.Disconnected, true);
     }
 
     public void OnNetworkError(IPEndPoint endPoint, SocketError socketError)
@@ -121,7 +127,7 @@ public sealed partial class VlbsClient : INetEventListener
         {
             reader.Recycle();
         }
-        if (_state != ClientState.Discovering || _net == null)
+        if (_net == null)
         {
             return;
         }
@@ -134,27 +140,7 @@ public sealed partial class VlbsClient : INetEventListener
         {
             return;
         }
-        if (packet.Type != VlbsPacketType.ServerInfo)
-        {
-            return;
-        }
-        VlbsServerInfo info;
-        try
-        {
-            info = VlbsMessages.ParseServerInfo(packet.Payload);
-        }
-        catch (VlbsProtocolException)
-        {
-            return;
-        }
-        if (info.Nonce != _discoverNonce || info.ProtocolVersion != VlbsConstants.ProtocolVersion)
-        {
-            return;
-        }
-        _serverName = info.ServerName ?? string.Empty;
-        _state = ClientState.Connecting;
-        _phaseDeadline = Time.unscaledTime + HandshakeTimeout;
-        _net.Connect(remoteEndPoint, VlbsConstants.ConnectionKey);
+        HandleUnconnectedPacket(remoteEndPoint, packet);
     }
 
     public void OnNetworkLatencyUpdate(NetPeer peer, int latency)

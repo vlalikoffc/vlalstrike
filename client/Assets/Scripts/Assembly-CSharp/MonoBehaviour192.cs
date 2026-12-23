@@ -79,7 +79,10 @@ public class MonoBehaviour192 : MonoBehaviour
 	{
 		if (!flag287 && Input.GetKeyDown(KeyCode.T))
 		{
-			Application.Quit();
+			if (!VlbsServerFlow.BlocksExit)
+			{
+				Application.Quit();
+			}
 		}
 		if (Input.GetKeyDown((KeyCode)(-86)))
 		{
@@ -138,7 +141,10 @@ public class MonoBehaviour192 : MonoBehaviour
 		{
 			MonoBehaviour003.Method00338(Class214.Method00607("ExitText"), Class214.Method00607("Exit"), Class214.Method00607("Yes"), () =>
 			{
-				Application.Quit();
+				if (!VlbsServerFlow.BlocksExit)
+				{
+					Application.Quit();
+				}
 			}, Class214.Method00607("No"), () =>
 			{
 				MonoBehaviour003.Method00331("Menu");
@@ -156,7 +162,10 @@ public class MonoBehaviour192 : MonoBehaviour
 	{
 		if (!flag287 && Input.GetKeyDown(KeyCode.Escape))
 		{
-			Application.Quit();
+			if (!VlbsServerFlow.BlocksExit)
+			{
+				Application.Quit();
+			}
 		}
 		if (Input.GetKeyDown(KeyCode.F))
 		{
@@ -178,7 +187,10 @@ public class MonoBehaviour192 : MonoBehaviour
 	[CompilerGenerated]
 	private static void Method04012()
 	{
-		Application.Quit();
+		if (!VlbsServerFlow.BlocksExit)
+		{
+			Application.Quit();
+		}
 	}
 
 	[CompilerGenerated]

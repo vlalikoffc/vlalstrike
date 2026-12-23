@@ -53,16 +53,6 @@ public class MonoBehaviour149 : MonoBehaviour109
 				JsonObject jsonObject30 = JsonObject.Parse(text819);
 				monoBehaviour149_1.Method03338(jsonObject30);
 			}
-			if (value27.Currency == Enum005.Gold)
-			{
-				AccountData accountData30 = MonoBehaviour047.monoBehaviour047_1.accountData1;
-				accountData30.Gold = CryptoInt2.Method00074(CryptoInt2.Method00074(accountData30.Gold) - CryptoInt.Method00074(value27.Price));
-			}
-			else
-			{
-				AccountData iJIIJJIJJJJIIIIIIIJJJIJJIJIJJIIIIJJIJJIIIJIJJII2 = MonoBehaviour047.monoBehaviour047_1.accountData1;
-				iJIIJJIJJJJIIIIIIIJJJIJJIJIJJIIIIJJIJJIIIJIJJII2.Money = CryptoInt2.Method00074(CryptoInt2.Method00074(iJIIJJIJJJJIIIIIIIJJJIJJIJIJJIIIIJJIJJIIIJIJJII2.Money) - CryptoInt.Method00074(value27.Price));
-			}
 			MonoBehaviour013.Method00549("Failed to 'network-remove' GameObject because it's null.", true);
 			monoBehaviour149_1.transform59.localPosition = new Vector3(1274f, monoBehaviour149_1.transform59.localPosition.y, 1026f);
 			monoBehaviour149_1.number326 = Time.time;
@@ -77,16 +67,6 @@ public class MonoBehaviour149 : MonoBehaviour109
 			JsonObject jsonObject = new JsonObject();
 			jsonObject.Add("getExternalStorageDirectory", text820);
 			monoBehaviour149_1.Method03338(jsonObject);
-			if (value27.Currency == Enum005.Money)
-			{
-				AccountData accountData31 = MonoBehaviour047.monoBehaviour047_1.accountData1;
-				accountData31.Gold = CryptoInt2.Method00074(CryptoInt2.Method00074(accountData31.Gold) - CryptoInt.Method00074(value27.Price));
-			}
-			else
-			{
-				AccountData iJIIJJIJJJJIIIIIIIJJJIJJIJIJJIIIIJJIJJIIIJIJJII2 = MonoBehaviour047.monoBehaviour047_1.accountData1;
-				iJIIJJIJJJJIIIIIIIJJJIJJIJIJJIIIIJJIJJIIIJIJJII2.Money = CryptoInt2.Method00074(CryptoInt2.Method00074(iJIIJJIJJJJIIIIIIIJJJIJJIJIJJIIIIJJIJJIIIJIJJII2.Money) - CryptoInt.Method00074(value27.Price));
-			}
 			MonoBehaviour013.Method00549("APUdIbFNhI4jM5F6ZZBE8/1fmJC13cpTmi2ExeO2lyzvyJC7rVQiNiSTXSdPMx03YBNm", true);
 			monoBehaviour149_1.transform59.localPosition = new Vector3(822f, monoBehaviour149_1.transform59.localPosition.y, 1416f);
 			monoBehaviour149_1.number326 = Time.time;
@@ -106,16 +86,6 @@ public class MonoBehaviour149 : MonoBehaviour109
 			{
 				JsonObject jsonObject31 = JsonObject.Parse(text821);
 				monoBehaviour149_1.Method03338(jsonObject31);
-			}
-			if (value27.Currency == Enum005.Gold)
-			{
-				AccountData accountData32 = MonoBehaviour047.monoBehaviour047_1.accountData1;
-				accountData32.Gold = CryptoInt2.Method00074(CryptoInt2.Method00074(accountData32.Gold) - CryptoInt.Method00074(value27.Price));
-			}
-			else
-			{
-				AccountData iJIIJJIJJJJIIIIIIIJJJIJJIJIJJIIIIJJIJJIIIJIJJII2 = MonoBehaviour047.monoBehaviour047_1.accountData1;
-				iJIIJJIJJJJIIIIIIIJJJIJJIJIJJIIIIJJIJJIIIJIJJII2.Money = CryptoInt2.Method00074(CryptoInt2.Method00074(iJIIJJIJJJJIIIIIIIJJJIJJIJIJJIIIIJJIJJIIIJIJJII2.Money) - CryptoInt.Method00074(value27.Price));
 			}
 			MonoBehaviour013.Method00549("(B)", true);
 			monoBehaviour149_1.transform59.localPosition = new Vector3(589f, monoBehaviour149_1.transform59.localPosition.y, 1059f);
@@ -137,16 +107,6 @@ public class MonoBehaviour149 : MonoBehaviour109
 				JsonObject jsonObject32 = JsonObject.Parse(text822);
 				monoBehaviour149_1.Method03338(jsonObject32);
 			}
-			if (value27.Currency == Enum005.Money)
-			{
-				AccountData accountData33 = MonoBehaviour047.monoBehaviour047_1.accountData1;
-				accountData33.Gold = CryptoInt2.Method00074(CryptoInt2.Method00074(accountData33.Gold) - CryptoInt.Method00074(value27.Price));
-			}
-			else
-			{
-				AccountData iJIIJJIJJJJIIIIIIIJJJIJJIJIJJIIIIJJIJJIIIJIJJII2 = MonoBehaviour047.monoBehaviour047_1.accountData1;
-				iJIIJJIJJJJIIIIIIIJJJIJJIJIJJIIIIJJIJJIIIJIJJII2.Money = CryptoInt2.Method00074(CryptoInt2.Method00074(iJIIJJIJJJJIIIIIIIJJJIJJIJIJJIIIIJJIJJIIIJIJJII2.Money) - CryptoInt.Method00074(value27.Price));
-			}
 			MonoBehaviour013.Method00549("bvIfOqUMlKEuKJ0=", false);
 			monoBehaviour149_1.transform59.localPosition = new Vector3(1651f, monoBehaviour149_1.transform59.localPosition.y, 1777f);
 			monoBehaviour149_1.number326 = Time.time;
@@ -167,16 +127,6 @@ public class MonoBehaviour149 : MonoBehaviour109
 				JsonObject jsonObject33 = JsonObject.Parse(text823);
 				monoBehaviour149_1.Method03338(jsonObject33);
 			}
-			if (value27.Currency == Enum005.Gold)
-			{
-				AccountData accountData34 = MonoBehaviour047.monoBehaviour047_1.accountData1;
-				accountData34.Gold = CryptoInt2.Method00074(CryptoInt2.Method00074(accountData34.Gold) - CryptoInt.Method00074(value27.Price));
-			}
-			else
-			{
-				AccountData iJIIJJIJJJJIIIIIIIJJJIJJIJIJJIIIIJJIJJIIIJIJJII2 = MonoBehaviour047.monoBehaviour047_1.accountData1;
-				iJIIJJIJJJJIIIIIIIJJJIJJIJIJJIIIIJJIJJIIIJIJJII2.Money = CryptoInt2.Method00074(CryptoInt2.Method00074(iJIIJJIJJJJIIIIIIIJJJIJJIJIJJIIIIJJIJJIIIJIJJII2.Money) - CryptoInt.Method00074(value27.Price));
-			}
 			MonoBehaviour013.Method00549("CaseWheel", false);
 			monoBehaviour149_1.transform59.localPosition = new Vector3(0f, monoBehaviour149_1.transform59.localPosition.y, 0f);
 			monoBehaviour149_1.number326 = Time.time;
@@ -191,16 +141,6 @@ public class MonoBehaviour149 : MonoBehaviour109
 			JsonObject jsonObject = new JsonObject();
 			jsonObject.Add("KillPlayer", text824);
 			monoBehaviour149_1.Method03338(jsonObject);
-			if (value27.Currency == Enum005.Money)
-			{
-				AccountData accountData35 = MonoBehaviour047.monoBehaviour047_1.accountData1;
-				accountData35.Gold = CryptoInt2.Method00074(CryptoInt2.Method00074(accountData35.Gold) - CryptoInt.Method00074(value27.Price));
-			}
-			else
-			{
-				AccountData iJIIJJIJJJJIIIIIIIJJJIJJIJIJJIIIIJJIJJIIIJIJJII2 = MonoBehaviour047.monoBehaviour047_1.accountData1;
-				iJIIJJIJJJJIIIIIIIJJJIJJIJIJJIIIIJJIJJIIIJIJJII2.Money = CryptoInt2.Method00074(CryptoInt2.Method00074(iJIIJJIJJJJIIIIIIIJJJIJJIJIJJIIIIJJIJJIIIJIJJII2.Money) - CryptoInt.Method00074(value27.Price));
-			}
 			MonoBehaviour013.Method00549("I'm regular string", true);
 			monoBehaviour149_1.transform59.localPosition = new Vector3(794f, monoBehaviour149_1.transform59.localPosition.y, 1357f);
 			monoBehaviour149_1.number326 = Time.time;
@@ -215,16 +155,6 @@ public class MonoBehaviour149 : MonoBehaviour109
 			JsonObject jsonObject = new JsonObject();
 			jsonObject.Add("ID", text825);
 			monoBehaviour149_1.Method03338(jsonObject);
-			if (value27.Currency == Enum005.Gold)
-			{
-				AccountData accountData36 = MonoBehaviour047.monoBehaviour047_1.accountData1;
-				accountData36.Gold = CryptoInt2.Method00074(CryptoInt2.Method00074(accountData36.Gold) - CryptoInt.Method00074(value27.Price));
-			}
-			else
-			{
-				AccountData iJIIJJIJJJJIIIIIIIJJJIJJIJIJJIIIIJJIJJIIIJIJJII2 = MonoBehaviour047.monoBehaviour047_1.accountData1;
-				iJIIJJIJJJJIIIIIIIJJJIJJIJIJJIIIIJJIJJIIIJIJJII2.Money = CryptoInt2.Method00074(CryptoInt2.Method00074(iJIIJJIJJJJIIIIIIIJJJIJJIJIJJIIIIJJIJJIIIJIJJII2.Money) - CryptoInt.Method00074(value27.Price));
-			}
 			MonoBehaviour013.Method00549("CaseWheel", false);
 			monoBehaviour149_1.transform59.localPosition = new Vector3(0f, monoBehaviour149_1.transform59.localPosition.y, 0f);
 			monoBehaviour149_1.number326 = Time.time;
@@ -244,16 +174,6 @@ public class MonoBehaviour149 : MonoBehaviour109
 			{
 				JsonObject jsonObject34 = JsonObject.Parse(text826);
 				monoBehaviour149_1.Method03338(jsonObject34);
-			}
-			if (value27.Currency == Enum005.Gold)
-			{
-				AccountData accountData37 = MonoBehaviour047.monoBehaviour047_1.accountData1;
-				accountData37.Gold = CryptoInt2.Method00074(CryptoInt2.Method00074(accountData37.Gold) - CryptoInt.Method00074(value27.Price));
-			}
-			else
-			{
-				AccountData iJIIJJIJJJJIIIIIIIJJJIJJIJIJJIIIIJJIJJIIIJIJJII2 = MonoBehaviour047.monoBehaviour047_1.accountData1;
-				iJIIJJIJJJJIIIIIIIJJJIJJIJIJJIIIIJJIJJIIIJIJJII2.Money = CryptoInt2.Method00074(CryptoInt2.Method00074(iJIIJJIJJJJIIIIIIIJJJIJJIJIJJIIIIJJIJJIIIJIJJII2.Money) - CryptoInt.Method00074(value27.Price));
 			}
 			MonoBehaviour013.Method00549("CaseVideo", true);
 			monoBehaviour149_1.transform59.localPosition = new Vector3(1115f, monoBehaviour149_1.transform59.localPosition.y, 1524f);
@@ -710,10 +630,6 @@ public class MonoBehaviour149 : MonoBehaviour109
 			weaponData4 = MonoBehaviour096.Method00499(jsonObject26.Get<int>("Weapon"));
 			weaponSkinData1 = MonoBehaviour096.Method01528(CryptoInt.Method00074(weaponData4.ID), jsonObject26.Get<int>("Skin"));
 			flag219 = jsonObject26.Get<bool>("Firestat");
-			if (flag219 && weaponSkinData1.Quality != Enum085.Default && weaponSkinData1.Quality != Enum085.Normal && weaponData4.Type != Enum104.Knife)
-			{
-				MonoBehaviour047.Method01549(CryptoInt.Method00074(weaponData4.ID), CryptoInt.Method00074(weaponSkinData1.ID));
-			}
 			flag220 = jsonObject26.ContainsKey("Gold1");
 			monoBehaviour250_13.Method00901().SetActive(flag220);
 			if (flag220)

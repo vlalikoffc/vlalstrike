@@ -251,6 +251,11 @@ public class MonoBehaviour349 : MonoBehaviour
 
 	public void Open()
 	{
+		if (VlbsServerFlow.IsRegionListMode)
+		{
+			VlbsServerFlow.OpenAddServer();
+			return;
+		}
 		if (Method06053())
 		{
 			Manager.Start();

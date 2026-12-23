@@ -1,4 +1,6 @@
 using System;
+using System.Net;
+using System.Net.Sockets;
 using LiteNetLib;
 using UnityEngine;
 using Vlbs.Protocol;
@@ -8,7 +10,6 @@ public sealed partial class VlbsClient : MonoBehaviour
     private enum ClientState
     {
         Idle,
-        Discovering,
         Connecting,
         Handshaking,
         Ready
@@ -24,9 +25,7 @@ public sealed partial class VlbsClient : MonoBehaviour
         public float Deadline;
     }
 
-    private const float DiscoveryInterval = 1.2f;
-    private const float DiscoveryTimeout = 8f;
-    private const float HandshakeTimeout = 5f;
+    private const float ConnectionTimeout = 5f;
     private const float AuthTimeout = 10f;
     private const float MinHeartbeatSeconds = 2f;
     private const string ClientIdKey = "vlbs_client_id";
@@ -39,8 +38,6 @@ public sealed partial class VlbsClient : MonoBehaviour
     private ClientState _state = ClientState.Idle;
     private PendingAuth _pending;
     private NetPeer _peer;
-    private ulong _discoverNonce;
-    private float _nextDiscoverTime;
     private float _phaseDeadline;
     private float _heartbeatInterval = VlbsConstants.HeartbeatIntervalMs / 1000f;
     private float _nextPingTime;
@@ -50,15 +47,28 @@ public sealed partial class VlbsClient : MonoBehaviour
     private uint _sequence;
     private string _serverName = string.Empty;
     private bool _startFailed;
+    private int _connectionGeneration;
 
     public static VlbsClient Instance
     {
         get { return EnsureExists(); }
     }
 
+    public event Action<VlbsClientError> ConnectionLost;
+
     public string ServerName
     {
         get { return _serverName; }
+    }
+
+    public bool IsConnected
+    {
+        get { return _state == ClientState.Ready && _peer != null; }
+    }
+
+    public int ConnectionGeneration
+    {
+        get { return _connectionGeneration; }
     }
 
     public static VlbsClient EnsureExists()
@@ -125,14 +135,50 @@ public sealed partial class VlbsClient : MonoBehaviour
             }
         }
         float now = Time.unscaledTime;
+        UpdateStateDeadline(now);
         if (_pending != null)
         {
-            UpdatePending(now);
+            UpdateAuthPending(now);
         }
+        UpdatePending(Time.time);
+        UpdateIcon(now);
+        UpdateProbes();
         if (_state == ClientState.Ready)
         {
             UpdateHeartbeat(now);
         }
+    }
+
+    public bool ConnectDirect(string host, int port)
+    {
+        if (_startFailed || _net == null || string.IsNullOrEmpty(host) || port < 1 || port > 65535)
+        {
+            return false;
+        }
+        IPAddress address;
+        if (!IPAddress.TryParse(host, out address) || address.AddressFamily != AddressFamily.InterNetwork)
+        {
+            return false;
+        }
+        if (_state != ClientState.Idle)
+        {
+            DropConnectionState(VlbsClientError.Disconnected, false);
+        }
+        _connectionGeneration++;
+        _state = ClientState.Connecting;
+        _phaseDeadline = Time.unscaledTime + ConnectionTimeout;
+        _peer = null;
+        _sessionId = 0;
+        _authenticated = false;
+        _revision = 0;
+        _serverName = string.Empty;
+        _net.Connect(new IPEndPoint(address, port), VlbsConstants.ConnectionKey);
+        return true;
+    }
+
+    public void Disconnect()
+    {
+        DropConnectionState(VlbsClientError.Disconnected, false);
     }
 
     public void Register(string login, string password, string displayName, Action<VlbsAuthOutcome> callback)
@@ -189,67 +235,37 @@ public sealed partial class VlbsClient : MonoBehaviour
             SafeInvoke(request.Callback, VlbsAuthOutcome.Fail(VlbsClientError.Busy));
             return;
         }
-        _pending = request;
-        if (_state == ClientState.Ready)
+        if (_state != ClientState.Ready || _peer == null)
         {
-            SendPendingAuth();
+            SafeInvoke(request.Callback, VlbsAuthOutcome.Fail(VlbsClientError.Disconnected));
             return;
         }
-        if (_state == ClientState.Idle)
+        _pending = request;
+        SendPendingAuth();
+    }
+
+    private void UpdateStateDeadline(float now)
+    {
+        if (_state != ClientState.Connecting && _state != ClientState.Handshaking)
         {
-            BeginDiscovery();
+            return;
+        }
+        if (now >= _phaseDeadline)
+        {
+            DropConnection(VlbsClientError.Timeout, true);
         }
     }
 
-    private void BeginDiscovery()
+    private void UpdateAuthPending(float now)
     {
-        _state = ClientState.Discovering;
-        _phaseDeadline = Time.unscaledTime + DiscoveryTimeout;
-        _discoverNonce = NextNonce();
-        _nextDiscoverTime = 0f;
-        _serverName = string.Empty;
-    }
-
-    private void UpdatePending(float now)
-    {
-        switch (_state)
+        if (_state != ClientState.Ready || _pending == null)
         {
-            case ClientState.Discovering:
-                if (now >= _nextDiscoverTime)
-                {
-                    _nextDiscoverTime = now + DiscoveryInterval;
-                    SendDiscover();
-                }
-                if (now >= _phaseDeadline)
-                {
-                    ResetConnection();
-                    FailPending(VlbsClientError.ServerNotFound);
-                }
-                break;
-            case ClientState.Connecting:
-            case ClientState.Handshaking:
-                if (now >= _phaseDeadline)
-                {
-                    ResetConnection();
-                    FailPending(VlbsClientError.Timeout);
-                }
-                break;
-            case ClientState.Ready:
-                if (now >= _pending.Deadline)
-                {
-                    ResetConnection();
-                    FailPending(VlbsClientError.Timeout);
-                }
-                break;
+            return;
         }
-    }
-
-    private void SendDiscover()
-    {
-        byte[] datagram = VlbsMessageCodec.EncodeDatagram(
-            VlbsPacketType.Discover,
-            new VlbsDiscover { Nonce = _discoverNonce });
-        _net.SendBroadcast(datagram, VlbsConstants.DefaultPort);
+        if (now >= _pending.Deadline)
+        {
+            FailPending(VlbsClientError.Timeout);
+        }
     }
 
     private void SendPendingAuth()
@@ -292,8 +308,7 @@ public sealed partial class VlbsClient : MonoBehaviour
         float deadAfter = Mathf.Max(_heartbeatInterval * 3f, 15f);
         if (now - _lastPongTime > deadAfter)
         {
-            ResetConnection();
-            FailPending(VlbsClientError.Disconnected);
+            DropConnection(VlbsClientError.Disconnected, true);
         }
     }
 
@@ -323,8 +338,10 @@ public sealed partial class VlbsClient : MonoBehaviour
         }
         PendingAuth pending = _pending;
         _pending = null;
+        _authenticated = result.Ok;
         if (result.Ok)
         {
+            _revision = result.Profile != null ? result.Profile.Revision : 0;
             SafeInvoke(pending.Callback, VlbsAuthOutcome.Success(result));
             return;
         }
@@ -333,17 +350,24 @@ public sealed partial class VlbsClient : MonoBehaviour
 
     private void HandleServerError(VlbsError error)
     {
-        if (_pending == null)
-        {
-            return;
-        }
+        bool fatal = error.Code == VlbsErrorCode.BadVersion || error.Code == VlbsErrorCode.BadProtocol;
         PendingAuth pending = _pending;
         _pending = null;
-        if (error.Code == VlbsErrorCode.BadVersion || error.Code == VlbsErrorCode.BadProtocol)
+        if (fatal)
         {
-            ResetConnection();
+            VlbsClientError reason = error.Code == VlbsErrorCode.BadVersion
+                ? VlbsClientError.BadVersion
+                : VlbsClientError.BadProtocol;
+            DropConnectionState(reason, false);
         }
-        SafeInvoke(pending.Callback, VlbsAuthOutcome.Fail(VlbsAuthOutcome.FromServerCode(error.Code)));
+        else if (pending == null)
+        {
+            FailAllPending(VlbsClientError.Internal);
+        }
+        if (pending != null)
+        {
+            SafeInvoke(pending.Callback, VlbsAuthOutcome.Fail(VlbsAuthOutcome.FromServerCode(error.Code)));
+        }
     }
 
     private void FailPending(VlbsClientError error)
@@ -356,15 +380,48 @@ public sealed partial class VlbsClient : MonoBehaviour
         }
     }
 
-    private void ResetConnection()
+    private void DropConnection(VlbsClientError reason, bool notifyLost)
+    {
+        DropConnectionState(reason, notifyLost);
+    }
+
+    private void DropConnectionState(VlbsClientError reason, bool notifyLost)
     {
         NetPeer peer = _peer;
         _peer = null;
         _state = ClientState.Idle;
         _sessionId = 0;
+        _authenticated = false;
+        _revision = 0;
+        _serverName = string.Empty;
+        _connectionGeneration++;
+        CancelIcon();
+        FailPending(reason);
+        FailAllPending(reason);
         if (peer != null && _net != null)
         {
             _net.DisconnectPeer(peer);
+        }
+        if (notifyLost)
+        {
+            RaiseConnectionLost(reason);
+        }
+    }
+
+    private void RaiseConnectionLost(VlbsClientError reason)
+    {
+        Action<VlbsClientError> handler = ConnectionLost;
+        if (handler == null)
+        {
+            return;
+        }
+        try
+        {
+            handler(reason);
+        }
+        catch (Exception exception)
+        {
+            Debug.LogException(exception);
         }
     }
 

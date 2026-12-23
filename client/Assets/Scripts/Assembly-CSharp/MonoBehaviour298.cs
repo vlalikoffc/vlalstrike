@@ -178,15 +178,7 @@ public class MonoBehaviour298 : MonoBehaviour
 
 	private void Start()
 	{
-		if (MonoBehaviour003.flag11)
-		{
-			MonoBehaviour003.Method00331("Menu");
-		}
-		if (MonoBehaviour047.flag119)
-		{
-			return;
-		}
-		AuthPanel.Show();
+		VlbsServerFlow.OnMenuSceneStart();
 	}
 
 	private void Method05383()

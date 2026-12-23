@@ -50,50 +50,23 @@ public static class VlbsAccountMapper
         data.Deaths = CryptoInt2.Method00074(ClampToInt(profile.Deaths));
         data.Headshot = CryptoInt2.Method00074(ClampToInt(profile.Headshots));
         data.Time = profile.PlayTime;
-        data.Clan = CryptoString.Method00074(string.Empty);
-        data.Session = CryptoInt.Method00074(Random.Range(1, int.MaxValue));
-        FillWeapons(data);
+        data.Clan = CryptoString.Method00074(profile.Clan ?? string.Empty);
+        data.Session = CryptoInt.Method00074(profile.Session);
+        FillFriends(data, profile.Friends);
+        VlbsInventoryMapper.Apply(data, profile);
     }
 
-    private static void FillWeapons(AccountData data)
+    private static void FillFriends(AccountData data, int[] friends)
     {
-        data.Weapons.Clear();
-        GameSettings settings = GameSettings.instance;
-        if (settings == null || settings.Weapons == null)
+        data.Friends.Clear();
+        if (friends == null)
         {
             return;
         }
-        for (int i = 0; i < settings.Weapons.Count; i++)
+        for (int i = 0; i < friends.Length; i++)
         {
-            WeaponData weapon = settings.Weapons[i];
-            AccountWeapon entry = new AccountWeapon();
-            entry.ID = CryptoInt.Method00074(i + 1);
-            bool locked = CryptoBool.Method00074(weapon.Lock);
-            bool secret = CryptoBool.Method00074(weapon.Secret);
-            entry.Buy = !locked && !secret;
-            entry.Skin = CryptoInt.Method00074(0);
-            entry.LastSkin = CryptoInt.Method00074(0);
-            int skinCount = CountSkins(settings, i);
-            for (int skinIndex = 0; skinIndex < skinCount; skinIndex++)
-            {
-                entry.FireStats.Add(CryptoInt.Method00074(-1));
-            }
-            data.Weapons.Add(entry);
+            data.Friends.Add(friends[i]);
         }
-    }
-
-    private static int CountSkins(GameSettings settings, int weaponIndex)
-    {
-        if (settings.WeaponsStore == null || weaponIndex >= settings.WeaponsStore.Count)
-        {
-            return 0;
-        }
-        WeaponStoreData store = settings.WeaponsStore[weaponIndex];
-        if (store == null || store.Skins == null)
-        {
-            return 0;
-        }
-        return store.Skins.Count;
     }
 
     private static int ClampToInt(long value)

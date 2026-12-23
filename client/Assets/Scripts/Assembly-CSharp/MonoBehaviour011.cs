@@ -264,10 +264,7 @@ public class MonoBehaviour011 : MonoBehaviour109
 			MonoBehaviour047.Method01563(CryptoInt.Method00074(weaponData1.ID), () =>
 			{
 				MonoBehaviour003.Method00336(false);
-				MonoBehaviour047.Method01544(enum104_1, CryptoInt.Method00074(weaponData1.ID));
-				Method00502();
-				MonoBehaviour005.Method00376("AccountUpdate");
-				MonoBehaviour096.Method00006();
+				RequestSelectWeapon();
 			}, (string text1381) =>
 			{
 				MonoBehaviour003.Method00336(false);
@@ -401,8 +398,15 @@ public class MonoBehaviour011 : MonoBehaviour109
 	{
 		if (enum002_1 == Enum002.Skins && MonoBehaviour047.Method01553() >= 0 && MonoBehaviour047.Method01566() >= 0)
 		{
-			MonoBehaviour047.Method01535(CryptoInt.Method00074(weaponData1.ID), CryptoInt.Method00074(weaponStoreData1.Skins[number32].ID));
-			Method00498();
+			VlbsMenuGateway.SelectWeaponSkin(CryptoInt.Method00074(weaponData1.ID), CryptoInt.Method00074(weaponStoreData1.Skins[number32].ID), () =>
+			{
+				Method00502();
+				Method00498();
+				MonoBehaviour005.Method00376("AccountUpdate");
+			}, (string text) =>
+			{
+				MonoBehaviour067.Method00549(text);
+			});
 		}
 	}
 
@@ -557,11 +561,22 @@ public class MonoBehaviour011 : MonoBehaviour109
 	{
 		if (MonoBehaviour047.Method01550(enum104_1) != CryptoInt.Method00074(weaponData1.ID) && (!CryptoBool.Method00074(weaponData1.Secret) || MonoBehaviour047.Method01553() >= 0) && (!CryptoBool.Method00074(weaponData1.Secret) || MonoBehaviour047.Method01566() >= 0))
 		{
-			MonoBehaviour047.Method01544(enum104_1, CryptoInt.Method00074(weaponData1.ID));
-			Method00502();
-			MonoBehaviour096.Method00006();
-			Method00498();
+			RequestSelectWeapon();
 		}
+	}
+
+	private void RequestSelectWeapon()
+	{
+		VlbsMenuGateway.SelectWeapon(CryptoInt.Method00074(weaponData1.ID), enum104_1, () =>
+		{
+			Method00502();
+			Method00498();
+			MonoBehaviour005.Method00376("AccountUpdate");
+			MonoBehaviour096.Method00006();
+		}, (string text) =>
+		{
+			MonoBehaviour067.Method00549(text);
+		});
 	}
 
 	public void NextSkin()
@@ -761,10 +776,7 @@ public class MonoBehaviour011 : MonoBehaviour109
 		MonoBehaviour047.Method01563(CryptoInt.Method00074(weaponData1.ID), () =>
 		{
 			MonoBehaviour003.Method00336(false);
-			MonoBehaviour047.Method01544(enum104_1, CryptoInt.Method00074(weaponData1.ID));
-			Method00502();
-			MonoBehaviour005.Method00376("AccountUpdate");
-			MonoBehaviour096.Method00006();
+			RequestSelectWeapon();
 		}, (string text1381) =>
 		{
 			MonoBehaviour003.Method00336(false);
@@ -1002,10 +1014,7 @@ public class MonoBehaviour011 : MonoBehaviour109
 	private void Method00501()
 	{
 		MonoBehaviour003.Method00336(false);
-		MonoBehaviour047.Method01544(enum104_1, CryptoInt.Method00074(weaponData1.ID));
-		Method00502();
-		MonoBehaviour005.Method00376("AccountUpdate");
-		MonoBehaviour096.Method00006();
+		RequestSelectWeapon();
 	}
 
 	public void Show(int type)

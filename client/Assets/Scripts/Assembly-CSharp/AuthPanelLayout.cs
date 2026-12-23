@@ -48,7 +48,7 @@ public static class AuthPanelLayout
         root.transform.localRotation = Quaternion.identity;
 
         AuthPanelView view = new AuthPanelView { Root = root };
-        ConfigureRoot(root);
+        ConfigureRoot(root, 104);
         ConfigureHeader(root.transform, view);
         ConfigurePanel(root.transform, view);
         ConfigureToggle(root.transform, toggleTemplate, view);
@@ -83,7 +83,7 @@ public static class AuthPanelLayout
         }
     }
 
-    private static MonoBehaviour416 FindInputTemplate()
+    internal static MonoBehaviour416 FindInputTemplate()
     {
         MonoBehaviour416[] panels = Resources.FindObjectsOfTypeAll<MonoBehaviour416>();
         for (int i = 0; i < panels.Length; i++)
@@ -139,14 +139,14 @@ public static class AuthPanelLayout
         return false;
     }
 
-    private static void ConfigureRoot(GameObject root)
+    internal static void ConfigureRoot(GameObject root, int depth)
     {
         MonoBehaviour416 panel = root.GetComponent<MonoBehaviour416>();
         if (panel == null)
         {
             return;
         }
-        panel.NumberProp138 = 104;
+        panel.NumberProp138 = depth;
         panel.NumberProp14 = 1f;
     }
 
@@ -202,7 +202,7 @@ public static class AuthPanelLayout
         view.RepeatInput = view.RepeatRow.GetComponent<MonoBehaviour180>();
     }
 
-    private static GameObject CloneInputRow(Transform template, string name, string placeholderKey, bool password, int maxLength)
+    internal static GameObject CloneInputRow(Transform template, string name, string placeholderKey, bool password, int maxLength)
     {
         GameObject row = Object.Instantiate(template.gameObject, template.parent);
         row.name = name;
@@ -210,7 +210,7 @@ public static class AuthPanelLayout
         return row;
     }
 
-    private static void ConfigureInputRow(GameObject row, string name, string placeholderKey, bool password, int maxLength)
+    internal static void ConfigureInputRow(GameObject row, string name, string placeholderKey, bool password, int maxLength)
     {
         row.name = name;
         BoxCollider collider = row.GetComponent<BoxCollider>();
@@ -358,7 +358,7 @@ public static class AuthPanelLayout
         view.ButtonClick = click;
     }
 
-    private static void SetRowPosition(GameObject row, float y)
+    internal static void SetRowPosition(GameObject row, float y)
     {
         if (row != null)
         {
@@ -366,14 +366,14 @@ public static class AuthPanelLayout
         }
     }
 
-    private static void StyleLabel(MonoBehaviour419 label, int fontSize, int width, int height)
+    internal static void StyleLabel(MonoBehaviour419 label, int fontSize, int width, int height)
     {
         label.NumberProp145 = fontSize;
         label.NumberProp83 = width;
         label.NumberProp84 = height;
     }
 
-    private static void SetWidgetWidth(Transform transform, int width)
+    internal static void SetWidgetWidth(Transform transform, int width)
     {
         MonoBehaviour301 widget = transform.GetComponent<MonoBehaviour301>();
         if (widget != null)
@@ -382,7 +382,7 @@ public static class AuthPanelLayout
         }
     }
 
-    private static void SetWidgetSize(Transform transform, int width, int height)
+    internal static void SetWidgetSize(Transform transform, int width, int height)
     {
         MonoBehaviour301 widget = transform.GetComponent<MonoBehaviour301>();
         if (widget == null)

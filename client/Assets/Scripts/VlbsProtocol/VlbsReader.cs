@@ -112,6 +112,20 @@ namespace Vlbs.Protocol
             return value;
         }
 
+        public byte[] ReadBytes(int maxLength)
+        {
+            int length = ReadUInt16();
+            if (length > maxLength)
+            {
+                throw new VlbsProtocolException("Byte array is too long");
+            }
+            Require(length);
+            byte[] value = new byte[length];
+            Buffer.BlockCopy(_data, _position, value, 0, length);
+            _position += length;
+            return value;
+        }
+
         public void EnsureEnded()
         {
             if (Remaining != 0)

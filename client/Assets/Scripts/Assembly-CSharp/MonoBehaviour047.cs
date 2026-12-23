@@ -3239,10 +3239,7 @@ public class MonoBehaviour047 : MonoBehaviour
 
 	public static void Method01518(int number1363, Enum055 enum055_2, Action callback286, Action<string> callback287)
 	{
-		if (callback286 != null)
-		{
-			callback286();
-		}
+		VlbsMenuGateway.BuyPlayerSkin(number1363, enum055_2, callback286, callback287);
 	}
 
 	public static int Method01519(int number1364)
@@ -3516,10 +3513,7 @@ public class MonoBehaviour047 : MonoBehaviour
 
 	public static void Method00006(Action callback297, Action callback296)
 	{
-		if (callback297 != null)
-		{
-			callback297();
-		}
+		VlbsMenuGateway.Refresh(callback297, error => { if (callback296 != null) { callback296(); } });
 	}
 
 	public static void Method01535(int number1389, int number1388)
@@ -3628,18 +3622,7 @@ public class MonoBehaviour047 : MonoBehaviour
 
 	public static void Method01543(string text617, Action<string> callback307, Action<string> callback308)
 	{
-		if (monoBehaviour047_1 != null)
-		{
-			if (monoBehaviour047_1.accountData1 == null)
-			{
-				monoBehaviour047_1.accountData1 = new AccountData();
-			}
-			monoBehaviour047_1.accountData1.AccountName = CryptoString.Method00074(text617);
-		}
-		if (callback307 != null)
-		{
-			callback307(text617);
-		}
+		VlbsMenuGateway.ChangeName(text617, callback307, callback308);
 	}
 
 	public static void Method01544(Enum104 enum104_11, int number1393)
@@ -3704,10 +3687,7 @@ public class MonoBehaviour047 : MonoBehaviour
 
 	public static void Method01548(int number1395, Action<string> callback311, Action<string> callback312)
 	{
-		if (callback311 != null)
-		{
-			callback311(string.Empty);
-		}
+		VlbsMenuGateway.OpenCase(0, number1395, callback311, callback312);
 	}
 
 	public static void Method01549(int number1397, int number1396)
@@ -3756,10 +3736,7 @@ public class MonoBehaviour047 : MonoBehaviour
 
 	public static void Method01551(int number1398, int number1400, int number1399, Action callback313, Action<string> callback314)
 	{
-		if (callback313 != null)
-		{
-			callback313();
-		}
+		VlbsMenuGateway.RemoveSticker(number1398, number1400, number1399, callback313, callback314);
 	}
 
 	private static void Method01552(string text618)
@@ -3836,10 +3813,7 @@ public class MonoBehaviour047 : MonoBehaviour
 
 	public static void Method01558(int number1405, int number1407, int number1404, int number1406, Action callback315, Action<string> callback316)
 	{
-		if (callback315 != null)
-		{
-			callback315();
-		}
+		VlbsMenuGateway.AttachSticker(number1405, number1407, number1406, number1404, callback315, callback316);
 	}
 
 	private static void Method01551(int number1408)
@@ -3926,10 +3900,7 @@ public class MonoBehaviour047 : MonoBehaviour
 
 	public static void Method01563(int number1417, Action callback321, Action<string> callback322)
 	{
-		if (callback321 != null)
-		{
-			callback321();
-		}
+		VlbsMenuGateway.BuyWeapon(number1417, callback321, callback322);
 	}
 
 	public static void Method01564(int number1419, int number1418)
@@ -3959,10 +3930,7 @@ public class MonoBehaviour047 : MonoBehaviour
 
 	public static void Method01567(int number1420, Action<string> callback323, Action<string> callback324)
 	{
-		if (callback323 != null)
-		{
-			callback323(string.Empty);
-		}
+		VlbsMenuGateway.OpenCase(1, number1420, callback323, callback324);
 	}
 
 	public static void Method01568(int number1421)
@@ -4013,10 +3981,7 @@ public class MonoBehaviour047 : MonoBehaviour
 
 	public static void Method01571(Enum005 enum005_3, Action callback325, Action<string> callback326)
 	{
-		if (callback325 != null)
-		{
-			callback325();
-		}
+		VlbsMenuGateway.RewardAd(enum005_3, callback325, callback326);
 	}
 
 	private void Awake()

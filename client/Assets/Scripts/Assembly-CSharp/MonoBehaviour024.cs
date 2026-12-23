@@ -649,6 +649,10 @@ public class MonoBehaviour024 : MonoBehaviour
 
 	public void RightSwitch()
 	{
+		if (_savedMode)
+		{
+			return;
+		}
 		number59++;
 		if (number59 > number60)
 		{
@@ -734,6 +738,9 @@ public class MonoBehaviour024 : MonoBehaviour
 
 	public void Open()
 	{
+		VlbsServerFlow.OnCommunityOpened();
+		_savedMode = false;
+		HideSavedRows();
 		if (!MonoBehaviour047.flag119)
 		{
 			MonoBehaviour067.Method00549(Class214.Method00607("Connection account"));
@@ -844,6 +851,10 @@ public class MonoBehaviour024 : MonoBehaviour
 
 	public void LeftSwitch()
 	{
+		if (_savedMode)
+		{
+			return;
+		}
 		number59--;
 		if (number59 <= 0)
 		{
@@ -919,6 +930,12 @@ public class MonoBehaviour024 : MonoBehaviour
 
 	public void UpdateServerList()
 	{
+		if (_savedMode)
+		{
+			RefreshRows();
+			VlbsServerFlow.RefreshProbes();
+			return;
+		}
 		number60 = 0;
 		number59 = 1;
 		if (!flag51)
@@ -991,6 +1008,10 @@ public class MonoBehaviour024 : MonoBehaviour
 
 	public void Method00765()
 	{
+		if (_savedMode)
+		{
+			return;
+		}
 		number59 += 0;
 		if (number59 > number60)
 		{
@@ -1066,5 +1087,131 @@ public class MonoBehaviour024 : MonoBehaviour
 			empty = string.Concat(array2);
 		}
 		monoBehaviour419_24.Method03820(empty);
+	}
+
+	private bool _savedMode;
+
+	private readonly List<MonoBehaviour057> _savedRows = new List<MonoBehaviour057>();
+
+	public void ShowSavedServers()
+	{
+		_savedMode = true;
+		StopAllCoroutines();
+		flag51 = false;
+		Method00761();
+		RefreshRows();
+		VlbsServerFlow.RefreshProbes();
+	}
+
+	public void RefreshRows()
+	{
+		if (!_savedMode || monoBehaviour095_2 == null || gameObject15 == null)
+		{
+			return;
+		}
+		if (gameObject16 != null)
+		{
+			gameObject16.SetActive(false);
+		}
+		if (gameObject17 != null)
+		{
+			gameObject17.SetActive(false);
+		}
+		List<VlbsServerEntry> servers = FilterServers(VlbsServerStore.Load());
+		int visibleCount = 0;
+		for (int i = 0; i < servers.Count; i++)
+		{
+			MonoBehaviour057 row = GetOrCreateSavedRow(i);
+			if (row == null)
+			{
+				break;
+			}
+			VlbsServerEntry entry = servers[i];
+			row.gameObject.SetActive(true);
+			row.transform.localPosition = new Vector3(0f, 148f - 60f * i, 0f);
+			row.Bind(entry, VlbsServerFlow.PlayersText(entry), VlbsServerFlow.IconFor(entry));
+			visibleCount = i + 1;
+		}
+		for (int i = visibleCount; i < _savedRows.Count; i++)
+		{
+			if (_savedRows[i] != null)
+			{
+				_savedRows[i].gameObject.SetActive(false);
+			}
+		}
+		if (monoBehaviour419_24 != null)
+		{
+			monoBehaviour419_24.Method03820(string.Format(VlbsLocalization.Get("server_list_counter"), visibleCount));
+		}
+		monoBehaviour095_2.Method00997();
+	}
+
+	public void RefreshPlayers()
+	{
+		if (!_savedMode)
+		{
+			return;
+		}
+		for (int i = 0; i < _savedRows.Count; i++)
+		{
+			MonoBehaviour057 row = _savedRows[i];
+			if (row != null && row.gameObject.activeSelf && row.Entry != null)
+			{
+				row.SetPlayers(VlbsServerFlow.PlayersText(row.Entry));
+			}
+		}
+	}
+
+	private void HideSavedRows()
+	{
+		for (int i = 0; i < _savedRows.Count; i++)
+		{
+			if (_savedRows[i] != null)
+			{
+				_savedRows[i].gameObject.SetActive(false);
+			}
+		}
+	}
+
+	private MonoBehaviour057 GetOrCreateSavedRow(int index)
+	{
+		while (_savedRows.Count <= index)
+		{
+			GameObject rowObject = monoBehaviour095_2.gameObject.Method00992(gameObject15);
+			if (rowObject == null)
+			{
+				return null;
+			}
+			MonoBehaviour057 row = rowObject.GetComponent<MonoBehaviour057>();
+			if (row == null)
+			{
+				Destroy(rowObject);
+				return null;
+			}
+			_savedRows.Add(row);
+		}
+		return _savedRows[index];
+	}
+
+	private List<VlbsServerEntry> FilterServers(List<VlbsServerEntry> servers)
+	{
+		string query = monoBehaviour180_3 != null ? (monoBehaviour180_3.Method00578() ?? string.Empty).Trim() : string.Empty;
+		if (query.Length == 0)
+		{
+			return servers;
+		}
+		string lowered = query.ToLowerInvariant();
+		List<VlbsServerEntry> filtered = new List<VlbsServerEntry>();
+		for (int i = 0; i < servers.Count; i++)
+		{
+			VlbsServerEntry entry = servers[i];
+			string name = (entry.Name ?? string.Empty).ToLowerInvariant();
+			string address = entry.Key.ToLowerInvariant();
+			if (name.Contains(lowered) || address.Contains(lowered))
+			{
+				filtered.Add(entry);
+			}
+		}
+		return filtered;
 	}
 }

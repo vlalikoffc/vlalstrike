@@ -274,11 +274,33 @@ public class MonoBehaviour013 : MonoBehaviour
 
 	public void ShowAnim(GameObject go)
 	{
+		if (go != null && go.name == "Region")
+		{
+			VlbsServerFlow.OpenServerList();
+			return;
+		}
 		Method00545(go);
 	}
 
 	public static void Method00549(string text449, bool flag667)
 	{
+		if (text449 == "Region")
+		{
+			VlbsServerFlow.OpenServerList();
+			return;
+		}
+		if (text449 == "CreateServer" && VlbsServerFlow.IsRegionListMode)
+		{
+			VlbsServerFlow.OpenAddServer();
+			return;
+		}
+		if (monoBehaviour013_1.monoBehaviour416_7 != null
+			&& monoBehaviour013_1.monoBehaviour416_7.name == "ServerList"
+			&& text449 != "ServerList"
+			&& VlbsServerFlow.BlocksLeavingServerList)
+		{
+			return;
+		}
 		if (Method00548() != null && Method00548().name == text449)
 		{
 			return;

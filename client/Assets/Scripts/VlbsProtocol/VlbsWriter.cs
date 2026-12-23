@@ -82,6 +82,35 @@ namespace Vlbs.Protocol
             WriteRaw(bytes);
         }
 
+        public void WriteBytes(byte[] bytes)
+        {
+            if (bytes == null)
+            {
+                throw new ArgumentNullException(nameof(bytes));
+            }
+            WriteBytes(bytes, 0, bytes.Length);
+        }
+
+        public void WriteBytes(byte[] bytes, int offset, int count)
+        {
+            if (bytes == null)
+            {
+                throw new ArgumentNullException(nameof(bytes));
+            }
+            if (offset < 0 || count < 0 || offset + count > bytes.Length)
+            {
+                throw new ArgumentOutOfRangeException(nameof(offset));
+            }
+            if (count > ushort.MaxValue)
+            {
+                throw new VlbsProtocolException("Byte array is too long");
+            }
+            WriteUInt16((ushort)count);
+            EnsureCapacity(count);
+            Buffer.BlockCopy(bytes, offset, _buffer, _length, count);
+            _length += count;
+        }
+
         public void WriteRaw(byte[] bytes)
         {
             if (bytes == null)

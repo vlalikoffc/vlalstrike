@@ -29,6 +29,8 @@ namespace Vlbs.Protocol
                 case VlbsPacketType.ChatHistory: return VlbsChatMessages.EncodeHistory((VlbsChatHistory)message);
                 case VlbsPacketType.ChatHistoryResult: return VlbsChatMessages.EncodeHistoryResult((VlbsChatHistoryResult)message);
                 case VlbsPacketType.ChatPush: return VlbsChatMessages.EncodePush((VlbsChatPush)message);
+                case VlbsPacketType.IconRequest: return VlbsIconMessages.EncodeRequest((VlbsIconRequest)message);
+                case VlbsPacketType.IconChunk: return VlbsIconMessages.EncodeChunk((VlbsIconChunk)message);
                 case VlbsPacketType.Error: return VlbsMessages.EncodeError((VlbsError)message);
                 default: throw new VlbsProtocolException("Unsupported packet type " + type);
             }
@@ -59,6 +61,8 @@ namespace Vlbs.Protocol
                 case VlbsPacketType.ChatHistory: return VlbsChatMessages.ParseHistory(payload);
                 case VlbsPacketType.ChatHistoryResult: return VlbsChatMessages.ParseHistoryResult(payload);
                 case VlbsPacketType.ChatPush: return VlbsChatMessages.ParsePush(payload);
+                case VlbsPacketType.IconRequest: return VlbsIconMessages.ParseRequest(payload);
+                case VlbsPacketType.IconChunk: return VlbsIconMessages.ParseChunk(payload);
                 case VlbsPacketType.Error: return VlbsMessages.ParseError(payload);
                 default: throw new VlbsProtocolException("Unsupported packet type " + type);
             }

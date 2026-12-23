@@ -405,3 +405,32 @@ auth_error_empty_fields,Fill in all fields,Заполните все поля,Fi
 auth_login_placeholder,Login,Логин,Login,Login,Login,Login,Login
 auth_password_placeholder,Password,Пароль,Password,Password,Password,Password,Password
 auth_repeat_placeholder,Repeat password,Повтор пароля,Repeat password,Repeat password,Repeat password,Repeat password,Repeat password
+menu_error_not_authenticated,Sign in to your account,Войдите в аккаунт,Sign in to your account,Sign in to your account,Sign in to your account,Sign in to your account,Sign in to your account
+menu_error_item_not_found,Item not found,Предмет не найден,Item not found,Item not found,Item not found,Item not found,Item not found
+menu_error_already_owned,Already owned,Уже куплено,Already owned,Already owned,Already owned,Already owned,Already owned
+menu_error_insufficient_funds,Not enough money,Недостаточно денег,Not enough money,Not enough money,Not enough money,Not enough money,Not enough money
+menu_error_not_owned,Not owned,Не куплено,Not owned,Not owned,Not owned,Not owned,Not owned
+menu_error_locked,Locked,Заблокировано,Locked,Locked,Locked,Locked,Locked
+menu_error_cooldown,Please wait a bit,Подождите немного,Please wait a bit,Please wait a bit,Please wait a bit,Please wait a bit,Please wait a bit
+menu_error_bad_state,Action is not available now,Действие сейчас недоступно,Action is not available now,Action is not available now,Action is not available now,Action is not available now,Action is not available now
+menu_error_not_available,Not available,Недоступно,Not available,Not available,Not available,Not available,Not available
+menu_error_rate_limit,Too many requests - wait a bit,Слишком много запросов — подождите,Too many requests - wait a bit,Too many requests - wait a bit,Too many requests - wait a bit,Too many requests - wait a bit,Too many requests - wait a bit
+menu_error_invalid_name,Invalid name,Недопустимый ник,Invalid name,Invalid name,Invalid name,Invalid name,Invalid name
+menu_error_internal,Server error - try again,Ошибка сервера — попробуйте снова,Server error - try again,Server error - try again,Server error - try again,Server error - try again,Server error - try again
+menu_error_timeout,Server not responding,Сервер не отвечает,Server not responding,Server not responding,Server not responding,Server not responding,Server not responding
+menu_error_disconnected,Connection lost,Соединение потеряно,Connection lost,Connection lost,Connection lost,Connection lost,Connection lost
+menu_error_busy,Another request is in progress,Дождитесь завершения запроса,Another request is in progress,Another request is in progress,Another request is in progress,Another request is in progress,Another request is in progress
+menu_error_bad_response,Server returned invalid data,Сервер вернул некорректные данные,Server returned invalid data,Server returned invalid data,Server returned invalid data,Server returned invalid data,Server returned invalid data
+menu_error_not_connected,Not connected to server,Нет подключения к серверу,Not connected to server,Not connected to server,Not connected to server,Not connected to server,Not connected to server
+server_default_name,Server #{0},Сервер #{0},Server #{0},Server #{0},Server #{0},Server #{0},Server #{0}
+server_connecting,Connecting to server...,Подключение к серверу...,Connecting to server...,Connecting to server...,Connecting to server...,Connecting to server...,Connecting to server...
+server_disconnected,Disconnected from server,Соединение с сервером потеряно,Disconnected from server,Disconnected from server,Disconnected from server,Disconnected from server,Disconnected from server
+server_list_counter,Servers: {0},Серверов: {0},Servers: {0},Servers: {0},Servers: {0},Servers: {0},Servers: {0}
+server_add_title,Add server,Добавить сервер,Add server,Add server,Add server,Add server,Add server
+server_add_name_placeholder,Server name,Название сервера,Server name,Server name,Server name,Server name,Server name
+server_add_address_placeholder,IP:Port,IP:Порт,IP:Port,IP:Port,IP:Port,IP:Port,IP:Port
+server_add_confirm,Add,Добавить,Add,Add,Add,Add,Add
+server_add_cancel,Cancel,Отмена,Cancel,Cancel,Cancel,Cancel,Cancel
+server_add_error_empty,Enter server address,Введите адрес сервера,Enter server address,Enter server address,Enter server address,Enter server address,Enter server address
+server_add_error_address,Invalid address (IP or IP:Port),Неверный адрес (IP или IP:Порт),Invalid address (IP or IP:Port),Invalid address (IP or IP:Port),Invalid address (IP or IP:Port),Invalid address (IP or IP:Port),Invalid address (IP or IP:Port)
+server_add_error_duplicate,Server already added,Этот сервер уже добавлен,Server already added,Server already added,Server already added,Server already added,Server already added

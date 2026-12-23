@@ -285,8 +285,13 @@ public class MonoBehaviour144 : MonoBehaviour109
 	{
 		if (MonoBehaviour047.Method01538(enum055_1) != CryptoInt.Method00074(Method03206().ID))
 		{
-			MonoBehaviour047.Method01569(CryptoInt.Method00074(Method03206().ID), enum055_1);
-			Method03198();
+			VlbsMenuGateway.SelectPlayerSkin(CryptoInt.Method00074(Method03206().ID), enum055_1, () =>
+			{
+				Method03198();
+			}, (string text) =>
+			{
+				MonoBehaviour067.Method00549(text);
+			});
 		}
 	}
 

@@ -1,5 +1,6 @@
 using System;
 using System.Globalization;
+using System.IO;
 using Vlbs.Protocol;
 
 namespace Vlbs.Server
@@ -13,6 +14,7 @@ namespace Vlbs.Server
         public int TickDelayMs { get; set; } = 5;
         public int StartMoney { get; set; } = 999999;
         public int StartGold { get; set; } = 999999;
+        public string IconPath { get; set; } = Path.Combine("data", "icon.jpg");
 
         public static ServerOptions Parse(string[] args)
         {
@@ -47,6 +49,10 @@ namespace Vlbs.Server
                 else if (arg == "--start-gold")
                 {
                     options.StartGold = ParseInt(ReadValue(args, ref i, arg), arg);
+                }
+                else if (arg == "--icon")
+                {
+                    options.IconPath = ReadValue(args, ref i, arg);
                 }
                 else
                 {
@@ -87,11 +93,15 @@ namespace Vlbs.Server
             {
                 throw new ArgumentException("Start gold must be 0 or greater");
             }
+            if (string.IsNullOrWhiteSpace(IconPath))
+            {
+                throw new ArgumentException("Icon path is empty");
+            }
         }
 
         public static string Usage =>
-            "Usage: Vlbs.Server [--port 14883] [--db data/vlbs.db] [--name \"VLBS Server\"] [--max-players 64]"
-            + " [--start-money 999999] [--start-gold 999999]";
+            "Usage: Vlbs.Server [--port 14883] [--db data/vlbs.db] [--name \"VLBS Server\"] [--max-players 100]"
+            + " [--start-money 999999] [--start-gold 999999] [--icon data/icon.jpg]";
 
         private static string ReadValue(string[] args, ref int index, string option)
         {

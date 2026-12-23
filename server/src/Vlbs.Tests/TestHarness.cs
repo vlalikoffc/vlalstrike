@@ -9,6 +9,8 @@ using LiteNetLib.Utils;
 using Vlbs.Protocol;
 using Vlbs.Server;
 using Vlbs.Server.Auth;
+using Vlbs.Server.Catalog;
+using Vlbs.Server.Menu;
 using Vlbs.Server.Net;
 using Vlbs.Server.Security;
 using Vlbs.Server.Storage;
@@ -53,23 +55,41 @@ namespace Vlbs.Tests
         public TempDatabase Database { get; }
         public int Port { get; }
         public ManualClock Clock { get; }
+        public SessionRegistry Registry { get; }
+        public CatalogData Catalog { get; }
 
-        private TestServer(TempDatabase database, AccountStore store, VlbsServer server, int port, ManualClock clock)
+        private readonly bool _ownsDatabase;
+
+        private TestServer(TempDatabase database, AccountStore store, VlbsServer server, int port,
+            ManualClock clock, SessionRegistry registry, CatalogData catalog, bool ownsDatabase)
         {
             Database = database;
             Store = store;
             Server = server;
             Port = port;
             Clock = clock;
+            Registry = registry;
+            Catalog = catalog;
+            _ownsDatabase = ownsDatabase;
         }
 
-        public static TestServer Start(int maxPlayers = 8, int rateLimit = 1000, int passwordIterations = 2000)
+        public static TestServer Start(
+            int maxPlayers = 8,
+            int rateLimit = 1000,
+            int passwordIterations = 2000,
+            bool withMenu = false,
+            int startMoney = 999999,
+            int startGold = 999999,
+            TempDatabase database = null,
+            IconStore iconStore = null)
         {
-            TempDatabase database = new TempDatabase();
-            AccountStore store = new AccountStore(database.Path);
+            bool ownsDatabase = database == null;
+            TempDatabase db = database ?? new TempDatabase();
+            AccountStore store = new AccountStore(db.Path, null, startMoney, startGold);
             store.Initialize();
             ManualClock clock = new ManualClock();
-            AuthService auth = new AuthService(store, new PasswordHasher(passwordIterations), clock.Now);
+            InventoryStore inventory = new InventoryStore(db.Path);
+            AuthService auth = new AuthService(store, new PasswordHasher(passwordIterations), clock.Now, inventory);
             int port = FindFreeUdpPort();
             ServerOptions options = new ServerOptions
             {
@@ -77,18 +97,32 @@ namespace Vlbs.Tests
                 ServerName = "Test Server",
                 MaxPlayers = maxPlayers,
                 TickDelayMs = 1,
-                DatabasePath = database.Path
+                DatabasePath = db.Path
             };
             RateLimiter limiter = new RateLimiter(rateLimit, TimeSpan.FromSeconds(60));
-            VlbsServer server = new VlbsServer(options, auth, clock.Now, limiter);
+            SessionRegistry registry = new SessionRegistry();
+            CatalogData catalog = withMenu ? MenuTestSupport.LoadCatalog() : null;
+            MenuRequestHandler menuHandler = null;
+            if (withMenu)
+            {
+                MenuService menu = new MenuService(inventory, store, catalog, clock.Now);
+                RateLimiter menuLimiter = new RateLimiter(
+                    MenuRequestHandler.DefaultLimit, MenuRequestHandler.DefaultWindow);
+                menuHandler = new MenuRequestHandler(menu, registry, menuLimiter, clock.Now);
+            }
+            VlbsServer server = new VlbsServer(
+                options, auth, clock.Now, limiter, null, registry, menuHandler, iconStore);
             server.Start();
-            return new TestServer(database, store, server, port, clock);
+            return new TestServer(db, store, server, port, clock, registry, catalog, ownsDatabase);
         }
 
         public void Dispose()
         {
             Server.Dispose();
-            Database.Dispose();
+            if (_ownsDatabase)
+            {
+                Database.Dispose();
+            }
         }
 
         private static int FindFreeUdpPort()

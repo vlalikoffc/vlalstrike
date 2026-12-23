@@ -19,8 +19,11 @@ namespace Vlbs.Protocol
 
         public const int SessionLifetimeDays = 30;
         public const int HeartbeatIntervalMs = 5000;
-        public const int DefaultMaxPlayers = 64;
+        public const int DefaultMaxPlayers = 100;
         public const string DefaultServerName = "VLBS Server";
+
+        public const int MaxIconBytes = 8 * 1024 * 1024;
+        public const int IconChunkSize = 24 * 1024;
 
         public const int MaxProfileWeapons = 128;
         public const int MaxOwnedSkins = 1024;
