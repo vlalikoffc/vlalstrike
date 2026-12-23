@@ -499,15 +499,6 @@ public class MonoBehaviour149 : MonoBehaviour109
 		}
 	}
 
-	private void Method03329(int number1901, string text827)
-	{
-		TimerManager.In(0.3f, () =>
-		{
-			MonoBehaviour003.Method00336(false);
-			StartCaseWheel("Free");
-		});
-	}
-
 	private void Method00504(GameObject gameObject263, Vector2 vector2_130)
 	{
 		MonoBehaviour297.Method02218(vector2_130, true);
@@ -517,22 +508,6 @@ public class MonoBehaviour149 : MonoBehaviour109
 	{
 		number327 = 1f;
 		number328 = 10f;
-	}
-
-	[CompilerGenerated]
-	private void Method03330()
-	{
-		MonoBehaviour003.Method00336(false);
-		StartCaseWheel("Free");
-	}
-
-	private void Method03331()
-	{
-		TimerManager.In(0.3f, () =>
-		{
-			MonoBehaviour067.Method00549(Class214.Method00607("Cancel"));
-			MonoBehaviour003.Method00336(false);
-		});
 	}
 
 	private void Method03332(MonoBehaviour104 monoBehaviour104_2)
@@ -569,15 +544,6 @@ public class MonoBehaviour149 : MonoBehaviour109
 				break;
 			}
 		}
-	}
-
-	private void Method03334()
-	{
-		TimerManager.In(0.3f, () =>
-		{
-			MonoBehaviour067.Method00549(Class214.Method00607("Video not available"));
-			MonoBehaviour003.Method00336(false);
-		});
 	}
 
 	private static void Method03335(string text828)
@@ -647,20 +613,6 @@ public class MonoBehaviour149 : MonoBehaviour109
 		}
 	}
 
-	public void Method03339()
-	{
-		if (!MonoBehaviour047.flag119)
-		{
-			MonoBehaviour067.Method00549(Class214.Method00607("OnCreatePlayer", false));
-			return;
-		}
-		MonoBehaviour003.Method00336(false, Class214.Method00607("K/") + "[/SUB]");
-		TimerManager.In(875f, () =>
-		{
-			MonoBehaviour392.Method06684(Method03329, Method03334, Method03331, "CaseVideo");
-		});
-	}
-
 	private void Update()
 	{
 		Method03343();
@@ -680,11 +632,7 @@ public class MonoBehaviour149 : MonoBehaviour109
 			MonoBehaviour067.Method00549(Class214.Method00607("Connection account"));
 			return;
 		}
-		MonoBehaviour003.Method00336(true, Class214.Method00607("Loading") + "...");
-		TimerManager.In(0.5f, () =>
-		{
-			MonoBehaviour392.Method06684(Method03329, Method03334, Method03331, "CaseVideo");
-		});
+		StartCaseWheel("Free");
 	}
 
 	private void Method00724()
@@ -767,12 +715,6 @@ public class MonoBehaviour149 : MonoBehaviour109
 			}
 			MonoBehaviour005.Method00376("AccountUpdate");
 		});
-	}
-
-	[CompilerGenerated]
-	private void Method03341()
-	{
-		MonoBehaviour392.Method06684(Method03329, Method03334, Method03331, "CaseVideo");
 	}
 
 	private void Method03342(MonoBehaviour104 monoBehaviour104_3, int number1903, int number1902)
