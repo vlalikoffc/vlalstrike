@@ -10,44 +10,15 @@ using Vlbs.Protocol;
 using Vlbs.Server;
 using Vlbs.Server.Auth;
 using Vlbs.Server.Catalog;
+using Vlbs.Server.Chat;
 using Vlbs.Server.Menu;
 using Vlbs.Server.Net;
 using Vlbs.Server.Security;
+using Vlbs.Server.Social;
 using Vlbs.Server.Storage;
 
 namespace Vlbs.Tests
 {
-    public sealed class TempDatabase : IDisposable
-    {
-        public string Path { get; }
-
-        public TempDatabase()
-        {
-            Path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "vlbs-test-" + Guid.NewGuid().ToString("N") + ".db");
-        }
-
-        public void Dispose()
-        {
-            DeleteIfExists(Path);
-            DeleteIfExists(Path + "-wal");
-            DeleteIfExists(Path + "-shm");
-        }
-
-        private static void DeleteIfExists(string path)
-        {
-            try
-            {
-                if (File.Exists(path))
-                {
-                    File.Delete(path);
-                }
-            }
-            catch (IOException)
-            {
-            }
-        }
-    }
-
     public sealed class TestServer : IDisposable
     {
         public VlbsServer Server { get; }
@@ -81,7 +52,9 @@ namespace Vlbs.Tests
             int startMoney = 999999,
             int startGold = 999999,
             TempDatabase database = null,
-            IconStore iconStore = null)
+            IconStore iconStore = null,
+            bool withSocial = false,
+            bool withChat = false)
         {
             bool ownsDatabase = database == null;
             TempDatabase db = database ?? new TempDatabase();
@@ -101,7 +74,7 @@ namespace Vlbs.Tests
             };
             RateLimiter limiter = new RateLimiter(rateLimit, TimeSpan.FromSeconds(60));
             SessionRegistry registry = new SessionRegistry();
-            CatalogData catalog = withMenu ? MenuTestSupport.LoadCatalog() : null;
+            CatalogData catalog = withMenu || withSocial || withChat ? MenuTestSupport.LoadCatalog() : null;
             MenuRequestHandler menuHandler = null;
             if (withMenu)
             {
@@ -110,8 +83,35 @@ namespace Vlbs.Tests
                     MenuRequestHandler.DefaultLimit, MenuRequestHandler.DefaultWindow);
                 menuHandler = new MenuRequestHandler(menu, registry, menuLimiter, clock.Now);
             }
+            SocialRequestHandler socialHandler = null;
+            ChatHandler chatHandler = null;
+            if (withSocial)
+            {
+                System.Collections.Generic.IReadOnlyList<string> badWords = MenuTestSupport.LoadBadWords();
+                SocialStore socialStore = new SocialStore(db.Path);
+                ClanStore clanStore = new ClanStore(db.Path);
+                SocialSnapshots snapshots = new SocialSnapshots(socialStore, clanStore, registry);
+                SocialNotifications notifications = new SocialNotifications(socialStore, clanStore, store);
+                FriendsService friends = new FriendsService(socialStore, store, snapshots, clock.Now);
+                ClanService clans = new ClanService(clanStore, snapshots, badWords, clock.Now);
+                RateLimiter socialLimiter = new RateLimiter(
+                    SocialRequestHandler.DefaultLimit, SocialRequestHandler.DefaultWindow);
+                ClanChatRateLimiter clanChatLimiter = new ClanChatRateLimiter();
+                socialHandler = new SocialRequestHandler(
+                    friends, clans, notifications, socialLimiter, clanChatLimiter, clock.Now);
+            }
+            if (withChat)
+            {
+                System.Collections.Generic.IReadOnlyList<string> badWords = MenuTestSupport.LoadBadWords();
+                ChatStore chatStore = new ChatStore(db.Path);
+                RateLimiter chatLimiter = new RateLimiter(5, TimeSpan.FromSeconds(10));
+                ChatService chatService = new ChatService(
+                    chatStore, store, chatLimiter, badWords, clock.Now);
+                chatHandler = new ChatHandler(chatService);
+            }
             VlbsServer server = new VlbsServer(
-                options, auth, clock.Now, limiter, null, registry, menuHandler, iconStore);
+                options, auth, clock.Now, limiter, null, registry, menuHandler, iconStore,
+                socialHandler, chatHandler);
             server.Start();
             return new TestServer(db, store, server, port, clock, registry, catalog, ownsDatabase);
         }
@@ -132,36 +132,6 @@ namespace Vlbs.Tests
         }
     }
 
-    public sealed class ManualClock
-    {
-        private DateTimeOffset _now = new DateTimeOffset(2026, 12, 22, 12, 0, 0, TimeSpan.Zero);
-
-        public DateTimeOffset Now()
-        {
-            return _now;
-        }
-
-        public void Advance(TimeSpan delta)
-        {
-            _now = _now.Add(delta);
-        }
-    }
-
-    public sealed class ReceivedPacket
-    {
-        public VlbsPacket Packet { get; }
-
-        public ReceivedPacket(VlbsPacket packet)
-        {
-            Packet = packet;
-        }
-
-        public T As<T>()
-        {
-            return (T)VlbsMessageCodec.DecodePayload(Packet.Type, Packet.Payload);
-        }
-    }
-
     public sealed class TestClient : INetEventListener, IDisposable
     {
         private readonly NetManager _net;
@@ -171,6 +141,7 @@ namespace Vlbs.Tests
         private readonly ManualResetEventSlim _disconnected = new ManualResetEventSlim(false);
         private Thread _thread;
         private volatile bool _running;
+        private bool _disposed;
 
         public TestClient()
         {
@@ -288,6 +259,16 @@ namespace Vlbs.Tests
 
         public void Dispose()
         {
+            if (_disposed)
+            {
+                return;
+            }
+            _disposed = true;
+            if (_net.FirstPeer != null)
+            {
+                _net.DisconnectAll();
+                _disconnected.Wait(1000);
+            }
             _running = false;
             if (_thread != null && _thread.IsAlive)
             {

@@ -4,9 +4,11 @@ using System.Threading;
 using Vlbs.Protocol;
 using Vlbs.Server.Auth;
 using Vlbs.Server.Catalog;
+using Vlbs.Server.Chat;
 using Vlbs.Server.Menu;
 using Vlbs.Server.Net;
 using Vlbs.Server.Security;
+using Vlbs.Server.Social;
 using Vlbs.Server.Storage;
 
 namespace Vlbs.Server
@@ -32,16 +34,17 @@ namespace Vlbs.Server
                 return 2;
             }
 
-            CatalogData catalog;
+            LoadedCatalog loaded;
             try
             {
-                catalog = LoadCatalog();
+                loaded = LoadCatalog();
             }
             catch (CatalogException exception)
             {
                 Console.Error.WriteLine(exception.Message);
                 return 2;
             }
+            CatalogData catalog = loaded.Catalog;
 
             Action<string> log = message => Console.WriteLine("[vlbs] " + message);
             Func<DateTimeOffset> clock = () => DateTimeOffset.UtcNow;
@@ -55,11 +58,35 @@ namespace Vlbs.Server
             int purgedReceipts = inventory.PurgeReceipts(clock().AddHours(-24).ToUnixTimeSeconds());
             Console.WriteLine("[vlbs] backfilled accounts: " + backfilled + ", purged receipts: " + purgedReceipts);
 
+            long nowSeconds = clock().ToUnixTimeSeconds();
+            SocialStore socialStore = new SocialStore(options.DatabasePath, log);
+            ClanStore clanStore = new ClanStore(options.DatabasePath, log);
+            ChatStore chatStore = new ChatStore(options.DatabasePath, log);
+            int purgedInvites = clanStore.PurgeExpiredInvites(nowSeconds);
+            int purgedMessages = chatStore.PurgeOlderThan(nowSeconds - 7 * 24 * 60 * 60);
+            Console.WriteLine("[vlbs] purged invites: " + purgedInvites + ", purged chat messages: " + purgedMessages);
+
             AuthService auth = new AuthService(store, new PasswordHasher(), clock, inventory);
             MenuService menu = new MenuService(inventory, store, catalog, clock);
             SessionRegistry registry = new SessionRegistry();
             RateLimiter menuLimiter = new RateLimiter(MenuRequestHandler.DefaultLimit, MenuRequestHandler.DefaultWindow);
             MenuRequestHandler menuHandler = new MenuRequestHandler(menu, registry, menuLimiter, clock, log);
+
+            SocialSnapshots snapshots = new SocialSnapshots(socialStore, clanStore, registry);
+            SocialNotifications notifications = new SocialNotifications(socialStore, clanStore, store);
+            FriendsService friendsService = new FriendsService(socialStore, store, snapshots, clock);
+            ClanService clanService = new ClanService(clanStore, snapshots, loaded.BadWords, clock);
+            RateLimiter socialLimiter = new RateLimiter(
+                SocialRequestHandler.DefaultLimit, SocialRequestHandler.DefaultWindow);
+            ClanChatRateLimiter clanChatLimiter = new ClanChatRateLimiter();
+            SocialRequestHandler socialHandler = new SocialRequestHandler(
+                friendsService, clanService, notifications, socialLimiter, clanChatLimiter, clock, log);
+
+            RateLimiter chatLimiter = new RateLimiter(5, TimeSpan.FromSeconds(10));
+            ChatService chatService = new ChatService(
+                chatStore, store, chatLimiter, loaded.BadWords, clock, log);
+            ChatHandler chatHandler = new ChatHandler(chatService);
+
             IconStore iconStore = IconStore.LoadFromFile(options.IconPath, log);
             using VlbsServer server = new VlbsServer(
                 options,
@@ -68,7 +95,9 @@ namespace Vlbs.Server
                 log: log,
                 sessionRegistry: registry,
                 menuHandler: menuHandler,
-                iconStore: iconStore);
+                iconStore: iconStore,
+                socialHandler: socialHandler,
+                chatHandler: chatHandler);
 
             using ManualResetEventSlim shutdown = new ManualResetEventSlim(false);
             Console.CancelKeyPress += (sender, eventArgs) =>
@@ -93,13 +122,12 @@ namespace Vlbs.Server
             return 0;
         }
 
-        private static CatalogData LoadCatalog()
+        private static LoadedCatalog LoadCatalog()
         {
             string directory = FindCatalogDirectory();
-            LoadedCatalog loaded = CatalogLoader.Load(
+            return CatalogLoader.Load(
                 Path.Combine(directory, "catalog.json"),
                 Path.Combine(directory, "badwords.txt"));
-            return loaded.Catalog;
         }
 
         private static string FindCatalogDirectory()

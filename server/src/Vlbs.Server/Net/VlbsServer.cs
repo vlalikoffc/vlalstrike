@@ -30,6 +30,8 @@ namespace Vlbs.Server.Net
         private readonly SessionRegistry _registry;
         private readonly MenuRequestHandler _menuHandler;
         private readonly IconStore _iconStore;
+        private readonly SocialRequestHandler _socialHandler;
+        private readonly ChatHandler _chatHandler;
         private readonly Func<DateTimeOffset> _clock;
         private readonly Action<string> _log;
         private readonly object _sessionsLock = new object();
@@ -49,7 +51,9 @@ namespace Vlbs.Server.Net
             Action<string> log = null,
             SessionRegistry sessionRegistry = null,
             MenuRequestHandler menuHandler = null,
-            IconStore iconStore = null)
+            IconStore iconStore = null,
+            SocialRequestHandler socialHandler = null,
+            ChatHandler chatHandler = null)
         {
             _options = options ?? throw new ArgumentNullException(nameof(options));
             _auth = auth ?? throw new ArgumentNullException(nameof(auth));
@@ -58,6 +62,8 @@ namespace Vlbs.Server.Net
             _registry = sessionRegistry ?? new SessionRegistry();
             _menuHandler = menuHandler;
             _iconStore = iconStore ?? new IconStore();
+            _socialHandler = socialHandler;
+            _chatHandler = chatHandler;
             _log = log ?? (_ => { });
             _serverId = BitConverter.ToUInt64(RandomNumberGenerator.GetBytes(8), 0);
             _lastSessionId = (long)(_serverId & 0x0000FFFFFFFFFFFFUL);
@@ -178,7 +184,11 @@ namespace Vlbs.Server.Net
             {
                 _sessions.Remove(peer.Id);
             }
-            _registry.Detach(peer.Id);
+            long offlineAccountId = _registry.Detach(peer.Id);
+            if (offlineAccountId != 0 && _socialHandler != null)
+            {
+                SendSocialSyncs(_socialHandler.NotifyOffline(offlineAccountId), -1);
+            }
             _log("client disconnected, reason " + disconnectInfo.Reason + ", total " + ConnectedClients);
         }
 
@@ -327,6 +337,15 @@ namespace Vlbs.Server.Net
                     case VlbsPacketType.IconRequest:
                         HandleIconRequest(session, VlbsIconMessages.ParseRequest(packet.Payload));
                         break;
+                    case VlbsPacketType.SocialRequest:
+                        HandleSocialRequest(session, VlbsSocialMessages.ParseRequest(packet.Payload));
+                        break;
+                    case VlbsPacketType.ChatSend:
+                        HandleChatSend(session, VlbsChatMessages.ParseSend(packet.Payload));
+                        break;
+                    case VlbsPacketType.ChatHistory:
+                        HandleChatHistory(session, VlbsChatMessages.ParseHistory(packet.Payload));
+                        break;
                     default:
                         SendError(peer, VlbsErrorCode.BadProtocol, "Unsupported packet");
                         break;
@@ -336,145 +355,6 @@ namespace Vlbs.Server.Net
             {
                 SendError(peer, exception.ErrorCode, "Malformed packet");
             }
-        }
-
-        private void HandleHello(ClientSession session, VlbsPacket packet)
-        {
-            if (session.Welcomed)
-            {
-                SendError(session.Peer, VlbsErrorCode.BadProtocol, "Already welcomed");
-                return;
-            }
-            VlbsHello hello;
-            try
-            {
-                hello = VlbsMessages.ParseHello(packet.Payload);
-            }
-            catch (VlbsProtocolException)
-            {
-                SendError(session.Peer, VlbsErrorCode.BadProtocol, "Malformed hello");
-                return;
-            }
-            if (hello.ClientVersion != VlbsConstants.ProtocolVersion)
-            {
-                SendError(session.Peer, VlbsErrorCode.BadVersion, "Protocol version mismatch");
-                return;
-            }
-            session.Welcomed = true;
-            VlbsWelcome welcome = new VlbsWelcome
-            {
-                SessionId = session.SessionId,
-                ServerName = _options.ServerName,
-                ServerTime = _clock().ToUnixTimeSeconds(),
-                MaxPlayers = (ushort)_options.MaxPlayers,
-                HeartbeatMs = VlbsConstants.HeartbeatIntervalMs
-            };
-            Send(session, VlbsPacketType.Welcome, welcome);
-        }
-
-        private void HandleRegister(ClientSession session, VlbsAuthRegister request)
-        {
-            if (!AllowAuth(session))
-            {
-                SendAuthResult(session, AuthOutcome.Fail(VlbsErrorCode.RateLimited));
-                return;
-            }
-            AuthOutcome outcome = _auth.Register(request.Login, request.Password, request.DisplayName, session.SessionId);
-            ApplyAuthOutcome(session, outcome);
-        }
-
-        private void HandleLogin(ClientSession session, VlbsAuthLogin request)
-        {
-            if (!AllowAuth(session))
-            {
-                SendAuthResult(session, AuthOutcome.Fail(VlbsErrorCode.RateLimited));
-                return;
-            }
-            AuthOutcome outcome = _auth.Login(request.Login, request.Password, session.SessionId);
-            ApplyAuthOutcome(session, outcome);
-        }
-
-        private void HandleResume(ClientSession session, VlbsAuthResume request)
-        {
-            if (!AllowAuth(session))
-            {
-                SendAuthResult(session, AuthOutcome.Fail(VlbsErrorCode.RateLimited));
-                return;
-            }
-            AuthOutcome outcome = _auth.Resume(request.Token, session.SessionId);
-            ApplyAuthOutcome(session, outcome);
-        }
-
-        private void HandlePing(ClientSession session, VlbsPing ping)
-        {
-            Send(session, VlbsPacketType.Pong, new VlbsPong
-            {
-                Nonce = ping.Nonce,
-                ServerTime = _clock().ToUnixTimeSeconds()
-            });
-        }
-
-        private bool AllowAuth(ClientSession session)
-        {
-            IPAddress address = session.Peer.Address;
-            string key = address == null ? string.Empty : address.ToString();
-            return _rateLimiter.Allow(key, _clock());
-        }
-
-        private void LogAuthResult(AuthOutcome outcome)
-        {
-            if (outcome.Ok)
-            {
-                _log("auth ok, account " + outcome.Profile.AccountId);
-            }
-            else
-            {
-                _log("auth failed: " + outcome.Error);
-            }
-        }
-
-        private void SendAuthResult(ClientSession session, AuthOutcome outcome)
-        {
-            Send(session, VlbsPacketType.AuthResult, outcome.ToResult());
-        }
-
-        private void SendError(NetPeer peer, VlbsErrorCode code, string message)
-        {
-            ClientSession session = FindSession(peer);
-            if (session == null)
-            {
-                return;
-            }
-            Send(session, VlbsPacketType.Error, new VlbsError { Code = code, Message = message });
-        }
-
-        private void Send(ClientSession session, VlbsPacketType type, object message)
-        {
-            byte[] payload = VlbsMessageCodec.EncodePayload(type, message);
-            VlbsPacket packet = new VlbsPacket
-            {
-                Type = type,
-                SessionId = session.SessionId,
-                Sequence = ++session.Sequence,
-                Payload = payload
-            };
-            byte[] datagram = VlbsPacketCodec.Encode(packet);
-            session.Peer.Send(datagram, 0, DeliveryMethod.ReliableOrdered);
-        }
-
-        private ClientSession FindSession(NetPeer peer)
-        {
-            lock (_sessionsLock)
-            {
-                ClientSession session;
-                return _sessions.TryGetValue(peer.Id, out session) ? session : null;
-            }
-        }
-
-        private ulong NextSessionId()
-        {
-            long value = Interlocked.Increment(ref _lastSessionId);
-            return unchecked((ulong)value);
         }
     }
 }

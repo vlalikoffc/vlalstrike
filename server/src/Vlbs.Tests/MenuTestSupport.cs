@@ -41,7 +41,12 @@ namespace Vlbs.Tests
     {
         public static CatalogData LoadCatalog()
         {
-            return CatalogLoader.Parse(File.ReadAllText(Path.Combine(FindCatalogDirectory(), "catalog.json")));
+            return CatalogLoader.Parse(File.ReadAllText(Path.Combine(CatalogDirectory(), "catalog.json")));
+        }
+
+        public static System.Collections.Generic.IReadOnlyList<string> LoadBadWords()
+        {
+            return CatalogLoader.LoadBadWords(Path.Combine(CatalogDirectory(), "badwords.txt"));
         }
 
         public static VlbsMenuRequest Request(
@@ -80,6 +85,11 @@ namespace Vlbs.Tests
         }
 
         private static string FindCatalogDirectory()
+        {
+            return CatalogDirectory();
+        }
+
+        public static string CatalogDirectory()
         {
             DirectoryInfo directory = new DirectoryInfo(AppContext.BaseDirectory);
             for (int depth = 0; depth < 10 && directory != null; depth++)

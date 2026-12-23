@@ -16,6 +16,11 @@ namespace Vlbs.Server.Net
             MenuDispatchResult result = _menuHandler.Handle(
                 session.Peer.Id, session.AccountId, session.SessionId, request);
             Send(session, VlbsPacketType.MenuResponse, result.Response);
+            if (result.Response.Ok && request.Action == (byte)VlbsMenuAction.ChangeName
+                && _socialHandler != null)
+            {
+                SendSocialSyncs(_socialHandler.NotifyNameChanged(session.AccountId), -1);
+            }
             if (result.Sync == null)
             {
                 return;
@@ -49,7 +54,11 @@ namespace Vlbs.Server.Net
             if (outcome.Ok)
             {
                 session.AccountId = outcome.Profile.AccountId;
-                _registry.Attach(session.AccountId, session.Peer.Id);
+                bool cameOnline = _registry.Attach(session.AccountId, session.Peer.Id);
+                if (cameOnline && _socialHandler != null)
+                {
+                    SendSocialSyncs(_socialHandler.NotifyOnline(session.AccountId), session.Peer.Id);
+                }
             }
             LogAuthResult(outcome);
             SendAuthResult(session, outcome);

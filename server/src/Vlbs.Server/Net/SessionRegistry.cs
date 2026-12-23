@@ -9,7 +9,7 @@ namespace Vlbs.Server.Net
         private readonly Dictionary<long, HashSet<int>> _peersByAccount = new Dictionary<long, HashSet<int>>();
         private readonly Dictionary<int, long> _accountByPeer = new Dictionary<int, long>();
 
-        public void Attach(long accountId, int peerId)
+        public bool Attach(long accountId, int peerId)
         {
             if (accountId == 0)
             {
@@ -22,11 +22,12 @@ namespace Vlbs.Server.Net
                 {
                     if (previousAccount == accountId)
                     {
-                        return;
+                        return false;
                     }
                     RemovePeer(previousAccount, peerId);
                 }
                 HashSet<int> peers;
+                bool cameOnline = !_peersByAccount.TryGetValue(accountId, out peers) || peers.Count == 0;
                 if (!_peersByAccount.TryGetValue(accountId, out peers))
                 {
                     peers = new HashSet<int>();
@@ -34,19 +35,26 @@ namespace Vlbs.Server.Net
                 }
                 peers.Add(peerId);
                 _accountByPeer[peerId] = accountId;
+                return cameOnline;
             }
         }
 
-        public void Detach(int peerId)
+        public long Detach(int peerId)
         {
             lock (_gate)
             {
                 long accountId;
                 if (!_accountByPeer.TryGetValue(peerId, out accountId))
                 {
-                    return;
+                    return 0;
                 }
                 RemovePeer(accountId, peerId);
+                HashSet<int> peers;
+                if (_peersByAccount.TryGetValue(accountId, out peers) && peers.Count > 0)
+                {
+                    return 0;
+                }
+                return accountId;
             }
         }
 
