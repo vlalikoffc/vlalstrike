@@ -1,195 +1,323 @@
-using System.Collections.Generic;
-using FreeJSON;
 using UnityEngine;
+using Vlbs.Protocol;
 
 public class MonoBehaviour317 : MonoBehaviour
 {
-	public mClanCreate mClanCreate1;
+    public mClanCreate mClanCreate1;
+    public mClanChat mClanChat1;
+    public mClanPlayers mClanPlayers1;
 
-	public mClanChat mClanChat1;
+    private bool opened;
+    private bool subscribed;
+    private bool openRequestInFlight;
+    private int currentClanId;
+    private VlbsClient subscribedClient;
 
-	public mClanPlayers mClanPlayers1;
+    private void Awake()
+    {
+        PreparePanels();
+    }
 
-	private static bool flag444;
+    private void OnDestroy()
+    {
+        Unsubscribe();
+        if (mClanChat1 != null)
+        {
+            mClanChat1.Close();
+        }
+    }
 
-	private void Method05657(string text1510)
-	{
-		MonoBehaviour003.Method00336(false);
-		MonoBehaviour067.Method00549(text1510);
-	}
+    public void Open()
+    {
+        if (!VlbsClient.Instance.IsReady)
+        {
+            ClanPanelUi.ShowToast(VlbsLocalization.Get("Connection account"));
+            return;
+        }
+        MonoBehaviour013.Method00549("Clan", true);
+        opened = true;
+        Subscribe();
+        PreparePanels();
+        Class360.RefreshFromStore();
+        currentClanId = CurrentClanId();
+        ApplyView(false);
+        openRequestInFlight = true;
+        VlbsSocialGateway.GetClan(snapshot =>
+        {
+            openRequestInFlight = false;
+            Class360.RefreshFromStore();
+            currentClanId = CurrentClanId();
+            ApplyView(PlayersViewActive());
+            if (mClanChat1 != null)
+            {
+                mClanChat1.RenderHistory();
+            }
+        }, error =>
+        {
+            openRequestInFlight = false;
+            if (opened)
+            {
+                ClanPanelUi.ShowToast(error);
+            }
+        });
+    }
 
-	public void Method05658()
-	{
-		if (!MonoBehaviour047.flag119)
-		{
-			MonoBehaviour067.Method00549(Class214.Method00607("initialize", false));
-			return;
-		}
-		if (Class360.number883 == 0)
-		{
-			flag444 = false;
-		}
-		MonoBehaviour013.Method00549("id", true);
-		Class360.Method00699();
-		if (string.IsNullOrEmpty(MonoBehaviour047.Method01539()))
-		{
-			mClanCreate1.panel.SetActive(true);
-			mClanChat1.panel.SetActive(false);
-			mClanPlayers1.panel.SetActive(false);
-			mClanPlayers1.statsPanel.Method00901().SetActive(true);
-			return;
-		}
-		mClanChat1.panel.SetActive(false);
-		mClanCreate1.panel.SetActive(true);
-		mClanPlayers1.panel.SetActive(true);
-		mClanPlayers1.statsPanel.Method00901().SetActive(false);
-		mClanChat1.Method02155();
-		if (!flag444)
-		{
-			Class360.Method03553(Method05661, Method05663);
-		}
-	}
+    public void Close()
+    {
+        opened = false;
+        openRequestInFlight = false;
+        Unsubscribe();
+        if (mClanChat1 != null)
+        {
+            mClanChat1.Close();
+        }
+        if (mClanPlayers1 != null)
+        {
+            mClanPlayers1.HideStats();
+        }
+    }
 
-	public void OnCreateClan()
-	{
-		mClanCreate1.Method07729(Method05660, Method05657);
-	}
+    public void OnCreateClan()
+    {
+        if (mClanCreate1 != null)
+        {
+            mClanCreate1.OnSubmit(HandleCreateClan);
+        }
+    }
 
-	public void Method05659()
-	{
-		mClanPlayers1.Method07747();
-	}
+    public void OpenPlayers()
+    {
+        if (!VlbsClient.Instance.IsReady)
+        {
+            ClanPanelUi.ShowToast(VlbsLocalization.Get("Connection account"));
+            return;
+        }
+        Class360.RefreshFromStore();
+        if (!Class360.InClan)
+        {
+            return;
+        }
+        opened = true;
+        Subscribe();
+        ApplyView(true);
+    }
 
-	private void Method05660()
-	{
-		Class360.Method03553(Method05664, Method05663);
-		MonoBehaviour003.Method00336(false);
-		Open();
-	}
+    public void DeletePlayer()
+    {
+        if (mClanPlayers1 != null)
+        {
+            mClanPlayers1.RequestKickSelected();
+        }
+    }
 
-	public void OpenPlayers()
-	{
-		if (flag444)
-		{
-			mClanPlayers1.panel.SetActive(true);
-			mClanChat1.panel.SetActive(false);
-			mClanPlayers1.Method02155();
-		}
-	}
+    public void DeleteClan()
+    {
+        if (mClanPlayers1 != null)
+        {
+            mClanPlayers1.RequestDeleteClan();
+        }
+    }
 
-	private void Method05661(string text1511)
-	{
-		JsonObject jsonObject = JsonObject.Parse(text1511);
-		Class360.text276 = jsonObject.Get<string>("ShowFirestat");
-		Class360.number883 = jsonObject.Get<int>("c# exception:");
-		JsonObject jsonObject2 = jsonObject.Get<JsonObject>("[NGUI] ");
-		List<int> list = new List<int>();
-		for (int i = 0; i < jsonObject2.Length; i += 0)
-		{
-			list.Add(int.Parse(jsonObject2.GetKey(i)));
-		}
-		Class360.text277 = CryptoString.Method00114(MonoBehaviour047.monoBehaviour047_1.accountData1.Clan);
-		Class360.listOfNumber16 = list;
-		mClanChat1.nameLabel.Method03820(Class360.text276);
-		Class360.Method00698();
-		flag444 = true;
-	}
+    public void LeaveClan()
+    {
+        if (mClanPlayers1 != null)
+        {
+            mClanPlayers1.RequestLeaveClan();
+        }
+    }
 
-	public void DeletePlayer()
-	{
-		mClanPlayers1.Method06913();
-	}
+    public void Method04050(MonoBehaviour116 row)
+    {
+        if (mClanPlayers1 != null)
+        {
+            mClanPlayers1.SelectPlayer(row);
+        }
+    }
 
-	public void DeleteClan()
-	{
-		mClanPlayers1.Method06914();
-	}
+    public void OnSubmit()
+    {
+        if (mClanCreate1 != null && mClanCreate1.panel != null && mClanCreate1.panel.activeInHierarchy)
+        {
+            mClanCreate1.OnSubmit(HandleCreateClan);
+            return;
+        }
+        if (mClanChat1 != null && mClanChat1.panel != null && mClanChat1.panel.activeInHierarchy)
+        {
+            mClanChat1.OnSubmit();
+        }
+    }
 
-	private void Method05662()
-	{
-		Class360.Method03553(Method05664, Method05663);
-		MonoBehaviour003.Method00336(true);
-		Open();
-	}
+    private void HandleCreateClan(string tag, string name)
+    {
+        VlbsSocialGateway.CreateClan(tag, name, () =>
+        {
+            if (mClanCreate1 != null)
+            {
+                mClanCreate1.Finish();
+                mClanCreate1.ClearInputs();
+            }
+            Class360.RefreshFromStore();
+            ApplyView(false);
+            if (mClanChat1 != null)
+            {
+                mClanChat1.RenderHistory();
+            }
+        }, error =>
+        {
+            if (mClanCreate1 != null)
+            {
+                mClanCreate1.Finish();
+            }
+            ClanPanelUi.ShowToast(error);
+        });
+    }
 
-	private void Method05663(string text1512)
-	{
-		MonoBehaviour067.Method00549(text1512);
-	}
+    private void OnClanChanged()
+    {
+        Class360.RefreshFromStore();
+        int clanId = CurrentClanId();
+        bool entered = clanId != 0 && clanId != currentClanId;
+        currentClanId = clanId;
+        ApplyView(PlayersViewActive());
+        if (entered && !openRequestInFlight)
+        {
+            RequestHistory();
+        }
+    }
 
-	public void Open()
-	{
-		if (!MonoBehaviour047.flag119)
-		{
-			MonoBehaviour067.Method00549(Class214.Method00607("Connection account"));
-			return;
-		}
-		if (Class360.number883 == 0)
-		{
-			flag444 = false;
-		}
-		MonoBehaviour013.Method00549("Clan", true);
-		Class360.Method00699();
-		if (string.IsNullOrEmpty(MonoBehaviour047.Method01539()))
-		{
-			mClanCreate1.panel.SetActive(true);
-			mClanChat1.panel.SetActive(false);
-			mClanPlayers1.panel.SetActive(false);
-			mClanPlayers1.statsPanel.Method00901().SetActive(false);
-			return;
-		}
-		mClanChat1.panel.SetActive(true);
-		mClanCreate1.panel.SetActive(false);
-		mClanPlayers1.panel.SetActive(false);
-		mClanPlayers1.statsPanel.Method00901().SetActive(false);
-		mClanChat1.Method02155();
-		if (!flag444)
-		{
-			Class360.Method03553(Method05664, Method05663);
-		}
-	}
+    private void OnClanChatMessage(VlbsChatMessage message)
+    {
+        if (mClanChat1 != null)
+        {
+            mClanChat1.HandleMessage(message);
+        }
+    }
 
-	public void Close()
-	{
-		mClanChat1.Method00465();
-	}
+    private void OnConnectionLost(VlbsClientError error)
+    {
+        openRequestInFlight = false;
+        currentClanId = 0;
+        Class360.RefreshFromStore();
+        if (mClanChat1 != null)
+        {
+            mClanChat1.OnConnectionLost();
+        }
+        if (mClanPlayers1 != null)
+        {
+            mClanPlayers1.HideStats();
+        }
+        ApplyView(false);
+    }
 
-	private void Method05664(string text1513)
-	{
-		JsonObject jsonObject = JsonObject.Parse(text1513);
-		Class360.text276 = jsonObject.Get<string>("n");
-		Class360.number883 = jsonObject.Get<int>("a");
-		JsonObject jsonObject2 = jsonObject.Get<JsonObject>("p");
-		List<int> list = new List<int>();
-		for (int i = 0; i < jsonObject2.Length; i++)
-		{
-			list.Add(int.Parse(jsonObject2.GetKey(i)));
-		}
-		Class360.text277 = CryptoString.Method00074(MonoBehaviour047.monoBehaviour047_1.accountData1.Clan);
-		Class360.listOfNumber16 = list;
-		mClanChat1.nameLabel.Method03820(Class360.text276);
-		Class360.Method00698();
-		flag444 = true;
-	}
+    private void RequestHistory()
+    {
+        VlbsSocialGateway.GetClanChatHistory(0, history =>
+        {
+            if (opened && mClanChat1 != null)
+            {
+                mClanChat1.RenderHistory();
+            }
+        }, error =>
+        {
+            if (opened && Class360.InClan)
+            {
+                ClanPanelUi.ShowToast(error);
+            }
+        });
+    }
 
-	public void Method04050(MonoBehaviour116 monoBehaviour116_2)
-	{
-		mClanPlayers1.Method04050(monoBehaviour116_2);
-	}
+    private void ApplyView(bool showPlayers)
+    {
+        if (mClanCreate1 == null || mClanChat1 == null || mClanPlayers1 == null)
+        {
+            return;
+        }
+        if (!Class360.InClan)
+        {
+            SetPanel(mClanCreate1.panel, true);
+            mClanChat1.Hide();
+            SetPanel(mClanPlayers1.panel, false);
+            mClanPlayers1.HideStats();
+            return;
+        }
+        SetPanel(mClanCreate1.panel, false);
+        if (showPlayers)
+        {
+            mClanChat1.Hide();
+            SetPanel(mClanPlayers1.panel, true);
+            mClanPlayers1.Prepare();
+            mClanPlayers1.RefreshList();
+            return;
+        }
+        SetPanel(mClanPlayers1.panel, false);
+        mClanPlayers1.HideStats();
+        mClanChat1.Show();
+    }
 
-	public void Method05665()
-	{
-		mClanChat1.Method00465();
-	}
+    private void PreparePanels()
+    {
+        if (mClanCreate1 != null)
+        {
+            mClanCreate1.Prepare();
+        }
+        if (mClanChat1 != null)
+        {
+            mClanChat1.Prepare();
+        }
+        if (mClanPlayers1 != null)
+        {
+            mClanPlayers1.Prepare();
+        }
+    }
 
-	public void LeaveClan()
-	{
-		mClanPlayers1.Method07747();
-	}
+    private bool PlayersViewActive()
+    {
+        return mClanPlayers1 != null && mClanPlayers1.panel != null && mClanPlayers1.panel.activeSelf;
+    }
 
-	public void OnSubmit()
-	{
-		mClanCreate1.OnSubmit();
-		mClanChat1.OnSubmit();
-	}
+    private void Subscribe()
+    {
+        if (subscribed)
+        {
+            return;
+        }
+        subscribed = true;
+        VlbsSocialStore.ClanChanged += OnClanChanged;
+        VlbsSocialStore.ClanChatMessage += OnClanChatMessage;
+        subscribedClient = VlbsClient.Instance;
+        if (subscribedClient != null)
+        {
+            subscribedClient.ConnectionLost += OnConnectionLost;
+        }
+    }
+
+    private void Unsubscribe()
+    {
+        if (!subscribed)
+        {
+            return;
+        }
+        subscribed = false;
+        VlbsSocialStore.ClanChanged -= OnClanChanged;
+        VlbsSocialStore.ClanChatMessage -= OnClanChatMessage;
+        if (subscribedClient != null)
+        {
+            subscribedClient.ConnectionLost -= OnConnectionLost;
+            subscribedClient = null;
+        }
+    }
+
+    private static int CurrentClanId()
+    {
+        VlbsClanSnapshot clan = VlbsSocialStore.Clan;
+        return clan != null && clan.InClan ? clan.ClanId : 0;
+    }
+
+    private static void SetPanel(GameObject panel, bool active)
+    {
+        if (panel != null)
+        {
+            panel.SetActive(active);
+        }
+    }
 }
