@@ -162,6 +162,7 @@ public sealed partial class VlbsClient : MonoBehaviour
         }
         VlbsSocialStore.Reset();
         VlbsChatGateway.Clear();
+        VlbsRoomStore.Reset();
         if (_state != ClientState.Idle)
         {
             DropConnectionState(VlbsClientError.Disconnected, false);
@@ -400,6 +401,7 @@ public sealed partial class VlbsClient : MonoBehaviour
         CancelIcon();
         VlbsSocialStore.Reset();
         VlbsChatGateway.Clear();
+        VlbsRoomStore.Reset();
         FailPending(reason);
         FailAllPending(reason);
         if (peer != null && _net != null)

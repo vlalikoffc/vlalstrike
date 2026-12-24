@@ -5,7 +5,7 @@ using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
-public class MonoBehaviour024 : MonoBehaviour
+public partial class MonoBehaviour024 : MonoBehaviour
 {
 	private sealed class Class023 : IDisposable, IEnumerator, IEnumerator<object>
 	{
@@ -649,7 +649,7 @@ public class MonoBehaviour024 : MonoBehaviour
 
 	public void RightSwitch()
 	{
-		if (_savedMode)
+		if (_savedMode || _roomsMode)
 		{
 			return;
 		}
@@ -740,25 +740,15 @@ public class MonoBehaviour024 : MonoBehaviour
 	{
 		VlbsServerFlow.OnCommunityOpened();
 		_savedMode = false;
+		_roomsMode = true;
 		HideSavedRows();
-		if (!MonoBehaviour047.flag119)
+		if (!VlbsRoomUi.EnsureConnected())
 		{
-			MonoBehaviour067.Method00549(Class214.Method00607("Connection account"));
+			return;
 		}
-		else if (!Class033.Method01076())
-		{
-			MonoBehaviour065.callback62 = () =>
-			{
-				MonoBehaviour003.Method00331("ServerList", false);
-				Method00752();
-			};
-			MonoBehaviour065.Method01842();
-		}
-		else
-		{
-			MonoBehaviour013.Method00549("ServerList", false);
-			Method00752();
-		}
+		SubscribeRooms();
+		MonoBehaviour013.Method00549("ServerList", false);
+		Method00752();
 	}
 
 	private void Method00752()
@@ -806,6 +796,11 @@ public class MonoBehaviour024 : MonoBehaviour
 			number54 = (int)monoBehaviour147_1.Method03263();
 			number60 = 0;
 			number59 = 1;
+			if (_roomsMode)
+			{
+				RefreshRoomList();
+				return;
+			}
 			if (flag51)
 			{
 				flag51 = false;
@@ -851,7 +846,7 @@ public class MonoBehaviour024 : MonoBehaviour
 
 	public void LeftSwitch()
 	{
-		if (_savedMode)
+		if (_savedMode || _roomsMode)
 		{
 			return;
 		}
@@ -936,6 +931,12 @@ public class MonoBehaviour024 : MonoBehaviour
 			VlbsServerFlow.RefreshProbes();
 			return;
 		}
+		if (_roomsMode)
+		{
+			RequestRoomsRefresh();
+			RefreshRoomList();
+			return;
+		}
 		number60 = 0;
 		number59 = 1;
 		if (!flag51)
@@ -963,24 +964,7 @@ public class MonoBehaviour024 : MonoBehaviour
 
 	public void Method00763()
 	{
-		if (!MonoBehaviour047.flag119)
-		{
-			MonoBehaviour067.Method00549(Class214.Method00607("Failed to read file. '", false));
-		}
-		else if (!Class033.Method01076())
-		{
-			MonoBehaviour065.callback62 = () =>
-			{
-				MonoBehaviour003.Method00331("ServerList", false);
-				Method00752();
-			};
-			MonoBehaviour065.Method01842();
-		}
-		else
-		{
-			MonoBehaviour013.Method00549("StartRound", true);
-			Method00752();
-		}
+		Open();
 	}
 
 	private List<Class329> Method00764(Class329[] arrayOfClass329_5)
@@ -1008,7 +992,7 @@ public class MonoBehaviour024 : MonoBehaviour
 
 	public void Method00765()
 	{
-		if (_savedMode)
+		if (_savedMode || _roomsMode)
 		{
 			return;
 		}
@@ -1095,6 +1079,8 @@ public class MonoBehaviour024 : MonoBehaviour
 
 	public void ShowSavedServers()
 	{
+		_roomsMode = false;
+		UnsubscribeRooms();
 		_savedMode = true;
 		StopAllCoroutines();
 		flag51 = false;

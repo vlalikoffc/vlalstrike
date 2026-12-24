@@ -489,6 +489,10 @@ public class MonoBehaviour065 : MonoBehaviour
 
 	public static void Method01844(Class329 class329_20)
 	{
+		if (VlbsRoomUi.TryJoinRoom(class329_20))
+		{
+			return;
+		}
 		if (!MonoBehaviour047.flag119)
 		{
 			MonoBehaviour067.Method00549(Class214.Method00607(Class243.Method04914("bP4SO7UBlIYgK9hwK5BK5ftO")));
@@ -597,6 +601,11 @@ public class MonoBehaviour065 : MonoBehaviour
 
 	public static void Method01848(string text652, string text651, GameMode gameMode10, string text653, int number1480, bool flag784)
 	{
+		if (VlbsRoomUi.IsConnected)
+		{
+			VlbsRoomUi.CreateRoom(text652, text651, (byte)gameMode10, text653, number1480, flag784);
+			return;
+		}
 		if (!MonoBehaviour047.flag119)
 		{
 			MonoBehaviour067.Method00549(Class214.Method00607(Class243.Method04914("bP4SO7UBlIYgK9hwK5BK5ftO")));

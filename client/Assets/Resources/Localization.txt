@@ -477,3 +477,34 @@ chat_error_empty,Message is empty,Сообщение пустое,Message is emp
 chat_error_too_long,Message is too long,Сообщение слишком длинное,Message is too long,Message is too long,Message is too long,Message is too long,Message is too long
 social_chat_placeholder,Clan message,Сообщение клану,Clan message,Clan message,Clan message,Clan message,Clan message
 social_chat_cooldown,Please wait a bit,Подождите немного,Please wait a bit,Please wait a bit,Please wait a bit,Please wait a bit,Please wait a bit
+server_edit_title,Edit server,Редактировать сервер,Edit server,Edit server,Edit server,Edit server,Edit server
+server_edit_confirm,Save,Сохранить,Save,Save,Save,Save,Save
+server_delete_title,Delete server,Удалить сервер,Delete server,Delete server,Delete server,Delete server,Delete server
+server_delete_message,"Are you sure you want to delete server ""{0}""?","Вы точно хотите удалить сервер ""{0}""?","Are you sure you want to delete server ""{0}""?","Are you sure you want to delete server ""{0}""?","Are you sure you want to delete server ""{0}""?","Are you sure you want to delete server ""{0}""?","Are you sure you want to delete server ""{0}""?"
+server_delete_confirm,Delete,Удалить,Delete,Delete,Delete,Delete,Delete
+server_ping,Ping: {0} ms,Ping: {0} ms,Ping: {0} ms,Ping: {0} ms,Ping: {0} ms,Ping: {0} ms,Ping: {0} ms
+server_ping_unknown,Ping: —,Ping: —,Ping: —,Ping: —,Ping: —,Ping: —,Ping: —
+server_players_unknown,–/–,–/–,–/–,–/–,–/–,–/–,–/–
+room_kicked,You were kicked from the room,Вас исключили из комнаты,You were kicked from the room,You were kicked from the room,You were kicked from the room,You were kicked from the room,You were kicked from the room
+room_error_not_found,Room not found,Комната не найдена,Room not found,Room not found,Room not found,Room not found,Room not found
+room_error_full,Room is full,Комната заполнена,Room is full,Room is full,Room is full,Room is full,Room is full
+room_error_already_in_room,You are already in a room,Вы уже в комнате,You are already in a room,You are already in a room,You are already in a room,You are already in a room,You are already in a room
+room_error_not_in_room,You are not in a room,Вы не в комнате,You are not in a room,You are not in a room,You are not in a room,You are not in a room,You are not in a room
+room_error_not_master,Only the room master can do this,Это может сделать только мастер комнаты,Only the room master can do this,Only the room master can do this,Only the room master can do this,Only the room master can do this,Only the room master can do this
+room_error_invalid_settings,Invalid room settings,Недопустимые настройки комнаты,Invalid room settings,Invalid room settings,Invalid room settings,Invalid room settings,Invalid room settings
+room_error_bad_password,Incorrect room password,Неверный пароль комнаты,Incorrect room password,Incorrect room password,Incorrect room password,Incorrect room password,Incorrect room password
+room_error_locked,Room is locked,Комната закрыта,Room is locked,Room is locked,Room is locked,Room is locked,Room is locked
+room_error_limit_reached,Too many rooms on the server,На сервере слишком много комнат,Too many rooms on the server,Too many rooms on the server,Too many rooms on the server,Too many rooms on the server,Too many rooms on the server
+room_error_match_unavailable,Match start is not available yet,Запуск матча пока недоступен,Match start is not available yet,Match start is not available yet,Match start is not available yet,Match start is not available yet,Match start is not available yet
+room_error_not_admin,Only admins can create this room,Эту комнату могут создать только администраторы,Only admins can create this room,Only admins can create this room,Only admins can create this room,Only admins can create this room,Only admins can create this room
+room_error_custom_map_forbidden,Custom maps are not supported,Custom-карты не поддерживаются,Custom maps are not supported,Custom maps are not supported,Custom maps are not supported,Custom maps are not supported,Custom maps are not supported
+room_error_password_required,Room password is required,Нужен пароль комнаты,Room password is required,Room password is required,Room password is required,Room password is required,Room password is required
+room_error_room_closed,Room is closed for joining,Комната закрыта для входа,Room is closed for joining,Room is closed for joining,Room is closed for joining,Room is closed for joining,Room is closed for joining
+room_error_invalid_filter,Invalid room filter,Недопустимый фильтр комнат,Invalid room filter,Invalid room filter,Invalid room filter,Invalid room filter,Invalid room filter
+room_stale,List is outdated,Список устарел,List is outdated,List is outdated,List is outdated,List is outdated,List is outdated
+room_joined,You joined the room,Вы вошли в комнату,You joined the room,You joined the room,You joined the room,You joined the room,You joined the room
+room_created,Room created,Комната создана,Room created,Room created,Room created,Room created,Room created
+room_none_title,No rooms,Нет комнат,No rooms,No rooms,No rooms,No rooms,No rooms
+room_none_message,No suitable rooms found. Create your own?,Подходящих комнат нет. Создать свою?,No suitable rooms found. Create your own?,No suitable rooms found. Create your own?,No suitable rooms found. Create your own?,No suitable rooms found. Create your own?,No suitable rooms found. Create your own?
+room_password_prompt,Room password,Пароль комнаты,Room password,Room password,Room password,Room password,Room password
+room_ok,OK,ОК,OK,OK,OK,OK,OK

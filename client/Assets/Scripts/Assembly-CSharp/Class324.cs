@@ -317,6 +317,10 @@ public class Class324
 
 	public static void Method06236()
 	{
+		if (VlbsRoomUi.TryJoinRoom(class329_3))
+		{
+			return;
+		}
 		if (string.IsNullOrEmpty(class329_3.Method05817()))
 		{
 			if (class329_3.Method00798() == class329_3.Method00777())

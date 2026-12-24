@@ -10,7 +10,8 @@ public sealed partial class VlbsClient
         Menu,
         Social,
         Chat,
-        ChatHistory
+        ChatHistory,
+        Rooms
     }
 
     private sealed class PendingRequest
@@ -20,6 +21,7 @@ public sealed partial class VlbsClient
         public Action<VlbsSocialResponse> Social;
         public Action<VlbsChatResult> Chat;
         public Action<VlbsChatHistoryResult> ChatHistory;
+        public Action<VlbsRoomResponse> Rooms;
         public Action<VlbsClientError> Error;
         public float Deadline;
     }
@@ -79,6 +81,16 @@ public sealed partial class VlbsClient
         {
             Kind = kind,
             Chat = chatCallback,
+            Error = errorCallback
+        });
+    }
+
+    private bool RegisterPending(ulong requestId, RequestKind kind, Action<VlbsRoomResponse> roomCallback, Action<VlbsClientError> errorCallback)
+    {
+        return RegisterPending(requestId, new PendingRequest
+        {
+            Kind = kind,
+            Rooms = roomCallback,
             Error = errorCallback
         });
     }

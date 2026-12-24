@@ -31,6 +31,10 @@ namespace Vlbs.Protocol
                 case VlbsPacketType.ChatPush: return VlbsChatMessages.EncodePush((VlbsChatPush)message);
                 case VlbsPacketType.IconRequest: return VlbsIconMessages.EncodeRequest((VlbsIconRequest)message);
                 case VlbsPacketType.IconChunk: return VlbsIconMessages.EncodeChunk((VlbsIconChunk)message);
+                case VlbsPacketType.RoomRequest: return VlbsRoomMessages.EncodeRequest((VlbsRoomRequest)message);
+                case VlbsPacketType.RoomResponse: return VlbsRoomMessages.EncodeResponse((VlbsRoomResponse)message);
+                case VlbsPacketType.RoomSync: return VlbsRoomMessages.EncodeSync((VlbsRoomSync)message);
+                case VlbsPacketType.RoomListPush: return VlbsRoomMessages.EncodeListPush((VlbsRoomListPush)message);
                 case VlbsPacketType.Error: return VlbsMessages.EncodeError((VlbsError)message);
                 default: throw new VlbsProtocolException("Unsupported packet type " + type);
             }
@@ -63,6 +67,10 @@ namespace Vlbs.Protocol
                 case VlbsPacketType.ChatPush: return VlbsChatMessages.ParsePush(payload);
                 case VlbsPacketType.IconRequest: return VlbsIconMessages.ParseRequest(payload);
                 case VlbsPacketType.IconChunk: return VlbsIconMessages.ParseChunk(payload);
+                case VlbsPacketType.RoomRequest: return VlbsRoomMessages.ParseRequest(payload);
+                case VlbsPacketType.RoomResponse: return VlbsRoomMessages.ParseResponse(payload);
+                case VlbsPacketType.RoomSync: return VlbsRoomMessages.ParseSync(payload);
+                case VlbsPacketType.RoomListPush: return VlbsRoomMessages.ParseListPush(payload);
                 case VlbsPacketType.Error: return VlbsMessages.ParseError(payload);
                 default: throw new VlbsProtocolException("Unsupported packet type " + type);
             }

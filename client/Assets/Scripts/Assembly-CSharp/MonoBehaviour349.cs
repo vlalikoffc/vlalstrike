@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using BSCM;
 using UnityEngine;
+using Vlbs.Protocol;
 
 public class MonoBehaviour349 : MonoBehaviour
 {
@@ -187,10 +188,11 @@ public class MonoBehaviour349 : MonoBehaviour
 			Method02154(Class214.Method00607("Room") + " " + UnityEngine.Random.Range(0, 99999));
 		}
 		Method02154(Class232.Method03101(Method02157()));
-		Class329[] array = Class033.Method01164();
-		for (int i = 0; i < array.Length; i++)
+		VlbsRoomSummary[] rooms = VlbsRoomStore.GetRooms();
+		string name = Method02157();
+		for (int i = 0; i < rooms.Length; i++)
 		{
-			if (array[i].Method00771() == Method02157())
+			if (rooms[i] != null && string.Equals(rooms[i].Name, name, StringComparison.Ordinal))
 			{
 				Method02154(Class214.Method00607("Room") + " " + UnityEngine.Random.Range(0, 99999));
 				MonoBehaviour067.Method00549(Class214.Method00607("Name already taken"));
@@ -256,6 +258,7 @@ public class MonoBehaviour349 : MonoBehaviour
 			VlbsServerFlow.OpenAddServer();
 			return;
 		}
+		VlbsServerFlow.OnCreateOpened();
 		if (Method06053())
 		{
 			Manager.Start();
@@ -295,14 +298,10 @@ public class MonoBehaviour349 : MonoBehaviour
 
 	public void CreateServer()
 	{
-		if (!Method06053())
+		if (!VlbsRoomUi.EnsureConnected())
 		{
-			MonoBehaviour065.Method01848(Method02157(), Method02150(), Method02141(), Method02140(), Method00791(), false);
+			return;
 		}
-		else if (monoBehaviour147_11.listOfText7.Count > 0)
-		{
-			Manager.LoadBundle((string)monoBehaviour147_11.Method03263());
-			MonoBehaviour065.Method01848(Method02157(), Method02150(), Method02141(), Method02140(), Method00791(), true);
-		}
+		VlbsRoomUi.CreateRoom(Method02157(), Method02150(), (byte)Method02141(), Method02140(), Method00791(), Method06053());
 	}
 }

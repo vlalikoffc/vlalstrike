@@ -33,6 +33,18 @@ namespace Vlbs.Protocol
         IconRequest = 0x70,
         IconChunk = 0x71,
 
+        RoomRequest = 0x80,
+        RoomResponse = 0x81,
+        RoomSync = 0x82,
+        RoomListPush = 0x83,
+        MatchSnapshot = 0x84,
+
+        MatchInput = 0x90,
+        MatchCommand = 0x91,
+        MatchState = 0x92,
+        MatchEvent = 0x93,
+        MatchReady = 0x94,
+
         Error = 0x7F
     }
 }

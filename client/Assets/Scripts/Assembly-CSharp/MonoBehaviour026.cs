@@ -71,24 +71,13 @@ public class MonoBehaviour026 : MonoBehaviour
 
 	public void Open()
 	{
-		if (!MonoBehaviour047.flag119)
+		VlbsServerFlow.OnOfficialOpened();
+		if (!VlbsRoomUi.EnsureConnected())
 		{
-			MonoBehaviour067.Method00549(Class214.Method00607("Connection account"));
+			return;
 		}
-		else if (!Class033.Method01076())
-		{
-			MonoBehaviour065.callback62 = () =>
-			{
-				MonoBehaviour003.Method00331("OfficialServers");
-				Method00752();
-			};
-			MonoBehaviour065.Method01842();
-		}
-		else
-		{
-			MonoBehaviour013.Method00549("OfficialServers", true);
-			Method00752();
-		}
+		MonoBehaviour013.Method00549("OfficialServers", true);
+		Method00752();
 	}
 
 	private void Method00752()
@@ -106,97 +95,31 @@ public class MonoBehaviour026 : MonoBehaviour
 
 	public void Method00875()
 	{
-		if (!MonoBehaviour047.flag119)
-		{
-			MonoBehaviour067.Method00549(Class214.Method00607("android.os.Environment", false));
-		}
-		else if (!Class033.Method01076())
-		{
-			MonoBehaviour065.callback62 = () =>
-			{
-				MonoBehaviour003.Method00331("OfficialServers");
-				Method00752();
-			};
-			MonoBehaviour065.Method01842();
-		}
-		else
-		{
-			MonoBehaviour013.Method00549("k", true);
-			Method00877();
-		}
+		Open();
 	}
 
 	public void Join()
 	{
-		Class329[] array = Class033.Method01164();
-		List<Class329> list = new List<Class329>();
-		for (int i = 0; i < array.Length; i++)
+		if (!VlbsRoomUi.EnsureConnected())
 		{
-			if (array[i].Method05823())
-			{
-				list.Add(array[i]);
-			}
-		}
-		if (monoBehaviour147_2.Method00578() != "Any")
-		{
-			GameMode gameMode = (GameMode)(int)Enum.Parse(typeof(GameMode), monoBehaviour147_2.Method00578());
-			for (int j = 0; j < list.Count; j++)
-			{
-				if (list[j].Method05811() != gameMode)
-				{
-					list.RemoveAt(j);
-					j--;
-				}
-			}
-		}
-		if (monoBehaviour147_3.Method00578() != Class214.Method00607("Any"))
-		{
-			string text = monoBehaviour147_3.Method00578();
-			for (int k = 0; k < list.Count; k++)
-			{
-				if (list[k].Method05497() != text)
-				{
-					list.RemoveAt(k);
-					k--;
-				}
-			}
-		}
-		for (int l = 0; l < list.Count; l++)
-		{
-			if (list[l].Method00798() == list[l].Method00777())
-			{
-				list.RemoveAt(l);
-				l--;
-			}
-		}
-		byte b = (byte)MonoBehaviour047.Method01572();
-		for (int m = 0; m < list.Count; m++)
-		{
-			if (list[m].Method05825() > b + 10)
-			{
-				list.RemoveAt(m);
-				m--;
-			}
-		}
-		list.Sort((Class329 number2658, Class329 class329_13) => class329_13.Method05825().CompareTo(number2658.Method05825()));
-		if (list != null && list.Count != 0)
-		{
-			MonoBehaviour065.Method01844(list[0]);
 			return;
 		}
-		string empty = string.Empty;
-		string text1989 = "off_" + UnityEngine.Random.Range(1000000, 100000000);
-		GameMode gameMode34 = ((!(monoBehaviour147_2.Method00578() == "Any")) ? ((GameMode)(int)Enum.Parse(typeof(GameMode), monoBehaviour147_2.Method00578())) : arrayOfGameMode1[UnityEngine.Random.Range(0, arrayOfGameMode1.Length)]);
-		if (monoBehaviour147_3.Method00578() == Class214.Method00607("Any"))
+		int mode = -1;
+		string modeName = monoBehaviour147_2.Method00578();
+		if (!string.IsNullOrEmpty(modeName) && modeName != "Any")
 		{
-			List<string> list2 = Class280.Method05484(gameMode34);
-			empty = list2[UnityEngine.Random.Range(0, list2.Count)];
+			GameMode parsed = GameMode.TeamDeathmatch;
+			if (Enum.TryParse(modeName, out parsed))
+			{
+				mode = (byte)parsed;
+			}
 		}
-		else
+		string map = monoBehaviour147_3.Method00578();
+		if (string.IsNullOrEmpty(map) || map == Class214.Method00607("Any"))
 		{
-			empty = monoBehaviour147_3.Method00578();
+			map = string.Empty;
 		}
-		MonoBehaviour065.Method01852(text1989, empty, gameMode34);
+		VlbsRoomUi.QuickJoin(mode, map);
 	}
 
 	public void Method00876()
@@ -297,23 +220,6 @@ public class MonoBehaviour026 : MonoBehaviour
 
 	public void Method00879()
 	{
-		if (!MonoBehaviour047.flag119)
-		{
-			MonoBehaviour067.Method00549(Class214.Method00607("c# exception:"));
-		}
-		else if (!Class033.Method01076())
-		{
-			MonoBehaviour065.callback62 = () =>
-			{
-				MonoBehaviour003.Method00331("OfficialServers");
-				Method00752();
-			};
-			MonoBehaviour065.Method01842();
-		}
-		else
-		{
-			MonoBehaviour013.Method00549("<b>int:</b> ", false);
-			Method00752();
-		}
+		Open();
 	}
 }

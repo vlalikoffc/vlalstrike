@@ -50,6 +50,15 @@ public sealed partial class VlbsClient : INetEventListener
                 case VlbsPacketType.ChatPush:
                     HandleChatPush(VlbsChatMessages.ParsePush(packet.Payload));
                     break;
+                case VlbsPacketType.RoomResponse:
+                    HandleRoomResponse(VlbsRoomMessages.ParseResponse(packet.Payload));
+                    break;
+                case VlbsPacketType.RoomSync:
+                    HandleRoomSync(VlbsRoomMessages.ParseSync(packet.Payload));
+                    break;
+                case VlbsPacketType.RoomListPush:
+                    HandleRoomListPush(VlbsRoomMessages.ParseListPush(packet.Payload));
+                    break;
                 case VlbsPacketType.Error:
                     HandleServerError(VlbsMessages.ParseError(packet.Payload));
                     break;

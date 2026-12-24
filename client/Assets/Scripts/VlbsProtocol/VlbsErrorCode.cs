@@ -40,6 +40,22 @@ namespace Vlbs.Protocol
         MessageTooLong = 33,
         InvalidText = 34,
         InvalidName = 35,
-        InvalidTag = 36
+        InvalidTag = 36,
+
+        RoomNotFound = 37,
+        RoomFull = 38,
+        AlreadyInRoom = 39,
+        NotInRoom = 40,
+        NotRoomMaster = 41,
+        InvalidRoomSettings = 42,
+        BadRoomPassword = 43,
+        RoomLocked = 44,
+        RoomLimitReached = 45,
+        MatchUnavailable = 46,
+        NotAdmin = 47,
+        CustomMapForbidden = 48,
+        RoomPasswordRequired = 49,
+        RoomClosed = 50,
+        InvalidRoomFilter = 51
     }
 }
