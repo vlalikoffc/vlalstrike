@@ -1,0 +1,6332 @@
+{
+  "formatVersion": 1,
+  "gameVersion": "6.1.4",
+  "bsmapMagic": "BSMAP001",
+  "mapCount": 70,
+  "totals": {
+    "gameObjects": 16890,
+    "boxColliders": 8674,
+    "boxSolid": 6456,
+    "boxTrigger": 2218,
+    "meshColliders": 1426,
+    "meshSolid": 1372,
+    "meshTrigger": 54,
+    "meshConvex": 16,
+    "meshMissing": 2,
+    "triangles": 107424,
+    "vertices": 201149,
+    "uniqueMeshes": 1424,
+    "rigidbodies": 96,
+    "spawnManagers": 70,
+    "spawnPoints": 1055,
+    "modeObjects": 26,
+    "modeObjectsByKind": {
+      "177": 4,
+      "233": 10,
+      "056": 6,
+      "355": 6
+    },
+    "monoBehaviours": 8337,
+    "unityEventCalls": 186
+  },
+  "maps": [
+    {
+      "id": "better",
+      "name": "Better",
+      "scene": "Assets/Levels/Maps/BunnyHop/Better/Better.unity",
+      "file": "better.bsmap",
+      "sizeBytes": 24769,
+      "fileSha256": "f1b062b53b7ab37059a08b0bd726067651c6008f91c3c11d88464b3a93c8fa86",
+      "sceneSha256": "aa48431f28b86b553ad5bf30b3f9e93b721d321b1e059dde7a6473024387e25c",
+      "payloadSha256": "1d9d6d66ac26d68dab7721db4246afd3730dd5859be5967c6b0104087e185bdb",
+      "modes": [
+        10
+      ],
+      "counts": {
+        "gameObjects": 406,
+        "boxColliders": 317,
+        "boxSolid": 156,
+        "boxTrigger": 161,
+        "meshColliders": 20,
+        "meshSolid": 20,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 184,
+        "vertices": 358,
+        "uniqueMeshes": 20,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 231,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "eazy",
+      "name": "Eazy",
+      "scene": "Assets/Levels/Maps/BunnyHop/Eazy/Eazy.unity",
+      "file": "eazy.bsmap",
+      "sizeBytes": 17698,
+      "fileSha256": "fc9fc93370b65caeed11b794363bf1131e4f9b6fc43b4cd705ccb7c4235686d6",
+      "sceneSha256": "87aac35e4a4c45d298e91ec4148ed4aa4c590f94a29e6f78da75af6a64177c2c",
+      "payloadSha256": "e20606e4a1ca0d37b025e8cf644d90927b0c71f91b4f7807f659b5d150e86b9a",
+      "modes": [
+        10
+      ],
+      "counts": {
+        "gameObjects": 249,
+        "boxColliders": 191,
+        "boxSolid": 91,
+        "boxTrigger": 100,
+        "meshColliders": 3,
+        "meshSolid": 3,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 166,
+        "vertices": 310,
+        "uniqueMeshes": 3,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 161,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [
+        "SpawnZeroPosition"
+      ],
+      "warnings": [
+        "SpawnZeroPosition: точка спавна #3 (роль 2) в (0,0,0)"
+      ]
+    },
+    {
+      "id": "fall",
+      "name": "Fall",
+      "scene": "Assets/Levels/Maps/BunnyHop/Fall/Fall.unity",
+      "file": "fall.bsmap",
+      "sizeBytes": 13599,
+      "fileSha256": "f2a11a3250549299e2cf8adb25ecb842aa69ca1c0b353974c7ec190431d14f80",
+      "sceneSha256": "0575818efbf6b1cb46d1bf64792e0ace5b3ff8eb1cae0e6256c8dffa7f6f4638",
+      "payloadSha256": "f7e5da58f3d35fccb2c8f0b0d7a07bf0dfc67061934e65c52efec56fe13a6022",
+      "modes": [
+        10
+      ],
+      "counts": {
+        "gameObjects": 209,
+        "boxColliders": 156,
+        "boxSolid": 77,
+        "boxTrigger": 79,
+        "meshColliders": 0,
+        "meshSolid": 0,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 0,
+        "vertices": 0,
+        "uniqueMeshes": 0,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 140,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [
+        "SpawnZeroPosition"
+      ],
+      "warnings": [
+        "SpawnZeroPosition: точка спавна #3 (роль 2) в (0,0,0)"
+      ]
+    },
+    {
+      "id": "harder",
+      "name": "Harder",
+      "scene": "Assets/Levels/Maps/BunnyHop/Harder/Harder.unity",
+      "file": "harder.bsmap",
+      "sizeBytes": 45090,
+      "fileSha256": "13ff7eb4bf022f39719344a320af2a3f0f3946e06b63c7f74464e4460c7a3828",
+      "sceneSha256": "c905600143c9d192b5a8829f7bb8d9855b08ea0627d84ef576a1b0ce5885a1c8",
+      "payloadSha256": "93adb957cb07a34838c0406b34ea6f8c6ad97105b54e3c62e27eade4a9fa8ee1",
+      "modes": [
+        10
+      ],
+      "counts": {
+        "gameObjects": 417,
+        "boxColliders": 356,
+        "boxSolid": 173,
+        "boxTrigger": 183,
+        "meshColliders": 2,
+        "meshSolid": 2,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 2472,
+        "vertices": 4924,
+        "uniqueMeshes": 2,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 244,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [
+        "SpawnZeroPosition"
+      ],
+      "warnings": [
+        "SpawnZeroPosition: точка спавна #3 (роль 2) в (0,0,0)"
+      ]
+    },
+    {
+      "id": "jumpout",
+      "name": "Jumpout",
+      "scene": "Assets/Levels/Maps/BunnyHop/Jumpout/Jumpout.unity",
+      "file": "jumpout.bsmap",
+      "sizeBytes": 26524,
+      "fileSha256": "a4d09a136f72106cca7e960a18606aa040dadd7dc038930fda244e816696f2bc",
+      "sceneSha256": "ab9c0b943c28649bcd5b5cfc8701b3cdf08cac9d398d55d85eb0148a9b725755",
+      "payloadSha256": "cdcbd9e53e1ac9acdf002d510fef4fc22688b54470b1eeaa9bcf8ddacbccd22c",
+      "modes": [
+        10
+      ],
+      "counts": {
+        "gameObjects": 283,
+        "boxColliders": 167,
+        "boxSolid": 80,
+        "boxTrigger": 87,
+        "meshColliders": 3,
+        "meshSolid": 3,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 1164,
+        "vertices": 2289,
+        "uniqueMeshes": 3,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 149,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [
+        "SpawnZeroPosition"
+      ],
+      "warnings": [
+        "SpawnZeroPosition: точка спавна #3 (роль 2) в (0,0,0)"
+      ]
+    },
+    {
+      "id": "speed",
+      "name": "Speed",
+      "scene": "Assets/Levels/Maps/BunnyHop/Speed/Speed.unity",
+      "file": "speed.bsmap",
+      "sizeBytes": 13937,
+      "fileSha256": "8bb184c3d00904a0148ba02616fe5783c60f629fc7bfa2ff2a364a0413fd73d9",
+      "sceneSha256": "28fe0fe00421cc94cd6b7310a55d9fedaa9651e12b369a3b21b0e384c2928693",
+      "payloadSha256": "c671984444ffa4a85dab38407f8d19c5a505025b1d3da32fae0c7c340c8b0ad4",
+      "modes": [
+        10
+      ],
+      "counts": {
+        "gameObjects": 204,
+        "boxColliders": 149,
+        "boxSolid": 75,
+        "boxTrigger": 74,
+        "meshColliders": 2,
+        "meshSolid": 2,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 38,
+        "vertices": 74,
+        "uniqueMeshes": 2,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 135,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [
+        "SpawnZeroPosition"
+      ],
+      "warnings": [
+        "SpawnZeroPosition: точка спавна #3 (роль 2) в (0,0,0)"
+      ]
+    },
+    {
+      "id": "stronger",
+      "name": "Stronger",
+      "scene": "Assets/Levels/Maps/BunnyHop/Stronger/Stronger.unity",
+      "file": "stronger.bsmap",
+      "sizeBytes": 17007,
+      "fileSha256": "25d7a1d7eaff86001bd291a3d0e3b2a67fbdd668904c9573808e7994912f920f",
+      "sceneSha256": "2c009444ac15368d2aa97a11cc1be2d61a430e42bcbb635a607141ec3b5363bf",
+      "payloadSha256": "e2d40482536f45770cd414d62e89186ba88a90d0046f054b66c6e9fcb2487455",
+      "modes": [
+        10
+      ],
+      "counts": {
+        "gameObjects": 250,
+        "boxColliders": 182,
+        "boxSolid": 88,
+        "boxTrigger": 94,
+        "meshColliders": 9,
+        "meshSolid": 9,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 84,
+        "vertices": 162,
+        "uniqueMeshes": 9,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 155,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [
+        "SpawnZeroPosition"
+      ],
+      "warnings": [
+        "SpawnZeroPosition: точка спавна #3 (роль 2) в (0,0,0)"
+      ]
+    },
+    {
+      "id": "trainer",
+      "name": "Trainer",
+      "scene": "Assets/Levels/Maps/BunnyHop/Trainer/Trainer.unity",
+      "file": "trainer.bsmap",
+      "sizeBytes": 13754,
+      "fileSha256": "10226755f1e74b97466816031a8f98bc608d44d298e4ca540d1f7d288869ed01",
+      "sceneSha256": "4da2243e6b65c73c1ade0d422b7753065a6dc64390e6497077dc386c0ec664f9",
+      "payloadSha256": "5cf0b873f87201407148e4fd4dc3e57f22cf70d4825b4bb29d2bd814052ca487",
+      "modes": [
+        10
+      ],
+      "counts": {
+        "gameObjects": 209,
+        "boxColliders": 155,
+        "boxSolid": 75,
+        "boxTrigger": 80,
+        "meshColliders": 1,
+        "meshSolid": 1,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 10,
+        "vertices": 20,
+        "uniqueMeshes": 1,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 141,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [
+        "SpawnZeroPosition"
+      ],
+      "warnings": [
+        "SpawnZeroPosition: точка спавна #3 (роль 2) в (0,0,0)"
+      ]
+    },
+    {
+      "id": "various",
+      "name": "Various",
+      "scene": "Assets/Levels/Maps/BunnyHop/Various/Various.unity",
+      "file": "various.bsmap",
+      "sizeBytes": 24437,
+      "fileSha256": "e782dc0c4c88d8716d7b60bb68ad2a7a95288e01bccc77293226dd42f4d698aa",
+      "sceneSha256": "709f35dbda7e9ab7d383c39dd01b2ed3eedeff198f8be3ac2f67fb3b97a81780",
+      "payloadSha256": "f7a4017bf58f875af9ae0124f060cc9a5c0c616fe15e91b18d65be91e2e441da",
+      "modes": [
+        10
+      ],
+      "counts": {
+        "gameObjects": 433,
+        "boxColliders": 268,
+        "boxSolid": 136,
+        "boxTrigger": 132,
+        "meshColliders": 33,
+        "meshSolid": 33,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 246,
+        "vertices": 492,
+        "uniqueMeshes": 33,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 193,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "ciald",
+      "name": "Ciald",
+      "scene": "Assets/Levels/Maps/DeathRun/Ciald/Ciald.unity",
+      "file": "ciald.bsmap",
+      "sizeBytes": 18212,
+      "fileSha256": "cd854b719204a5ab31e2a95d394579565a17fe67537cd80c3caeaac11f5280b7",
+      "sceneSha256": "e17a04fa993de5196584ab063f30613fe38b554078e077060fe37235762f5dd6",
+      "payloadSha256": "42a179be69489c8b02b208d51be8962c0cc3979e17122b7347f2f0b7c2ed2cf5",
+      "modes": [
+        5
+      ],
+      "counts": {
+        "gameObjects": 154,
+        "boxColliders": 62,
+        "boxSolid": 31,
+        "boxTrigger": 31,
+        "meshColliders": 17,
+        "meshSolid": 17,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 966,
+        "vertices": 1854,
+        "uniqueMeshes": 17,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 114,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "delay",
+      "name": "Delay",
+      "scene": "Assets/Levels/Maps/DeathRun/Delay/Delay.unity",
+      "file": "delay.bsmap",
+      "sizeBytes": 23653,
+      "fileSha256": "4af2e8ad8bd1853e3ada6374d9af557133e60e98f7e6b926026e633cc6b4b945",
+      "sceneSha256": "ce35293ac55922429e2ea2d17fff55d2ad8f805bc6711571da152ba50bd62b15",
+      "payloadSha256": "5f0231f0c137c03467330ef8368ba9bbb2679a587b458b5a82589893fc122806",
+      "modes": [
+        5
+      ],
+      "counts": {
+        "gameObjects": 207,
+        "boxColliders": 81,
+        "boxSolid": 42,
+        "boxTrigger": 39,
+        "meshColliders": 22,
+        "meshSolid": 22,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 1284,
+        "vertices": 2248,
+        "uniqueMeshes": 22,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 134,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "firati",
+      "name": "Firati",
+      "scene": "Assets/Levels/Maps/DeathRun/Firati/Firati.unity",
+      "file": "firati.bsmap",
+      "sizeBytes": 21819,
+      "fileSha256": "48675af858a3e5876fb1a358d426363631c70fe263175a0ba474bb5af24599cf",
+      "sceneSha256": "0d00a9944d6e557cc67d13704d098d0b387782353e1a455b6e7a6d686ec2cf79",
+      "payloadSha256": "f98ad6ea58ce1e9460912473d9249defe80b8212993217342d2318c48f23e506",
+      "modes": [
+        5
+      ],
+      "counts": {
+        "gameObjects": 198,
+        "boxColliders": 96,
+        "boxSolid": 49,
+        "boxTrigger": 47,
+        "meshColliders": 32,
+        "meshSolid": 32,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 1050,
+        "vertices": 1978,
+        "uniqueMeshes": 32,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 154,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "fractal",
+      "name": "Fractal",
+      "scene": "Assets/Levels/Maps/DeathRun/Fractal/Fractal.unity",
+      "file": "fractal.bsmap",
+      "sizeBytes": 19610,
+      "fileSha256": "75fd82bca03f3031f9800a3644d408fa378cbac76007ad6a4e6b037ead0264ef",
+      "sceneSha256": "0fe75fc525701dc01e52290a14c4ad08ece4c557fe029195b816d34f34286b0a",
+      "payloadSha256": "3cf1704623b074f1d47a99aa1f7253bbe14c093467dedd2f847ad1d2ce3bbd09",
+      "modes": [
+        5
+      ],
+      "counts": {
+        "gameObjects": 179,
+        "boxColliders": 68,
+        "boxSolid": 32,
+        "boxTrigger": 36,
+        "meshColliders": 36,
+        "meshSolid": 27,
+        "meshTrigger": 9,
+        "meshConvex": 9,
+        "meshMissing": 0,
+        "triangles": 1042,
+        "vertices": 2286,
+        "uniqueMeshes": 36,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 142,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "grade",
+      "name": "Grade",
+      "scene": "Assets/Levels/Maps/DeathRun/Grade/Grade.unity",
+      "file": "grade.bsmap",
+      "sizeBytes": 13678,
+      "fileSha256": "82212f4013e8f189bd4d72f1bf44508ce4667c6c664ab3d88450408ea558c53a",
+      "sceneSha256": "bd73467732fd92a710f94fd498a3ef932b9f24e934d3d43ea1b698105bbbb66d",
+      "payloadSha256": "229c6ba5ad94d3c85b57df1514ffed4cd2e395fc2018fd122d6234d23fecd4b9",
+      "modes": [
+        5
+      ],
+      "counts": {
+        "gameObjects": 116,
+        "boxColliders": 44,
+        "boxSolid": 23,
+        "boxTrigger": 21,
+        "meshColliders": 6,
+        "meshSolid": 5,
+        "meshTrigger": 1,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 303,
+        "vertices": 747,
+        "uniqueMeshes": 6,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 110,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "jacuda",
+      "name": "Jacuda",
+      "scene": "Assets/Levels/Maps/DeathRun/Jacuda/Jacuda.unity",
+      "file": "jacuda.bsmap",
+      "sizeBytes": 14054,
+      "fileSha256": "fdf6037ece8afc1d3e30f2e2523adc7ee0f633c921624bd9ca198d1e33cdf91c",
+      "sceneSha256": "fe97bd7b7012e68c06ae14834ef5ea9252c4042865800d4aff9bdb1e6d22a284",
+      "payloadSha256": "4fe7adee10b6feca10c83ad706f0368a865f8cc5f7ab596e9009489d2db6c4e7",
+      "modes": [
+        5
+      ],
+      "counts": {
+        "gameObjects": 103,
+        "boxColliders": 24,
+        "boxSolid": 8,
+        "boxTrigger": 16,
+        "meshColliders": 14,
+        "meshSolid": 14,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 565,
+        "vertices": 1187,
+        "uniqueMeshes": 14,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 87,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "journey",
+      "name": "Journey",
+      "scene": "Assets/Levels/Maps/DeathRun/Journey/Journey.unity",
+      "file": "journey.bsmap",
+      "sizeBytes": 19441,
+      "fileSha256": "466f667c9ccb17c6aa0402b515e02c6d70718665e28cee71bead9e517c5b108c",
+      "sceneSha256": "80bbe62c3b8c9038d3322f314ab3914a13ff542cf3fd071cfcea77b6e9e24abc",
+      "payloadSha256": "2e12501fbcb500cefeabf7544b1659128950aba20eeada77ace4764c29cfe709",
+      "modes": [
+        5
+      ],
+      "counts": {
+        "gameObjects": 216,
+        "boxColliders": 90,
+        "boxSolid": 49,
+        "boxTrigger": 41,
+        "meshColliders": 26,
+        "meshSolid": 26,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 619,
+        "vertices": 1203,
+        "uniqueMeshes": 26,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 139,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "long",
+      "name": "Long",
+      "scene": "Assets/Levels/Maps/DeathRun/Long/Long.unity",
+      "file": "long.bsmap",
+      "sizeBytes": 17346,
+      "fileSha256": "8c3950682a5fea729b07bb3e52f60b96d4193bee30b171b728c9d0640885634d",
+      "sceneSha256": "e14a42b796019d7d778ac679e4583d3fec24d4fba71ba4d1daa4e2d7c7fddd91",
+      "payloadSha256": "17c65fbcaec7bc385e8db59d1b47b5dac38a82b9fdd0dc54d692050a5180371a",
+      "modes": [
+        5
+      ],
+      "counts": {
+        "gameObjects": 132,
+        "boxColliders": 34,
+        "boxSolid": 14,
+        "boxTrigger": 20,
+        "meshColliders": 28,
+        "meshSolid": 26,
+        "meshTrigger": 2,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 845,
+        "vertices": 1695,
+        "uniqueMeshes": 28,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 99,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "simple",
+      "name": "Simple",
+      "scene": "Assets/Levels/Maps/DeathRun/Simple/Simple.unity",
+      "file": "simple.bsmap",
+      "sizeBytes": 30438,
+      "fileSha256": "da01e261989505eca6be92b87810b1fc719ce562501df9b761a22d6e1835350c",
+      "sceneSha256": "8932b3810ed1079c3e11e84b489d9803ec1403198344c6185dd717f895b35481",
+      "payloadSha256": "c410bcf40b91af3fe0174f859973d72ea8e3df5bab572a81536ab275e7bfadb8",
+      "modes": [
+        5
+      ],
+      "counts": {
+        "gameObjects": 253,
+        "boxColliders": 89,
+        "boxSolid": 35,
+        "boxTrigger": 54,
+        "meshColliders": 58,
+        "meshSolid": 57,
+        "meshTrigger": 1,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 2066,
+        "vertices": 4106,
+        "uniqueMeshes": 58,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 168,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "stander",
+      "name": "Stander",
+      "scene": "Assets/Levels/Maps/DeathRun/Stander/Stander.unity",
+      "file": "stander.bsmap",
+      "sizeBytes": 19204,
+      "fileSha256": "52e8c707e23eaca2ae461349ae7b106dd445d732ca9aa1a6510f32148f39f681",
+      "sceneSha256": "943f9ca24f95431a64949abc7955851827b62d34f33db99c628314d600d16bf8",
+      "payloadSha256": "d49c73fe72ab0afbe5ed48cd74e9c7dbfe9e774454c08b52815fbe656c5974fc",
+      "modes": [
+        5
+      ],
+      "counts": {
+        "gameObjects": 145,
+        "boxColliders": 55,
+        "boxSolid": 20,
+        "boxTrigger": 35,
+        "meshColliders": 24,
+        "meshSolid": 19,
+        "meshTrigger": 5,
+        "meshConvex": 4,
+        "meshMissing": 0,
+        "triangles": 1035,
+        "vertices": 2244,
+        "uniqueMeshes": 24,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 124,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "coliseum",
+      "name": "Coliseum",
+      "scene": "Assets/Levels/Maps/HungerGames/Coliseum/Coliseum.unity",
+      "file": "coliseum.bsmap",
+      "sizeBytes": 32656,
+      "fileSha256": "00d89371bf3dca1d56cbdc080dc727f86a85b281f9b5ce9f41888b2e0f4f6c1d",
+      "sceneSha256": "7234d461d385f73e1291154abc40e4eebf692489d28375e01d832e3894cb4b81",
+      "payloadSha256": "ce5cd591ce2ca503b09cdc672d74da8f928f157b70731163a3119ec314faedb1",
+      "modes": [
+        11
+      ],
+      "counts": {
+        "gameObjects": 277,
+        "boxColliders": 89,
+        "boxSolid": 16,
+        "boxTrigger": 73,
+        "meshColliders": 65,
+        "meshSolid": 65,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 1464,
+        "vertices": 2808,
+        "uniqueMeshes": 65,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 180,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "labyrinth",
+      "name": "Labyrinth",
+      "scene": "Assets/Levels/Maps/HungerGames/Labyrinth/Labyrinth.unity",
+      "file": "labyrinth.bsmap",
+      "sizeBytes": 42500,
+      "fileSha256": "ca126c66313727071aa78ace84fd2b931d87094fe966aebe4056bb6ebc5685d1",
+      "sceneSha256": "7f1db0a3f3c38efef174042b28c1eef0327a7ef53c364d072b4bb8274b577eb8",
+      "payloadSha256": "533275b9011f6aa09d86ab10a834b40d66901501dfbefb19af7414013ba2540a",
+      "modes": [
+        11
+      ],
+      "counts": {
+        "gameObjects": 285,
+        "boxColliders": 52,
+        "boxSolid": 6,
+        "boxTrigger": 46,
+        "meshColliders": 51,
+        "meshSolid": 51,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 2725,
+        "vertices": 4776,
+        "uniqueMeshes": 51,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 148,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "pyramids",
+      "name": "Pyramids",
+      "scene": "Assets/Levels/Maps/HungerGames/Pyramids/Pyramids.unity",
+      "file": "pyramids.bsmap",
+      "sizeBytes": 27448,
+      "fileSha256": "b2502fdb35205e8d939a775b1e0d97ee9b83670f4bcf4010537f537db7c790f2",
+      "sceneSha256": "b9b22e5b94ebe30f8ee91de0164704421c862d751249744564fe0b73350d8c02",
+      "payloadSha256": "c9718ee1c6fe64f454affcb4b826e6fb516abda8dbd7a473712e11a32227e135",
+      "modes": [
+        11
+      ],
+      "counts": {
+        "gameObjects": 299,
+        "boxColliders": 117,
+        "boxSolid": 80,
+        "boxTrigger": 37,
+        "meshColliders": 66,
+        "meshSolid": 66,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 1266,
+        "vertices": 2250,
+        "uniqueMeshes": 66,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 134,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "hill",
+      "name": "Hill",
+      "scene": "Assets/Levels/Maps/Hunter/Hill/Hill.unity",
+      "file": "hill.bsmap",
+      "sizeBytes": 9572,
+      "fileSha256": "ead434dfc363447133c5e4698e4cbca18838ed269269b3415b5f737ae787b315",
+      "sceneSha256": "16773f43727d7816fc032298fe84e013592851d0b623d3a68d33aa07c2c46c69",
+      "payloadSha256": "4b39447d8b39c9c6265a859341bae7be8915a6adc71e5caefd32bc5311e7cf81",
+      "modes": [
+        6
+      ],
+      "counts": {
+        "gameObjects": 98,
+        "boxColliders": 40,
+        "boxSolid": 37,
+        "boxTrigger": 3,
+        "meshColliders": 3,
+        "meshSolid": 3,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 62,
+        "vertices": 124,
+        "uniqueMeshes": 3,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 68,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "military-range",
+      "name": "Military Range",
+      "scene": "Assets/Levels/Maps/Hunter/Military Range/Military Range.unity",
+      "file": "military-range.bsmap",
+      "sizeBytes": 8819,
+      "fileSha256": "2bbc06fa3e5c1e6c3021753a7d3c4210d87411ed7341882808b638a63eb9c075",
+      "sceneSha256": "1fa696d1ad1d2d2ef165c0af499cf560320ea78a0e11831b5ffd391b50955358",
+      "payloadSha256": "82f01b18f356cfcc416657315560c088b2314a5d9f2eeee686596919f41b4505",
+      "modes": [
+        6
+      ],
+      "counts": {
+        "gameObjects": 89,
+        "boxColliders": 31,
+        "boxSolid": 28,
+        "boxTrigger": 3,
+        "meshColliders": 3,
+        "meshSolid": 3,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 60,
+        "vertices": 120,
+        "uniqueMeshes": 3,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 68,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "rise",
+      "name": "Rise",
+      "scene": "Assets/Levels/Maps/Hunter/Rise/Rise.unity",
+      "file": "rise.bsmap",
+      "sizeBytes": 10502,
+      "fileSha256": "82ec0751ba0cbf414770bc2086876af6bc52eb43c73ad2fd0bd9f9603014b42a",
+      "sceneSha256": "9a9879497619f3c7959c469900c63ad3e41f8383658f24d7ebcd765a23edaccd",
+      "payloadSha256": "b32ab6416a9428dbf31e6680dce115d91b7b2a15c83f7a1e2ee35c4b83ea9b0c",
+      "modes": [
+        6
+      ],
+      "counts": {
+        "gameObjects": 109,
+        "boxColliders": 46,
+        "boxSolid": 44,
+        "boxTrigger": 2,
+        "meshColliders": 8,
+        "meshSolid": 8,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 148,
+        "vertices": 292,
+        "uniqueMeshes": 8,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 66,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "meeting",
+      "name": "Meeting",
+      "scene": "Assets/Levels/Maps/Meeting/Meeting.unity",
+      "file": "meeting.bsmap",
+      "sizeBytes": 47107,
+      "fileSha256": "0010aabdfa72ba885b61f855af4f14fbc35a5b0f8467b286357b2cebf257ab86",
+      "sceneSha256": "e4b32e26e22e6e2f5eae8687727b26eb72c265ce58aab2adba9327e05d52b8d4",
+      "payloadSha256": "561ed7bf0967a1fdd1cbdbca84339d875b0dcfa0464882a514893f74d8066e62",
+      "modes": [
+        20
+      ],
+      "counts": {
+        "gameObjects": 444,
+        "boxColliders": 242,
+        "boxSolid": 214,
+        "boxTrigger": 28,
+        "meshColliders": 71,
+        "meshSolid": 69,
+        "meshTrigger": 2,
+        "meshConvex": 2,
+        "meshMissing": 0,
+        "triangles": 3708,
+        "vertices": 7110,
+        "uniqueMeshes": 71,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 100,
+        "unityEventCalls": 17
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "50traps",
+      "name": "50Traps",
+      "scene": "Assets/Levels/Maps/MiniGames/50Traps/50Traps.unity",
+      "file": "50traps.bsmap",
+      "sizeBytes": 52136,
+      "fileSha256": "5e2fd5cc33852c65d4783ff6c6902ed2f1e9d8a4c0a29907aeee6ce2616c1257",
+      "sceneSha256": "483129efdc836f9d1865793560d739f74e1e5377289d39b16b2690ecfb46b8cb",
+      "payloadSha256": "cab1e14bb58d6f6c7c9513c34a30e7113ce6fa45940d652e0ad06aac3b66f2a1",
+      "modes": [
+        18
+      ],
+      "counts": {
+        "gameObjects": 642,
+        "boxColliders": 351,
+        "boxSolid": 131,
+        "boxTrigger": 220,
+        "meshColliders": 94,
+        "meshSolid": 85,
+        "meshTrigger": 9,
+        "meshConvex": 0,
+        "meshMissing": 2,
+        "triangles": 2976,
+        "vertices": 5621,
+        "uniqueMeshes": 92,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 406,
+        "unityEventCalls": 52
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [
+        "MeshMissing"
+      ],
+      "warnings": [
+        "MeshMissing: MeshCollider без меша (2): #93 (fileId 4074), #94 (fileId 4048)"
+      ]
+    },
+    {
+      "id": "blockparty",
+      "name": "BlockParty",
+      "scene": "Assets/Levels/Maps/MiniGames/BlockParty/BlockParty.unity",
+      "file": "blockparty.bsmap",
+      "sizeBytes": 19292,
+      "fileSha256": "0cc63035253ca98510412e8555eef840ae030b66c8bb13d76366ec9691754834",
+      "sceneSha256": "9ceade4ae06dd4bff60923f47ffa9983582ffcf53c4288b9520ab58abaf8f0cc",
+      "payloadSha256": "74a37282043d8f52c49b7933f1c6c2a1b666d8eca563c538a6b1904a2414720c",
+      "modes": [
+        18
+      ],
+      "counts": {
+        "gameObjects": 293,
+        "boxColliders": 229,
+        "boxSolid": 226,
+        "boxTrigger": 3,
+        "meshColliders": 1,
+        "meshSolid": 1,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 32,
+        "vertices": 62,
+        "uniqueMeshes": 1,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 292,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [
+        "SpawnZeroPosition"
+      ],
+      "warnings": [
+        "SpawnZeroPosition: точка спавна #4 (роль 4) в (0,0,0); точка спавна #5 (роль 4) в (0,0,0); точка спавна #6 (роль 4) в (0,0,0); точка спавна #7 (роль 4) в (0,0,0); точка спавна #8 (роль 4) в (0,0,0); точка спавна #9 (роль 4) в (0,0,0); точка спавна #10 (роль 4) в (0,0,0); точка спавна #11 (роль 4) в (0,0,0); точка спавна #12 (роль 4) в (0,0,0); точка спавна #13 (роль 4) в (0,0,0); точка спавна #14 (роль 4) в (0,0,0); точка спавна #15 (роль 4) в (0,0,0)"
+      ]
+    },
+    {
+      "id": "football",
+      "name": "Football",
+      "scene": "Assets/Levels/Maps/MiniGames/Football/Sunshine/Football.unity",
+      "file": "football.bsmap",
+      "sizeBytes": 9771,
+      "fileSha256": "d871b3e049d949eaed19c263742adbf707302f19e8e1fecd712f9b8c0f7dd738",
+      "sceneSha256": "64d42b0fc81f4184a7621d9a65c60003bf92987e9dc2b11cfa854de12dc04c64",
+      "payloadSha256": "7fc651344ba7150ada379881f250e9cd155f61a1d8b26777da4b626763c266d5",
+      "modes": [
+        18
+      ],
+      "counts": {
+        "gameObjects": 66,
+        "boxColliders": 7,
+        "boxSolid": 1,
+        "boxTrigger": 6,
+        "meshColliders": 2,
+        "meshSolid": 2,
+        "meshTrigger": 0,
+        "meshConvex": 1,
+        "meshMissing": 0,
+        "triangles": 264,
+        "vertices": 476,
+        "uniqueMeshes": 2,
+        "rigidbodies": 1,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 73,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "hot-knife",
+      "name": "Hot Knife",
+      "scene": "Assets/Levels/Maps/MiniGames/Hot Knife/Hot Knife.unity",
+      "file": "hot-knife.bsmap",
+      "sizeBytes": 18827,
+      "fileSha256": "c70c4b176d6b6fb078154fe45918a52c454d60488bca573459c8efc67d529060",
+      "sceneSha256": "a371149216908537577735376540470d01f44a3f8d4e8b1724b7f52d46fbbb39",
+      "payloadSha256": "ac66a13a4d3b1c4f15b3bea101025b00a251ef2d49d02d68d133c063721cd30f",
+      "modes": [
+        18
+      ],
+      "counts": {
+        "gameObjects": 131,
+        "boxColliders": 24,
+        "boxSolid": 12,
+        "boxTrigger": 12,
+        "meshColliders": 51,
+        "meshSolid": 51,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 1347,
+        "vertices": 2534,
+        "uniqueMeshes": 51,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 75,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "push",
+      "name": "Push",
+      "scene": "Assets/Levels/Maps/MiniGames/Push/Push.unity",
+      "file": "push.bsmap",
+      "sizeBytes": 17256,
+      "fileSha256": "43522349fe06ab499aca45eeea6f70af75d748ef23cb694bb234d2e49db7c6a6",
+      "sceneSha256": "63ab3ffc203f0f388dbafa90a7c01fa9f9f433f963afa0cf8c70a36d67352ad2",
+      "payloadSha256": "82d8d6728bd6e36a038418e50adff1d39624769dd6dc3d50c0d1ad621728aea6",
+      "modes": [
+        18
+      ],
+      "counts": {
+        "gameObjects": 288,
+        "boxColliders": 225,
+        "boxSolid": 222,
+        "boxTrigger": 3,
+        "meshColliders": 1,
+        "meshSolid": 1,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 24,
+        "vertices": 48,
+        "uniqueMeshes": 1,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 67,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [
+        "SpawnZeroPosition"
+      ],
+      "warnings": [
+        "SpawnZeroPosition: точка спавна #4 (роль 4) в (0,0,0); точка спавна #5 (роль 4) в (0,0,0); точка спавна #6 (роль 4) в (0,0,0); точка спавна #7 (роль 4) в (0,0,0); точка спавна #8 (роль 4) в (0,0,0); точка спавна #9 (роль 4) в (0,0,0); точка спавна #10 (роль 4) в (0,0,0); точка спавна #11 (роль 4) в (0,0,0); точка спавна #12 (роль 4) в (0,0,0); точка спавна #13 (роль 4) в (0,0,0); точка спавна #14 (роль 4) в (0,0,0); точка спавна #15 (роль 4) в (0,0,0)"
+      ]
+    },
+    {
+      "id": "spleef",
+      "name": "Spleef",
+      "scene": "Assets/Levels/Maps/MiniGames/Spleef/Spleef.unity",
+      "file": "spleef.bsmap",
+      "sizeBytes": 57188,
+      "fileSha256": "dd2d3cbb98ecaab5cba723b9ab5950889e161a319c25d70e12f095aa5cadb73f",
+      "sceneSha256": "591a20ed90d5d4a03e11da6ae8ae671229c85ffabf54f5297040ff0e83901ec2",
+      "payloadSha256": "8c8ca3980c8614a6804a71043ae61e0425a0ff241e3635a10c0f4a0a1ef0c6c9",
+      "modes": [
+        18
+      ],
+      "counts": {
+        "gameObjects": 799,
+        "boxColliders": 736,
+        "boxSolid": 733,
+        "boxTrigger": 3,
+        "meshColliders": 1,
+        "meshSolid": 1,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 272,
+        "vertices": 544,
+        "uniqueMeshes": 1,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 799,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [
+        "SpawnZeroPosition"
+      ],
+      "warnings": [
+        "SpawnZeroPosition: точка спавна #12 (роль 4) в (0,0,0); точка спавна #13 (роль 4) в (0,0,0); точка спавна #14 (роль 4) в (0,0,0); точка спавна #15 (роль 4) в (0,0,0)"
+      ]
+    },
+    {
+      "id": "tennis",
+      "name": "Tennis",
+      "scene": "Assets/Levels/Maps/MiniGames/Tennis/Tennis.unity",
+      "file": "tennis.bsmap",
+      "sizeBytes": 14424,
+      "fileSha256": "0b53b7aa2f9fa519ae9b13cad23dec296fd1328704efdbccd72abc70e21d0dba",
+      "sceneSha256": "40e11dd039f4b9d7b995568961a2c601c8dfe9ce7e1dff2f1bd0239974658b08",
+      "payloadSha256": "22d07207ad483d9a243e852b2f9d1d2b02a304b9d37675ee19e8d21e42fcd2ba",
+      "modes": [
+        18
+      ],
+      "counts": {
+        "gameObjects": 143,
+        "boxColliders": 48,
+        "boxSolid": 47,
+        "boxTrigger": 1,
+        "meshColliders": 9,
+        "meshSolid": 9,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 468,
+        "vertices": 1004,
+        "uniqueMeshes": 9,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 19,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 68,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [
+        "SpawnPointUnreferenced"
+      ],
+      "warnings": [
+        "SpawnPointUnreferenced: точка спавна #16 не используется SpawnManager; точка спавна #17 не используется SpawnManager; точка спавна #18 не используется SpawnManager; точка спавна #19 не используется SpawnManager"
+      ]
+    },
+    {
+      "id": "100hp",
+      "name": "100HP",
+      "scene": "Assets/Levels/Maps/Others/100HP/100HP.unity",
+      "file": "100hp.bsmap",
+      "sizeBytes": 7899,
+      "fileSha256": "f203cbe86dfa57e76e1d40b61d898a5fd37ec322b11af773eb5352da997720f4",
+      "sceneSha256": "d332337bf1ac191b4ddfbb4ed4e62207979edb1ff1d1e128cd3a6c821941a66a",
+      "payloadSha256": "49eed3c208bfa300cb98b3f5eed52faa28adda7d74fa55c35685f877747086aa",
+      "modes": [
+        2,
+        3
+      ],
+      "counts": {
+        "gameObjects": 63,
+        "boxColliders": 2,
+        "boxSolid": 0,
+        "boxTrigger": 2,
+        "meshColliders": 5,
+        "meshSolid": 5,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 218,
+        "vertices": 448,
+        "uniqueMeshes": 5,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 63,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "3000",
+      "name": "3000",
+      "scene": "Assets/Levels/Maps/Others/3000/3000.unity",
+      "file": "3000.bsmap",
+      "sizeBytes": 9714,
+      "fileSha256": "7b1299468387057904bba61a89c78049ab34c30e7bc4613b54f00da7d2f65f5f",
+      "sceneSha256": "47bb8028ee3ffb02cecc5a4c3b885fc16dac4796e1b052cf7daa3d095e6b53ae",
+      "payloadSha256": "effd300f5b77741ffe4aca48cfd6d4f648db53763c032af64001e6951781f9fe",
+      "modes": [
+        2
+      ],
+      "counts": {
+        "gameObjects": 73,
+        "boxColliders": 10,
+        "boxSolid": 8,
+        "boxTrigger": 2,
+        "meshColliders": 7,
+        "meshSolid": 7,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 338,
+        "vertices": 670,
+        "uniqueMeshes": 7,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 1,
+        "modeObjectsByKind": {
+          "177": 1,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 65,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [
+        {
+          "id": 1,
+          "scriptId": 51,
+          "gameObjectId": 57,
+          "kind": 177,
+          "requiredModeMask": 4096,
+          "requiredModes": [
+            12
+          ],
+          "enabled": true,
+          "activeInHierarchy": true,
+          "childGoIds": [
+            58
+          ],
+          "references": []
+        }
+      ],
+      "flags": [
+        "ModeObjectModeNotInMapModes"
+      ],
+      "warnings": [
+        "ModeObjectModeNotInMapModes: Mode Object #1 (177) требует режим(ы) 0x1000, а карта по SceneManager играется в 0x4"
+      ]
+    },
+    {
+      "id": "aim",
+      "name": "Aim",
+      "scene": "Assets/Levels/Maps/Others/Aim/Aim.unity",
+      "file": "aim.bsmap",
+      "sizeBytes": 10039,
+      "fileSha256": "814ada176ea1d06722d4cd2ec66a47a612092fe9380af8dd3aad4445f49370db",
+      "sceneSha256": "298d38f859dbbdd1759a233608c07283e4df2187ab4ebe5d623974cdb7236f20",
+      "payloadSha256": "d595cd3dce0c1a8e2b77e87d52a2de45ba645736673e4f37edf711a0d08bb66c",
+      "modes": [
+        3
+      ],
+      "counts": {
+        "gameObjects": 70,
+        "boxColliders": 3,
+        "boxSolid": 0,
+        "boxTrigger": 3,
+        "meshColliders": 9,
+        "meshSolid": 9,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 400,
+        "vertices": 770,
+        "uniqueMeshes": 9,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 64,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "apache",
+      "name": "Apache",
+      "scene": "Assets/Levels/Maps/Others/Apache/Apache.unity",
+      "file": "apache.bsmap",
+      "sizeBytes": 12685,
+      "fileSha256": "65319cdc6caf4b7b723be923d2078d29bcdc7efe2a3c63b89a305f01b2dea05d",
+      "sceneSha256": "f3eeb9c8088ca3f9e294510430abd68489497b9c9fc2a06934e1b5d767225d7f",
+      "payloadSha256": "dc8d6b235bf1c5296fa3751549a8ab918f029037c9e598bb3e8696f113584ad4",
+      "modes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        8,
+        12
+      ],
+      "counts": {
+        "gameObjects": 92,
+        "boxColliders": 26,
+        "boxSolid": 4,
+        "boxTrigger": 22,
+        "meshColliders": 11,
+        "meshSolid": 11,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 552,
+        "vertices": 1054,
+        "uniqueMeshes": 11,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 83,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [
+        "ModeObjectMissingForMode"
+      ],
+      "warnings": [
+        "ModeObjectMissingForMode: у карты в режимах есть 12 (MonoBehaviour177 (Only)), но соответствующей Mode Object-обёртки нет"
+      ]
+    },
+    {
+      "id": "carnage",
+      "name": "Carnage",
+      "scene": "Assets/Levels/Maps/Others/Carnage/Carnage.unity",
+      "file": "carnage.bsmap",
+      "sizeBytes": 10073,
+      "fileSha256": "22f7db53d11a5e72454461b3f3cca0a5774424390a93edc4ba07e29b79366de4",
+      "sceneSha256": "cb25c54da406d23b8f1e15d74b8517160bbe11e893f6d9def481a8af7bac8382",
+      "payloadSha256": "89dfe45479eb91723622608b2252c1bf3c4931144504b1c3215b310195ce6bb4",
+      "modes": [
+        2,
+        3
+      ],
+      "counts": {
+        "gameObjects": 94,
+        "boxColliders": 31,
+        "boxSolid": 30,
+        "boxTrigger": 1,
+        "meshColliders": 9,
+        "meshSolid": 9,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 344,
+        "vertices": 654,
+        "uniqueMeshes": 9,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 62,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "casta",
+      "name": "Casta",
+      "scene": "Assets/Levels/Maps/Others/Casta/Casta.unity",
+      "file": "casta.bsmap",
+      "sizeBytes": 12650,
+      "fileSha256": "9ec8bbbe7789d8209f8792cf8ba1f57ce0d00d0492b2f93bc32d41887d78ba68",
+      "sceneSha256": "fc640f3c6905a3901265e32244d67b83dbf44503c37ffb99b83a767b3e199a26",
+      "payloadSha256": "d0810c8e9cae83ae7ab76ad6fe89f8107de0ba5d481cd140240698a1f2b27d79",
+      "modes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        8,
+        12
+      ],
+      "counts": {
+        "gameObjects": 147,
+        "boxColliders": 50,
+        "boxSolid": 48,
+        "boxTrigger": 2,
+        "meshColliders": 6,
+        "meshSolid": 6,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 333,
+        "vertices": 665,
+        "uniqueMeshes": 6,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 64,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [
+        "ModeObjectMissingForMode"
+      ],
+      "warnings": [
+        "ModeObjectMissingForMode: у карты в режимах есть 12 (MonoBehaviour177 (Only)), но соответствующей Mode Object-обёртки нет"
+      ]
+    },
+    {
+      "id": "compact",
+      "name": "Compact",
+      "scene": "Assets/Levels/Maps/Others/Compact/Compact.unity",
+      "file": "compact.bsmap",
+      "sizeBytes": 9980,
+      "fileSha256": "59a2c5dc985d3d07b65f0c12ddb2325dfe12c7e67566e02a47646b410df9ffad",
+      "sceneSha256": "2282eeb38fb9de4628339fbde9711b1fe90fa69d5dcf8d308a3c22cdebe375cc",
+      "payloadSha256": "32839fc82edd65e21117dc8c3f269218bef89173a1b080c7e8c6263585445447",
+      "modes": [
+        0,
+        1,
+        3,
+        4,
+        8,
+        12
+      ],
+      "counts": {
+        "gameObjects": 98,
+        "boxColliders": 38,
+        "boxSolid": 36,
+        "boxTrigger": 2,
+        "meshColliders": 4,
+        "meshSolid": 4,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 210,
+        "vertices": 375,
+        "uniqueMeshes": 4,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 63,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [
+        "ModeObjectMissingForMode"
+      ],
+      "warnings": [
+        "ModeObjectMissingForMode: у карты в режимах есть 12 (MonoBehaviour177 (Only)), но соответствующей Mode Object-обёртки нет"
+      ]
+    },
+    {
+      "id": "district",
+      "name": "District",
+      "scene": "Assets/Levels/Maps/Others/District/District.unity",
+      "file": "district.bsmap",
+      "sizeBytes": 62795,
+      "fileSha256": "656511b066460fe397f6c67739322cc8a6979422f2cc3d784eb4e81f90937bfb",
+      "sceneSha256": "26f9d0463641f41008388f3a15eb9f454b9de584daf83fb0a26fffe599d7d574",
+      "payloadSha256": "bab21de5b3b68cde4aa7e65e5dadfee369e2dab765bf2d3db158bbf6f1590484",
+      "modes": [
+        0,
+        1,
+        4,
+        8,
+        14,
+        16,
+        19,
+        22
+      ],
+      "counts": {
+        "gameObjects": 384,
+        "boxColliders": 227,
+        "boxSolid": 220,
+        "boxTrigger": 7,
+        "meshColliders": 18,
+        "meshSolid": 18,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 4601,
+        "vertices": 9089,
+        "uniqueMeshes": 18,
+        "rigidbodies": 1,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 2,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 1,
+          "056": 1,
+          "355": 0
+        },
+        "monoBehaviours": 74,
+        "unityEventCalls": 10
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [
+        {
+          "id": 1,
+          "scriptId": 1,
+          "gameObjectId": 2,
+          "kind": 233,
+          "requiredModeMask": 589824,
+          "requiredModes": [
+            16,
+            19
+          ],
+          "enabled": true,
+          "activeInHierarchy": true,
+          "childGoIds": [
+            10,
+            23,
+            15
+          ],
+          "references": [
+            {
+              "field": "gameObject99",
+              "kind": 1,
+              "id": 10,
+              "fileId": 498,
+              "type": "GameObject",
+              "guid": ""
+            },
+            {
+              "field": "transform84",
+              "kind": 2,
+              "id": 16,
+              "fileId": 1609,
+              "type": "Transform",
+              "guid": ""
+            },
+            {
+              "field": "transform85",
+              "kind": 2,
+              "id": 17,
+              "fileId": 1661,
+              "type": "Transform",
+              "guid": ""
+            },
+            {
+              "field": "monoBehaviour209_1",
+              "kind": 2,
+              "id": 3,
+              "fileId": 3243,
+              "type": "MonoBehaviour209",
+              "guid": ""
+            },
+            {
+              "field": "particleSystem1",
+              "kind": 2,
+              "id": 0,
+              "fileId": 2705,
+              "type": "ParticleSystem",
+              "guid": ""
+            },
+            {
+              "field": "monoBehaviour383_4",
+              "kind": 0,
+              "id": 0,
+              "fileId": 0,
+              "type": "",
+              "guid": ""
+            },
+            {
+              "field": "transform86",
+              "kind": 2,
+              "id": 20,
+              "fileId": 2078,
+              "type": "Transform",
+              "guid": ""
+            },
+            {
+              "field": "gameObject100",
+              "kind": 1,
+              "id": 23,
+              "fileId": 703,
+              "type": "GameObject",
+              "guid": ""
+            },
+            {
+              "field": "gameObject101",
+              "kind": 1,
+              "id": 15,
+              "fileId": 379,
+              "type": "GameObject",
+              "guid": ""
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "scriptId": 10,
+          "gameObjectId": 26,
+          "kind": 56,
+          "requiredModeMask": 4194304,
+          "requiredModes": [
+            22
+          ],
+          "enabled": true,
+          "activeInHierarchy": true,
+          "childGoIds": [
+            27,
+            33
+          ],
+          "references": [
+            {
+              "field": "gameObject32",
+              "kind": 1,
+              "id": 27,
+              "fileId": 979,
+              "type": "GameObject",
+              "guid": ""
+            },
+            {
+              "field": "gameObject33",
+              "kind": 1,
+              "id": 33,
+              "fileId": 127,
+              "type": "GameObject",
+              "guid": ""
+            }
+          ]
+        }
+      ],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "dust-2",
+      "name": "Dust 2",
+      "scene": "Assets/Levels/Maps/Others/Dust 2/Dust 2.unity",
+      "file": "dust-2.bsmap",
+      "sizeBytes": 38592,
+      "fileSha256": "3e38eec976b24a285a2dfa14a3ec85dff59513e1124f631187cd111d595dd005",
+      "sceneSha256": "510cc672ef3178f765e674117c763ecf2f0d74fcf4fd7c579eb32a16062819f3",
+      "payloadSha256": "11004303a012b564cf830ca4e55e31522219ae5867e5249c5eb9ba320fe25389",
+      "modes": [
+        0,
+        1,
+        4,
+        8,
+        12,
+        16,
+        19,
+        22
+      ],
+      "counts": {
+        "gameObjects": 281,
+        "boxColliders": 144,
+        "boxSolid": 135,
+        "boxTrigger": 9,
+        "meshColliders": 9,
+        "meshSolid": 9,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 2269,
+        "vertices": 4392,
+        "uniqueMeshes": 9,
+        "rigidbodies": 1,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 2,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 1,
+          "056": 1,
+          "355": 0
+        },
+        "monoBehaviours": 76,
+        "unityEventCalls": 10
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [
+        {
+          "id": 1,
+          "scriptId": 3,
+          "gameObjectId": 5,
+          "kind": 233,
+          "requiredModeMask": 589824,
+          "requiredModes": [
+            16,
+            19
+          ],
+          "enabled": true,
+          "activeInHierarchy": true,
+          "childGoIds": [
+            13,
+            26,
+            18
+          ],
+          "references": [
+            {
+              "field": "gameObject99",
+              "kind": 1,
+              "id": 13,
+              "fileId": 144,
+              "type": "GameObject",
+              "guid": ""
+            },
+            {
+              "field": "transform84",
+              "kind": 2,
+              "id": 19,
+              "fileId": 1027,
+              "type": "Transform",
+              "guid": ""
+            },
+            {
+              "field": "transform85",
+              "kind": 2,
+              "id": 20,
+              "fileId": 1536,
+              "type": "Transform",
+              "guid": ""
+            },
+            {
+              "field": "monoBehaviour209_1",
+              "kind": 2,
+              "id": 5,
+              "fileId": 2633,
+              "type": "MonoBehaviour209",
+              "guid": ""
+            },
+            {
+              "field": "particleSystem1",
+              "kind": 2,
+              "id": 0,
+              "fileId": 2376,
+              "type": "ParticleSystem",
+              "guid": ""
+            },
+            {
+              "field": "monoBehaviour383_4",
+              "kind": 0,
+              "id": 0,
+              "fileId": 0,
+              "type": "",
+              "guid": ""
+            },
+            {
+              "field": "transform86",
+              "kind": 2,
+              "id": 23,
+              "fileId": 1747,
+              "type": "Transform",
+              "guid": ""
+            },
+            {
+              "field": "gameObject100",
+              "kind": 1,
+              "id": 26,
+              "fileId": 850,
+              "type": "GameObject",
+              "guid": ""
+            },
+            {
+              "field": "gameObject101",
+              "kind": 1,
+              "id": 18,
+              "fileId": 802,
+              "type": "GameObject",
+              "guid": ""
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "scriptId": 12,
+          "gameObjectId": 29,
+          "kind": 56,
+          "requiredModeMask": 4194304,
+          "requiredModes": [
+            22
+          ],
+          "enabled": true,
+          "activeInHierarchy": true,
+          "childGoIds": [
+            30,
+            36
+          ],
+          "references": [
+            {
+              "field": "gameObject32",
+              "kind": 1,
+              "id": 30,
+              "fileId": 862,
+              "type": "GameObject",
+              "guid": ""
+            },
+            {
+              "field": "gameObject33",
+              "kind": 1,
+              "id": 36,
+              "fileId": 797,
+              "type": "GameObject",
+              "guid": ""
+            }
+          ]
+        }
+      ],
+      "flags": [
+        "ModeObjectMissingForMode"
+      ],
+      "warnings": [
+        "ModeObjectMissingForMode: у карты в режимах есть 12 (MonoBehaviour177 (Only)), но соответствующей Mode Object-обёртки нет"
+      ]
+    },
+    {
+      "id": "dust-2x2",
+      "name": "Dust 2x2",
+      "scene": "Assets/Levels/Maps/Others/Dust 2x2/Dust 2x2.unity",
+      "file": "dust-2x2.bsmap",
+      "sizeBytes": 57453,
+      "fileSha256": "5cb727a9a5bf7f9bf3faca045fdefd0f34449d0f4a4f92c6bcf386192c95b2a7",
+      "sceneSha256": "bab517a8a096c7cc169d3f5ca2e44639ce0ea7952eb6cb10a54ff73324cb9fb7",
+      "payloadSha256": "e83f43c1ec166a2b6c54c204889d799cf48afe5cf4159f7ff869d087c0c81b3b",
+      "modes": [
+        0,
+        1,
+        4,
+        8,
+        12,
+        14,
+        21
+      ],
+      "counts": {
+        "gameObjects": 250,
+        "boxColliders": 139,
+        "boxSolid": 132,
+        "boxTrigger": 7,
+        "meshColliders": 21,
+        "meshSolid": 21,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 4650,
+        "vertices": 8381,
+        "uniqueMeshes": 21,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 2,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 1,
+          "056": 0,
+          "355": 1
+        },
+        "monoBehaviours": 75,
+        "unityEventCalls": 11
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [
+        {
+          "id": 1,
+          "scriptId": 1,
+          "gameObjectId": 2,
+          "kind": 355,
+          "requiredModeMask": 2097152,
+          "requiredModes": [
+            21
+          ],
+          "enabled": true,
+          "activeInHierarchy": true,
+          "childGoIds": [
+            3
+          ],
+          "references": [
+            {
+              "field": "gameObject136",
+              "kind": 1,
+              "id": 3,
+              "fileId": 260,
+              "type": "GameObject",
+              "guid": ""
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "scriptId": 5,
+          "gameObjectId": 18,
+          "kind": 233,
+          "requiredModeMask": 589824,
+          "requiredModes": [
+            16,
+            19
+          ],
+          "enabled": true,
+          "activeInHierarchy": true,
+          "childGoIds": [
+            26,
+            39,
+            31
+          ],
+          "references": [
+            {
+              "field": "gameObject99",
+              "kind": 1,
+              "id": 26,
+              "fileId": 782,
+              "type": "GameObject",
+              "guid": ""
+            },
+            {
+              "field": "transform84",
+              "kind": 2,
+              "id": 32,
+              "fileId": 1816,
+              "type": "Transform",
+              "guid": ""
+            },
+            {
+              "field": "transform85",
+              "kind": 2,
+              "id": 33,
+              "fileId": 1250,
+              "type": "Transform",
+              "guid": ""
+            },
+            {
+              "field": "monoBehaviour209_1",
+              "kind": 2,
+              "id": 7,
+              "fileId": 3175,
+              "type": "MonoBehaviour209",
+              "guid": ""
+            },
+            {
+              "field": "particleSystem1",
+              "kind": 2,
+              "id": 0,
+              "fileId": 2315,
+              "type": "ParticleSystem",
+              "guid": ""
+            },
+            {
+              "field": "monoBehaviour383_4",
+              "kind": 0,
+              "id": 0,
+              "fileId": 0,
+              "type": "",
+              "guid": ""
+            },
+            {
+              "field": "transform86",
+              "kind": 2,
+              "id": 36,
+              "fileId": 1452,
+              "type": "Transform",
+              "guid": ""
+            },
+            {
+              "field": "gameObject100",
+              "kind": 1,
+              "id": 39,
+              "fileId": 671,
+              "type": "GameObject",
+              "guid": ""
+            },
+            {
+              "field": "gameObject101",
+              "kind": 1,
+              "id": 31,
+              "fileId": 559,
+              "type": "GameObject",
+              "guid": ""
+            }
+          ]
+        }
+      ],
+      "flags": [
+        "ModeObjectMissingForMode",
+        "ModeObjectModeNotInMapModes"
+      ],
+      "warnings": [
+        "ModeObjectMissingForMode: у карты в режимах есть 12 (MonoBehaviour177 (Only)), но соответствующей Mode Object-обёртки нет",
+        "ModeObjectModeNotInMapModes: Mode Object #2 (233) требует режим(ы) 0x90000, а карта по SceneManager играется в 0x205113"
+      ]
+    },
+    {
+      "id": "dust",
+      "name": "Dust",
+      "scene": "Assets/Levels/Maps/Others/Dust/Dust.unity",
+      "file": "dust.bsmap",
+      "sizeBytes": 99208,
+      "fileSha256": "2d8f7765c5a71b31ea1247e80c6bb5fb452ddef55cd1a5b03cc2eaf0730463b3",
+      "sceneSha256": "748baa4b47e1ebb17a521bbc1af51c5bdcb90c8f50b555a4bd076e3f84fd7849",
+      "payloadSha256": "6f8bf1e34e5760451de24adb49dbe9286db78ac0d2d3214cd9f2415768d11bb9",
+      "modes": [
+        0,
+        1,
+        4,
+        7,
+        8,
+        9,
+        12,
+        14,
+        16,
+        19,
+        21,
+        22
+      ],
+      "counts": {
+        "gameObjects": 472,
+        "boxColliders": 297,
+        "boxSolid": 282,
+        "boxTrigger": 15,
+        "meshColliders": 31,
+        "meshSolid": 31,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 8023,
+        "vertices": 14382,
+        "uniqueMeshes": 31,
+        "rigidbodies": 1,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 5,
+        "modeObjectsByKind": {
+          "177": 1,
+          "233": 1,
+          "056": 2,
+          "355": 1
+        },
+        "monoBehaviours": 91,
+        "unityEventCalls": 11
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [
+        {
+          "id": 1,
+          "scriptId": 6,
+          "gameObjectId": 282,
+          "kind": 177,
+          "requiredModeMask": 128,
+          "requiredModes": [
+            7
+          ],
+          "enabled": true,
+          "activeInHierarchy": true,
+          "childGoIds": [
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            291,
+            292,
+            293,
+            294,
+            295,
+            296,
+            297,
+            298,
+            299,
+            300,
+            301,
+            302,
+            303,
+            304,
+            305,
+            306,
+            307,
+            308,
+            309,
+            310,
+            311,
+            312,
+            313,
+            314,
+            315,
+            316,
+            317,
+            318,
+            319,
+            320,
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            330,
+            334,
+            338,
+            342,
+            343,
+            344,
+            345,
+            346,
+            347,
+            348,
+            349,
+            350,
+            351,
+            352,
+            353
+          ],
+          "references": []
+        },
+        {
+          "id": 2,
+          "scriptId": 15,
+          "gameObjectId": 354,
+          "kind": 355,
+          "requiredModeMask": 2097152,
+          "requiredModes": [
+            21
+          ],
+          "enabled": true,
+          "activeInHierarchy": true,
+          "childGoIds": [
+            355
+          ],
+          "references": [
+            {
+              "field": "gameObject136",
+              "kind": 1,
+              "id": 355,
+              "fileId": 379,
+              "type": "GameObject",
+              "guid": ""
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "scriptId": 18,
+          "gameObjectId": 357,
+          "kind": 233,
+          "requiredModeMask": 589824,
+          "requiredModes": [
+            16,
+            19
+          ],
+          "enabled": true,
+          "activeInHierarchy": true,
+          "childGoIds": [
+            365,
+            378,
+            370
+          ],
+          "references": [
+            {
+              "field": "gameObject99",
+              "kind": 1,
+              "id": 365,
+              "fileId": 1055,
+              "type": "GameObject",
+              "guid": ""
+            },
+            {
+              "field": "transform84",
+              "kind": 2,
+              "id": 371,
+              "fileId": 2337,
+              "type": "Transform",
+              "guid": ""
+            },
+            {
+              "field": "transform85",
+              "kind": 2,
+              "id": 372,
+              "fileId": 1639,
+              "type": "Transform",
+              "guid": ""
+            },
+            {
+              "field": "monoBehaviour209_1",
+              "kind": 2,
+              "id": 20,
+              "fileId": 4172,
+              "type": "MonoBehaviour209",
+              "guid": ""
+            },
+            {
+              "field": "particleSystem1",
+              "kind": 2,
+              "id": 0,
+              "fileId": 3202,
+              "type": "ParticleSystem",
+              "guid": ""
+            },
+            {
+              "field": "monoBehaviour383_4",
+              "kind": 0,
+              "id": 0,
+              "fileId": 0,
+              "type": "",
+              "guid": ""
+            },
+            {
+              "field": "transform86",
+              "kind": 2,
+              "id": 375,
+              "fileId": 1874,
+              "type": "Transform",
+              "guid": ""
+            },
+            {
+              "field": "gameObject100",
+              "kind": 1,
+              "id": 378,
+              "fileId": 929,
+              "type": "GameObject",
+              "guid": ""
+            },
+            {
+              "field": "gameObject101",
+              "kind": 1,
+              "id": 370,
+              "fileId": 778,
+              "type": "GameObject",
+              "guid": ""
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "scriptId": 27,
+          "gameObjectId": 381,
+          "kind": 56,
+          "requiredModeMask": 4194304,
+          "requiredModes": [
+            22
+          ],
+          "enabled": true,
+          "activeInHierarchy": true,
+          "childGoIds": [
+            382,
+            388
+          ],
+          "references": [
+            {
+              "field": "gameObject32",
+              "kind": 1,
+              "id": 382,
+              "fileId": 533,
+              "type": "GameObject",
+              "guid": ""
+            },
+            {
+              "field": "gameObject33",
+              "kind": 1,
+              "id": 388,
+              "fileId": 673,
+              "type": "GameObject",
+              "guid": ""
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "scriptId": 28,
+          "gameObjectId": 389,
+          "kind": 56,
+          "requiredModeMask": 4194304,
+          "requiredModes": [
+            22
+          ],
+          "enabled": true,
+          "activeInHierarchy": false,
+          "childGoIds": [],
+          "references": [
+            {
+              "field": "gameObject32",
+              "kind": 0,
+              "id": 0,
+              "fileId": 0,
+              "type": "",
+              "guid": ""
+            },
+            {
+              "field": "gameObject33",
+              "kind": 0,
+              "id": 0,
+              "fileId": 0,
+              "type": "",
+              "guid": ""
+            }
+          ]
+        }
+      ],
+      "flags": [
+        "InactiveModeObject",
+        "ModeObjectMissingForMode"
+      ],
+      "warnings": [
+        "InactiveModeObject: Mode Object #5 (56) на 'Others/Cube' неактивен (enabled=True, activeInHierarchy=False)",
+        "ModeObjectMissingForMode: у карты в режимах есть 12 (MonoBehaviour177 (Only)), но соответствующей Mode Object-обёртки нет"
+      ]
+    },
+    {
+      "id": "factory",
+      "name": "Factory",
+      "scene": "Assets/Levels/Maps/Others/Factory/Factory.unity",
+      "file": "factory.bsmap",
+      "sizeBytes": 27516,
+      "fileSha256": "04c577302a4d01b86efa873a9fce81f35275f0e5833fa79b282418ac316bad05",
+      "sceneSha256": "6809bfb98417ca64aa2e139c1fb27345c48e0f674b763b456a6d3f8abdcc97db",
+      "payloadSha256": "9528f4ba924a8d1b0769371f9b1868161b4e8e4f740af15fe75ba3acf8d2248e",
+      "modes": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        12
+      ],
+      "counts": {
+        "gameObjects": 209,
+        "boxColliders": 100,
+        "boxSolid": 89,
+        "boxTrigger": 11,
+        "meshColliders": 14,
+        "meshSolid": 14,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 1583,
+        "vertices": 2616,
+        "uniqueMeshes": 14,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 1,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 1,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 77,
+        "unityEventCalls": 10
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [
+        {
+          "id": 1,
+          "scriptId": 2,
+          "gameObjectId": 8,
+          "kind": 233,
+          "requiredModeMask": 589824,
+          "requiredModes": [
+            16,
+            19
+          ],
+          "enabled": true,
+          "activeInHierarchy": true,
+          "childGoIds": [
+            16,
+            29,
+            21
+          ],
+          "references": [
+            {
+              "field": "gameObject99",
+              "kind": 1,
+              "id": 16,
+              "fileId": 131,
+              "type": "GameObject",
+              "guid": ""
+            },
+            {
+              "field": "transform84",
+              "kind": 2,
+              "id": 22,
+              "fileId": 1021,
+              "type": "Transform",
+              "guid": ""
+            },
+            {
+              "field": "transform85",
+              "kind": 2,
+              "id": 23,
+              "fileId": 1762,
+              "type": "Transform",
+              "guid": ""
+            },
+            {
+              "field": "monoBehaviour209_1",
+              "kind": 2,
+              "id": 4,
+              "fileId": 2402,
+              "type": "MonoBehaviour209",
+              "guid": ""
+            },
+            {
+              "field": "particleSystem1",
+              "kind": 2,
+              "id": 0,
+              "fileId": 2163,
+              "type": "ParticleSystem",
+              "guid": ""
+            },
+            {
+              "field": "monoBehaviour383_4",
+              "kind": 0,
+              "id": 0,
+              "fileId": 0,
+              "type": "",
+              "guid": ""
+            },
+            {
+              "field": "transform86",
+              "kind": 2,
+              "id": 26,
+              "fileId": 941,
+              "type": "Transform",
+              "guid": ""
+            },
+            {
+              "field": "gameObject100",
+              "kind": 1,
+              "id": 29,
+              "fileId": 633,
+              "type": "GameObject",
+              "guid": ""
+            },
+            {
+              "field": "gameObject101",
+              "kind": 1,
+              "id": 21,
+              "fileId": 233,
+              "type": "GameObject",
+              "guid": ""
+            }
+          ]
+        }
+      ],
+      "flags": [
+        "ModeObjectMissingForMode",
+        "ModeObjectModeNotInMapModes"
+      ],
+      "warnings": [
+        "ModeObjectMissingForMode: у карты в режимах есть 12 (MonoBehaviour177 (Only)), но соответствующей Mode Object-обёртки нет",
+        "ModeObjectModeNotInMapModes: Mode Object #1 (233) требует режим(ы) 0x90000, а карта по SceneManager играется в 0x1117"
+      ]
+    },
+    {
+      "id": "gravity",
+      "name": "Gravity",
+      "scene": "Assets/Levels/Maps/Others/Gravity/Gravity.unity",
+      "file": "gravity.bsmap",
+      "sizeBytes": 10357,
+      "fileSha256": "f08c75025731b53e48f0f2545499d483e5fb961e17f4df981fefd673e1d8c6fe",
+      "sceneSha256": "6bf6dc162d05f3e4a508bb247f1d8522282ffb47b1be9ec994e680ce3bd00eee",
+      "payloadSha256": "0c5250faf3c15a61bb0523ed2d9bc7f6ab54576540145d758870f671b7af1d5e",
+      "modes": [
+        0,
+        3,
+        4,
+        8,
+        12
+      ],
+      "counts": {
+        "gameObjects": 129,
+        "boxColliders": 73,
+        "boxSolid": 71,
+        "boxTrigger": 2,
+        "meshColliders": 1,
+        "meshSolid": 1,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 28,
+        "vertices": 54,
+        "uniqueMeshes": 1,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 65,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [
+        "ModeObjectMissingForMode"
+      ],
+      "warnings": [
+        "ModeObjectMissingForMode: у карты в режимах есть 12 (MonoBehaviour177 (Only)), но соответствующей Mode Object-обёртки нет"
+      ]
+    },
+    {
+      "id": "india",
+      "name": "India",
+      "scene": "Assets/Levels/Maps/Others/India/India.unity",
+      "file": "india.bsmap",
+      "sizeBytes": 10092,
+      "fileSha256": "89a3d008ce9a173f2bf1e832924412d2f66ff9ed5db890c7d2fd942f0ff50eed",
+      "sceneSha256": "4e60080b51088bd450881b05a38f4575fe24595eb1bc0ce1c53f286b277249bb",
+      "payloadSha256": "ccd7c761e2976730f0742b8663da79b9e253464fdca5caeef2179588dd06edb4",
+      "modes": [
+        2,
+        3
+      ],
+      "counts": {
+        "gameObjects": 84,
+        "boxColliders": 18,
+        "boxSolid": 16,
+        "boxTrigger": 2,
+        "meshColliders": 7,
+        "meshSolid": 7,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 344,
+        "vertices": 616,
+        "uniqueMeshes": 7,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 63,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "lenstown",
+      "name": "Lenstown",
+      "scene": "Assets/Levels/Maps/Others/Lenstown/Lenstown.unity",
+      "file": "lenstown.bsmap",
+      "sizeBytes": 11286,
+      "fileSha256": "133f1f1e3c6085287e3baa103bb5d9df37724f7daa95c9d683c76347e05249cf",
+      "sceneSha256": "0b7f63be6041c46483398317f0e26601c63157d89905d0244135bafdf1dd04fa",
+      "payloadSha256": "5a14ea3fc3ae25ad122353db06f9ec0a1701a1e2a0fc15e1dd81e766647cf220",
+      "modes": [
+        0,
+        4,
+        8
+      ],
+      "counts": {
+        "gameObjects": 85,
+        "boxColliders": 26,
+        "boxSolid": 24,
+        "boxTrigger": 2,
+        "meshColliders": 7,
+        "meshSolid": 7,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 507,
+        "vertices": 929,
+        "uniqueMeshes": 7,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 63,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "mirage",
+      "name": "Mirage",
+      "scene": "Assets/Levels/Maps/Others/Mirage/Mirage.unity",
+      "file": "mirage.bsmap",
+      "sizeBytes": 91515,
+      "fileSha256": "8917e9b88db1543ce0cddb8debe673544db735553d4d4c37e40333f04078a364",
+      "sceneSha256": "89b5017e560e166b8748e19f7727615d3db7a45f04df8683c58c24fc9d74657d",
+      "payloadSha256": "12a9918299f87e024382d3d97c3923a2b05d6494aad347b91ff9a001362cf63c",
+      "modes": [
+        0,
+        1,
+        4,
+        8,
+        9,
+        12,
+        14,
+        16,
+        19,
+        22
+      ],
+      "counts": {
+        "gameObjects": 490,
+        "boxColliders": 299,
+        "boxSolid": 290,
+        "boxTrigger": 9,
+        "meshColliders": 26,
+        "meshSolid": 26,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 7404,
+        "vertices": 14218,
+        "uniqueMeshes": 26,
+        "rigidbodies": 1,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 2,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 1,
+          "056": 1,
+          "355": 0
+        },
+        "monoBehaviours": 77,
+        "unityEventCalls": 10
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [
+        {
+          "id": 1,
+          "scriptId": 53,
+          "gameObjectId": 107,
+          "kind": 56,
+          "requiredModeMask": 4194304,
+          "requiredModes": [
+            22
+          ],
+          "enabled": true,
+          "activeInHierarchy": true,
+          "childGoIds": [
+            108,
+            114
+          ],
+          "references": [
+            {
+              "field": "gameObject32",
+              "kind": 1,
+              "id": 108,
+              "fileId": 349,
+              "type": "GameObject",
+              "guid": ""
+            },
+            {
+              "field": "gameObject33",
+              "kind": 1,
+              "id": 114,
+              "fileId": 1096,
+              "type": "GameObject",
+              "guid": ""
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "scriptId": 54,
+          "gameObjectId": 115,
+          "kind": 233,
+          "requiredModeMask": 589824,
+          "requiredModes": [
+            16,
+            19
+          ],
+          "enabled": true,
+          "activeInHierarchy": true,
+          "childGoIds": [
+            123,
+            136,
+            128
+          ],
+          "references": [
+            {
+              "field": "gameObject99",
+              "kind": 1,
+              "id": 123,
+              "fileId": 373,
+              "type": "GameObject",
+              "guid": ""
+            },
+            {
+              "field": "transform84",
+              "kind": 2,
+              "id": 129,
+              "fileId": 1732,
+              "type": "Transform",
+              "guid": ""
+            },
+            {
+              "field": "transform85",
+              "kind": 2,
+              "id": 130,
+              "fileId": 1455,
+              "type": "Transform",
+              "guid": ""
+            },
+            {
+              "field": "monoBehaviour209_1",
+              "kind": 2,
+              "id": 56,
+              "fileId": 3472,
+              "type": "MonoBehaviour209",
+              "guid": ""
+            },
+            {
+              "field": "particleSystem1",
+              "kind": 2,
+              "id": 0,
+              "fileId": 3096,
+              "type": "ParticleSystem",
+              "guid": ""
+            },
+            {
+              "field": "monoBehaviour383_4",
+              "kind": 0,
+              "id": 0,
+              "fileId": 0,
+              "type": "",
+              "guid": ""
+            },
+            {
+              "field": "transform86",
+              "kind": 2,
+              "id": 133,
+              "fileId": 1795,
+              "type": "Transform",
+              "guid": ""
+            },
+            {
+              "field": "gameObject100",
+              "kind": 1,
+              "id": 136,
+              "fileId": 967,
+              "type": "GameObject",
+              "guid": ""
+            },
+            {
+              "field": "gameObject101",
+              "kind": 1,
+              "id": 128,
+              "fileId": 593,
+              "type": "GameObject",
+              "guid": ""
+            }
+          ]
+        }
+      ],
+      "flags": [
+        "ModeObjectMissingForMode"
+      ],
+      "warnings": [
+        "ModeObjectMissingForMode: у карты в режимах есть 12 (MonoBehaviour177 (Only)), но соответствующей Mode Object-обёртки нет"
+      ]
+    },
+    {
+      "id": "nauts",
+      "name": "Nauts",
+      "scene": "Assets/Levels/Maps/Others/Nauts/Nauts.unity",
+      "file": "nauts.bsmap",
+      "sizeBytes": 32511,
+      "fileSha256": "ec7731f8d2f368017d717178d83b313f6596ed883761b1fa1538010d8c20a909",
+      "sceneSha256": "1ea05caf099ed3791b060db0355fe378f717789aa6956c5d3caab141a3fe7064",
+      "payloadSha256": "c1f5341a73f185c7e91fecc1c1e447f0ff28c3600adff0a4f88e4d3f0caba49f",
+      "modes": [
+        0,
+        1,
+        4,
+        7,
+        8,
+        9,
+        12,
+        14,
+        16,
+        19,
+        21
+      ],
+      "counts": {
+        "gameObjects": 256,
+        "boxColliders": 119,
+        "boxSolid": 108,
+        "boxTrigger": 11,
+        "meshColliders": 24,
+        "meshSolid": 24,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 1654,
+        "vertices": 3170,
+        "uniqueMeshes": 24,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 3,
+        "modeObjectsByKind": {
+          "177": 1,
+          "233": 1,
+          "056": 0,
+          "355": 1
+        },
+        "monoBehaviours": 80,
+        "unityEventCalls": 11
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [
+        {
+          "id": 1,
+          "scriptId": 54,
+          "gameObjectId": 173,
+          "kind": 233,
+          "requiredModeMask": 589824,
+          "requiredModes": [
+            16,
+            19
+          ],
+          "enabled": true,
+          "activeInHierarchy": true,
+          "childGoIds": [
+            181,
+            194,
+            186
+          ],
+          "references": [
+            {
+              "field": "gameObject99",
+              "kind": 1,
+              "id": 181,
+              "fileId": 953,
+              "type": "GameObject",
+              "guid": ""
+            },
+            {
+              "field": "transform84",
+              "kind": 2,
+              "id": 187,
+              "fileId": 1170,
+              "type": "Transform",
+              "guid": ""
+            },
+            {
+              "field": "transform85",
+              "kind": 2,
+              "id": 188,
+              "fileId": 1585,
+              "type": "Transform",
+              "guid": ""
+            },
+            {
+              "field": "monoBehaviour209_1",
+              "kind": 2,
+              "id": 56,
+              "fileId": 3467,
+              "type": "MonoBehaviour209",
+              "guid": ""
+            },
+            {
+              "field": "particleSystem1",
+              "kind": 2,
+              "id": 0,
+              "fileId": 2422,
+              "type": "ParticleSystem",
+              "guid": ""
+            },
+            {
+              "field": "monoBehaviour383_4",
+              "kind": 0,
+              "id": 0,
+              "fileId": 0,
+              "type": "",
+              "guid": ""
+            },
+            {
+              "field": "transform86",
+              "kind": 2,
+              "id": 191,
+              "fileId": 1608,
+              "type": "Transform",
+              "guid": ""
+            },
+            {
+              "field": "gameObject100",
+              "kind": 1,
+              "id": 194,
+              "fileId": 297,
+              "type": "GameObject",
+              "guid": ""
+            },
+            {
+              "field": "gameObject101",
+              "kind": 1,
+              "id": 186,
+              "fileId": 211,
+              "type": "GameObject",
+              "guid": ""
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "scriptId": 63,
+          "gameObjectId": 197,
+          "kind": 355,
+          "requiredModeMask": 2097152,
+          "requiredModes": [
+            21
+          ],
+          "enabled": true,
+          "activeInHierarchy": true,
+          "childGoIds": [
+            198
+          ],
+          "references": [
+            {
+              "field": "gameObject136",
+              "kind": 1,
+              "id": 198,
+              "fileId": 807,
+              "type": "GameObject",
+              "guid": ""
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "scriptId": 66,
+          "gameObjectId": 200,
+          "kind": 177,
+          "requiredModeMask": 128,
+          "requiredModes": [
+            7
+          ],
+          "enabled": true,
+          "activeInHierarchy": true,
+          "childGoIds": [
+            201,
+            202,
+            203,
+            204,
+            205,
+            206,
+            207,
+            208,
+            209,
+            210,
+            211,
+            212,
+            213,
+            214,
+            215,
+            216,
+            217,
+            218,
+            219,
+            220,
+            221,
+            222,
+            223,
+            224,
+            225,
+            226,
+            227,
+            228,
+            229,
+            230,
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239,
+            240,
+            241
+          ],
+          "references": []
+        }
+      ],
+      "flags": [
+        "ModeObjectMissingForMode"
+      ],
+      "warnings": [
+        "ModeObjectMissingForMode: у карты в режимах есть 12 (MonoBehaviour177 (Only)), но соответствующей Mode Object-обёртки нет"
+      ]
+    },
+    {
+      "id": "office",
+      "name": "Office",
+      "scene": "Assets/Levels/Maps/Others/Office/Office.unity",
+      "file": "office.bsmap",
+      "sizeBytes": 88883,
+      "fileSha256": "4aa0b7d2eee7d26b26df7037dd07284f8297111ca94fd8df35f703cdc093a83a",
+      "sceneSha256": "60aaa91dfa18833e9323be89d8814c1ea7ddeee7ea53550fe7430584da197db9",
+      "payloadSha256": "9de6e26535b42cd68640bec926fadc8c6dadeb3d3412f3f1fae2f51e381344db",
+      "modes": [
+        0,
+        1,
+        4,
+        8,
+        9,
+        12,
+        14,
+        16,
+        19,
+        21
+      ],
+      "counts": {
+        "gameObjects": 830,
+        "boxColliders": 589,
+        "boxSolid": 581,
+        "boxTrigger": 8,
+        "meshColliders": 23,
+        "meshSolid": 23,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 5691,
+        "vertices": 9644,
+        "uniqueMeshes": 23,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 1,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 1,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 74,
+        "unityEventCalls": 10
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [
+        {
+          "id": 1,
+          "scriptId": 2,
+          "gameObjectId": 126,
+          "kind": 233,
+          "requiredModeMask": 589824,
+          "requiredModes": [
+            16,
+            19
+          ],
+          "enabled": true,
+          "activeInHierarchy": true,
+          "childGoIds": [
+            134,
+            147,
+            139
+          ],
+          "references": [
+            {
+              "field": "gameObject99",
+              "kind": 1,
+              "id": 134,
+              "fileId": 1107,
+              "type": "GameObject",
+              "guid": ""
+            },
+            {
+              "field": "transform84",
+              "kind": 2,
+              "id": 140,
+              "fileId": 2669,
+              "type": "Transform",
+              "guid": ""
+            },
+            {
+              "field": "transform85",
+              "kind": 2,
+              "id": 141,
+              "fileId": 1855,
+              "type": "Transform",
+              "guid": ""
+            },
+            {
+              "field": "monoBehaviour209_1",
+              "kind": 2,
+              "id": 4,
+              "fileId": 4894,
+              "type": "MonoBehaviour209",
+              "guid": ""
+            },
+            {
+              "field": "particleSystem1",
+              "kind": 2,
+              "id": 0,
+              "fileId": 4122,
+              "type": "ParticleSystem",
+              "guid": ""
+            },
+            {
+              "field": "monoBehaviour383_4",
+              "kind": 0,
+              "id": 0,
+              "fileId": 0,
+              "type": "",
+              "guid": ""
+            },
+            {
+              "field": "transform86",
+              "kind": 2,
+              "id": 144,
+              "fileId": 2069,
+              "type": "Transform",
+              "guid": ""
+            },
+            {
+              "field": "gameObject100",
+              "kind": 1,
+              "id": 147,
+              "fileId": 1318,
+              "type": "GameObject",
+              "guid": ""
+            },
+            {
+              "field": "gameObject101",
+              "kind": 1,
+              "id": 139,
+              "fileId": 173,
+              "type": "GameObject",
+              "guid": ""
+            }
+          ]
+        }
+      ],
+      "flags": [
+        "ModeObjectMissingForMode"
+      ],
+      "warnings": [
+        "ModeObjectMissingForMode: у карты в режимах есть 12 (MonoBehaviour177 (Only)), но соответствующей Mode Object-обёртки нет; у карты в режимах есть 21 (MonoBehaviour355 (Murder)), но соответствующей Mode Object-обёртки нет"
+      ]
+    },
+    {
+      "id": "pool",
+      "name": "Pool",
+      "scene": "Assets/Levels/Maps/Others/Pool/Pool.unity",
+      "file": "pool.bsmap",
+      "sizeBytes": 20069,
+      "fileSha256": "1cbcdbd17c40a7610495844e836ea3d7fb55f065a2099918a70106447e7c275a",
+      "sceneSha256": "5f23e3bddd7ccfca0ba24f57562cf680e8cb8e0efe6d8d0bb1ff52da9718ca98",
+      "payloadSha256": "a834f466fcc90284ff8049539b9ab03879e367689a7b2ea13d474d93555797c7",
+      "modes": [
+        0,
+        1,
+        4,
+        8,
+        12
+      ],
+      "counts": {
+        "gameObjects": 150,
+        "boxColliders": 42,
+        "boxSolid": 38,
+        "boxTrigger": 4,
+        "meshColliders": 8,
+        "meshSolid": 8,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 1173,
+        "vertices": 2201,
+        "uniqueMeshes": 8,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 68,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [
+        "ModeObjectMissingForMode"
+      ],
+      "warnings": [
+        "ModeObjectMissingForMode: у карты в режимах есть 12 (MonoBehaviour177 (Only)), но соответствующей Mode Object-обёртки нет"
+      ]
+    },
+    {
+      "id": "range",
+      "name": "Range",
+      "scene": "Assets/Levels/Maps/Others/Range/Range.unity",
+      "file": "range.bsmap",
+      "sizeBytes": 26988,
+      "fileSha256": "a1b133931321aff6dc9f278dc875f026b216c08dfbba914d09a9c5ce1c693867",
+      "sceneSha256": "0955108c587ffb2bfb30b1a5a1d362ddc96155df52c0134260cfb59a4a0985e9",
+      "payloadSha256": "385a4d224751eae7214d1d7ed4ad142579ad35b2b38f0d372bcd322f1651fff8",
+      "modes": [
+        0,
+        2,
+        3,
+        4,
+        8,
+        12
+      ],
+      "counts": {
+        "gameObjects": 163,
+        "boxColliders": 72,
+        "boxSolid": 68,
+        "boxTrigger": 4,
+        "meshColliders": 4,
+        "meshSolid": 4,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 1932,
+        "vertices": 3270,
+        "uniqueMeshes": 4,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 67,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [
+        "ModeObjectMissingForMode"
+      ],
+      "warnings": [
+        "ModeObjectMissingForMode: у карты в режимах есть 12 (MonoBehaviour177 (Only)), но соответствующей Mode Object-обёртки нет"
+      ]
+    },
+    {
+      "id": "rast",
+      "name": "Rast",
+      "scene": "Assets/Levels/Maps/Others/Rast/Rast.unity",
+      "file": "rast.bsmap",
+      "sizeBytes": 15019,
+      "fileSha256": "782a371d69de3e96e0be379fc4a62af3b831293c60b440cc83459b429eed2fe6",
+      "sceneSha256": "5025bbc0871d5c89bc896b1f9d2dce55aa52f1cbd4b7fecb715aa858f702ce42",
+      "payloadSha256": "b957d35d8e56cf3034f54a045e719b3df418ef1c95581a2b8531c1dd6b7743b7",
+      "modes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        8,
+        12
+      ],
+      "counts": {
+        "gameObjects": 90,
+        "boxColliders": 26,
+        "boxSolid": 24,
+        "boxTrigger": 2,
+        "meshColliders": 7,
+        "meshSolid": 7,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 764,
+        "vertices": 1332,
+        "uniqueMeshes": 7,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 65,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [
+        "ModeObjectMissingForMode"
+      ],
+      "warnings": [
+        "ModeObjectMissingForMode: у карты в режимах есть 12 (MonoBehaviour177 (Only)), но соответствующей Mode Object-обёртки нет"
+      ]
+    },
+    {
+      "id": "sector",
+      "name": "Sector",
+      "scene": "Assets/Levels/Maps/Others/Sector/Sector.unity",
+      "file": "sector.bsmap",
+      "sizeBytes": 62670,
+      "fileSha256": "eaaaa3756ac7f48f10b32016293ccb85d51f8d8528d063df477901339548de31",
+      "sceneSha256": "f757fbc13505387d765675ffc18e8db974cea003d41d38b5871d595410fde615",
+      "payloadSha256": "9779d7a155a8493b0e0309389fcb5bc4f8d6798b8e0a4e115fb2abc01f6ea86a",
+      "modes": [
+        0,
+        1,
+        3,
+        4,
+        7,
+        8,
+        9,
+        12
+      ],
+      "counts": {
+        "gameObjects": 354,
+        "boxColliders": 215,
+        "boxSolid": 171,
+        "boxTrigger": 44,
+        "meshColliders": 19,
+        "meshSolid": 19,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 4596,
+        "vertices": 8974,
+        "uniqueMeshes": 19,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 1,
+        "modeObjectsByKind": {
+          "177": 1,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 147,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [
+        {
+          "id": 1,
+          "scriptId": 52,
+          "gameObjectId": 51,
+          "kind": 177,
+          "requiredModeMask": 128,
+          "requiredModes": [
+            7
+          ],
+          "enabled": true,
+          "activeInHierarchy": true,
+          "childGoIds": [
+            113,
+            115,
+            117,
+            119,
+            120,
+            121,
+            122,
+            124,
+            126,
+            128,
+            129,
+            131,
+            172,
+            174,
+            133,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            147,
+            149,
+            151,
+            153,
+            154,
+            155,
+            156,
+            157,
+            158,
+            159,
+            160,
+            161,
+            162,
+            164,
+            166,
+            167,
+            169,
+            171,
+            53,
+            57,
+            61,
+            65,
+            69,
+            73,
+            77,
+            81,
+            85,
+            89,
+            93,
+            97,
+            101,
+            105,
+            109
+          ],
+          "references": []
+        }
+      ],
+      "flags": [
+        "ModeObjectMissingForMode"
+      ],
+      "warnings": [
+        "ModeObjectMissingForMode: у карты в режимах есть 12 (MonoBehaviour177 (Only)), но соответствующей Mode Object-обёртки нет"
+      ]
+    },
+    {
+      "id": "skyline",
+      "name": "Skyline",
+      "scene": "Assets/Levels/Maps/Others/Skyline/Skyline.unity",
+      "file": "skyline.bsmap",
+      "sizeBytes": 29134,
+      "fileSha256": "bcaf0ab85db33707077458aa6d5eceaf926c248f63edbe17c7eb8edaa152c581",
+      "sceneSha256": "6dae692b84f6815cd69424b4d83e2e2c9f6ce209176dcc43278c7c96a3e52548",
+      "payloadSha256": "e9e26c3f392323d9b694ac928037667ba55aa3748a4654ab8766d6626f755551",
+      "modes": [
+        0,
+        1,
+        4,
+        8,
+        9,
+        14,
+        16,
+        19,
+        21
+      ],
+      "counts": {
+        "gameObjects": 248,
+        "boxColliders": 109,
+        "boxSolid": 92,
+        "boxTrigger": 17,
+        "meshColliders": 17,
+        "meshSolid": 17,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 1662,
+        "vertices": 3047,
+        "uniqueMeshes": 17,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 2,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 1,
+          "056": 0,
+          "355": 1
+        },
+        "monoBehaviours": 85,
+        "unityEventCalls": 11
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [
+        {
+          "id": 1,
+          "scriptId": 8,
+          "gameObjectId": 153,
+          "kind": 355,
+          "requiredModeMask": 2097152,
+          "requiredModes": [
+            21
+          ],
+          "enabled": true,
+          "activeInHierarchy": true,
+          "childGoIds": [
+            154
+          ],
+          "references": [
+            {
+              "field": "gameObject136",
+              "kind": 1,
+              "id": 154,
+              "fileId": 245,
+              "type": "GameObject",
+              "guid": ""
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "scriptId": 12,
+          "gameObjectId": 158,
+          "kind": 233,
+          "requiredModeMask": 589824,
+          "requiredModes": [
+            16,
+            19
+          ],
+          "enabled": true,
+          "activeInHierarchy": true,
+          "childGoIds": [
+            166,
+            179,
+            171
+          ],
+          "references": [
+            {
+              "field": "gameObject99",
+              "kind": 1,
+              "id": 166,
+              "fileId": 741,
+              "type": "GameObject",
+              "guid": ""
+            },
+            {
+              "field": "transform84",
+              "kind": 2,
+              "id": 172,
+              "fileId": 1039,
+              "type": "Transform",
+              "guid": ""
+            },
+            {
+              "field": "transform85",
+              "kind": 2,
+              "id": 173,
+              "fileId": 1232,
+              "type": "Transform",
+              "guid": ""
+            },
+            {
+              "field": "monoBehaviour209_1",
+              "kind": 2,
+              "id": 14,
+              "fileId": 3100,
+              "type": "MonoBehaviour209",
+              "guid": ""
+            },
+            {
+              "field": "particleSystem1",
+              "kind": 2,
+              "id": 0,
+              "fileId": 2288,
+              "type": "ParticleSystem",
+              "guid": ""
+            },
+            {
+              "field": "monoBehaviour383_4",
+              "kind": 0,
+              "id": 0,
+              "fileId": 0,
+              "type": "",
+              "guid": ""
+            },
+            {
+              "field": "transform86",
+              "kind": 2,
+              "id": 176,
+              "fileId": 1305,
+              "type": "Transform",
+              "guid": ""
+            },
+            {
+              "field": "gameObject100",
+              "kind": 1,
+              "id": 179,
+              "fileId": 393,
+              "type": "GameObject",
+              "guid": ""
+            },
+            {
+              "field": "gameObject101",
+              "kind": 1,
+              "id": 171,
+              "fileId": 683,
+              "type": "GameObject",
+              "guid": ""
+            }
+          ]
+        }
+      ],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "snow",
+      "name": "Snow",
+      "scene": "Assets/Levels/Maps/Others/Snow/Snow.unity",
+      "file": "snow.bsmap",
+      "sizeBytes": 11521,
+      "fileSha256": "5a3729bf6d4bb684da4556d272a698036624f5c74a6880959ddfdf94adb3dbc6",
+      "sceneSha256": "a219b826ebfc083afc6381b132fd2b80d666fedfc55dc29912695b851587baeb",
+      "payloadSha256": "675998b68626d2bfbd0275d6bac252b42c591992f869f62729036fe102ba5ce3",
+      "modes": [
+        2,
+        3
+      ],
+      "counts": {
+        "gameObjects": 58,
+        "boxColliders": 2,
+        "boxSolid": 0,
+        "boxTrigger": 2,
+        "meshColliders": 3,
+        "meshSolid": 3,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 682,
+        "vertices": 1244,
+        "uniqueMeshes": 3,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 63,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "storage",
+      "name": "Storage",
+      "scene": "Assets/Levels/Maps/Others/Storage/Storage.unity",
+      "file": "storage.bsmap",
+      "sizeBytes": 13332,
+      "fileSha256": "6717459f187399fcd491a1e0c8c94c945230874b8e80c8fd4b1dbe5c68829fc9",
+      "sceneSha256": "b8efd9646fad417922cb3318aa149dce2ceb02a8746b1813d2b864d808de866b",
+      "payloadSha256": "4d335eb550d29b4dc9682680ab7123b21d47151adbe59938e99a873f3c84dbf1",
+      "modes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        8,
+        12
+      ],
+      "counts": {
+        "gameObjects": 146,
+        "boxColliders": 56,
+        "boxSolid": 52,
+        "boxTrigger": 4,
+        "meshColliders": 5,
+        "meshSolid": 5,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 340,
+        "vertices": 620,
+        "uniqueMeshes": 5,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 66,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [
+        "ModeObjectMissingForMode"
+      ],
+      "warnings": [
+        "ModeObjectMissingForMode: у карты в режимах есть 12 (MonoBehaviour177 (Only)), но соответствующей Mode Object-обёртки нет"
+      ]
+    },
+    {
+      "id": "tecaza",
+      "name": "Tecaza",
+      "scene": "Assets/Levels/Maps/Others/Tecaza/Tecaza.unity",
+      "file": "tecaza.bsmap",
+      "sizeBytes": 68034,
+      "fileSha256": "15bbe1a417df8d031191b9f71746c5040a7b2b0119d864003e99281e2f1bba3e",
+      "sceneSha256": "cbd2e94dfdc7853831d3ad51c07e45d8bef10a5cb1534a957df74196e5fb8a95",
+      "payloadSha256": "b6a4c2d850ea0d132dfe86f6a5120f784f0bdcb1d576648ec9d2d528aa5d5375",
+      "modes": [
+        0,
+        1,
+        4,
+        8,
+        9,
+        12,
+        14,
+        16,
+        19,
+        21,
+        22
+      ],
+      "counts": {
+        "gameObjects": 332,
+        "boxColliders": 225,
+        "boxSolid": 218,
+        "boxTrigger": 7,
+        "meshColliders": 8,
+        "meshSolid": 8,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 5370,
+        "vertices": 8793,
+        "uniqueMeshes": 8,
+        "rigidbodies": 1,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 3,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 1,
+          "056": 1,
+          "355": 1
+        },
+        "monoBehaviours": 77,
+        "unityEventCalls": 11
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [
+        {
+          "id": 1,
+          "scriptId": 1,
+          "gameObjectId": 3,
+          "kind": 233,
+          "requiredModeMask": 589824,
+          "requiredModes": [
+            16,
+            19
+          ],
+          "enabled": true,
+          "activeInHierarchy": true,
+          "childGoIds": [
+            11,
+            24,
+            16
+          ],
+          "references": [
+            {
+              "field": "gameObject99",
+              "kind": 1,
+              "id": 11,
+              "fileId": 344,
+              "type": "GameObject",
+              "guid": ""
+            },
+            {
+              "field": "transform84",
+              "kind": 2,
+              "id": 17,
+              "fileId": 1147,
+              "type": "Transform",
+              "guid": ""
+            },
+            {
+              "field": "transform85",
+              "kind": 2,
+              "id": 18,
+              "fileId": 1943,
+              "type": "Transform",
+              "guid": ""
+            },
+            {
+              "field": "monoBehaviour209_1",
+              "kind": 2,
+              "id": 3,
+              "fileId": 2997,
+              "type": "MonoBehaviour209",
+              "guid": ""
+            },
+            {
+              "field": "particleSystem1",
+              "kind": 2,
+              "id": 0,
+              "fileId": 2533,
+              "type": "ParticleSystem",
+              "guid": ""
+            },
+            {
+              "field": "monoBehaviour383_4",
+              "kind": 0,
+              "id": 0,
+              "fileId": 0,
+              "type": "",
+              "guid": ""
+            },
+            {
+              "field": "transform86",
+              "kind": 2,
+              "id": 21,
+              "fileId": 1746,
+              "type": "Transform",
+              "guid": ""
+            },
+            {
+              "field": "gameObject100",
+              "kind": 1,
+              "id": 24,
+              "fileId": 471,
+              "type": "GameObject",
+              "guid": ""
+            },
+            {
+              "field": "gameObject101",
+              "kind": 1,
+              "id": 16,
+              "fileId": 516,
+              "type": "GameObject",
+              "guid": ""
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "scriptId": 10,
+          "gameObjectId": 27,
+          "kind": 56,
+          "requiredModeMask": 4194304,
+          "requiredModes": [
+            22
+          ],
+          "enabled": true,
+          "activeInHierarchy": true,
+          "childGoIds": [
+            28,
+            34
+          ],
+          "references": [
+            {
+              "field": "gameObject32",
+              "kind": 1,
+              "id": 28,
+              "fileId": 752,
+              "type": "GameObject",
+              "guid": ""
+            },
+            {
+              "field": "gameObject33",
+              "kind": 1,
+              "id": 34,
+              "fileId": 952,
+              "type": "GameObject",
+              "guid": ""
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "scriptId": 11,
+          "gameObjectId": 35,
+          "kind": 355,
+          "requiredModeMask": 2097152,
+          "requiredModes": [
+            21
+          ],
+          "enabled": true,
+          "activeInHierarchy": true,
+          "childGoIds": [
+            36
+          ],
+          "references": [
+            {
+              "field": "gameObject136",
+              "kind": 1,
+              "id": 36,
+              "fileId": 350,
+              "type": "GameObject",
+              "guid": ""
+            }
+          ]
+        }
+      ],
+      "flags": [
+        "ModeObjectMissingForMode"
+      ],
+      "warnings": [
+        "ModeObjectMissingForMode: у карты в режимах есть 12 (MonoBehaviour177 (Only)), но соответствующей Mode Object-обёртки нет"
+      ]
+    },
+    {
+      "id": "turbine",
+      "name": "Turbine",
+      "scene": "Assets/Levels/Maps/Others/Turbine/Turbine.unity",
+      "file": "turbine.bsmap",
+      "sizeBytes": 86165,
+      "fileSha256": "ccd1b6a8509603dd1ca819e3d82ca460f861e5437b261335d32cbb80d714c67b",
+      "sceneSha256": "283ce3e16df5aa15caac693fdf2595ad5cdd946019c478941601d6b109491475",
+      "payloadSha256": "871757d431cce96154f8b1b057dd7f2014d56882bf1dc54f7ae9b8ccb08aa301",
+      "modes": [
+        0,
+        1,
+        4,
+        8,
+        9,
+        12,
+        14
+      ],
+      "counts": {
+        "gameObjects": 467,
+        "boxColliders": 321,
+        "boxSolid": 314,
+        "boxTrigger": 7,
+        "meshColliders": 21,
+        "meshSolid": 21,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 6808,
+        "vertices": 13262,
+        "uniqueMeshes": 21,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 68,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [
+        "ModeObjectMissingForMode"
+      ],
+      "warnings": [
+        "ModeObjectMissingForMode: у карты в режимах есть 12 (MonoBehaviour177 (Only)), но соответствующей Mode Object-обёртки нет"
+      ]
+    },
+    {
+      "id": "upload",
+      "name": "Upload",
+      "scene": "Assets/Levels/Maps/Others/Upload/Upload.unity",
+      "file": "upload.bsmap",
+      "sizeBytes": 17449,
+      "fileSha256": "e4e79c941d66986e762e88bc9fcb9f9ff5dead48204440009f7659c0f0e685f7",
+      "sceneSha256": "b67b582a4fb510cdbea77cb9f8fd59e224c0c077903f73429f4e24675b2a578b",
+      "payloadSha256": "1c4f3689530527fe33dc866d7ee3200d8565d2971ed66867fb2ace5dc214c2a3",
+      "modes": [
+        0,
+        1,
+        3,
+        4,
+        8
+      ],
+      "counts": {
+        "gameObjects": 84,
+        "boxColliders": 16,
+        "boxSolid": 8,
+        "boxTrigger": 8,
+        "meshColliders": 6,
+        "meshSolid": 6,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 1103,
+        "vertices": 2090,
+        "uniqueMeshes": 6,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 69,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "villa",
+      "name": "Villa",
+      "scene": "Assets/Levels/Maps/Others/Villa/Villa.unity",
+      "file": "villa.bsmap",
+      "sizeBytes": 40257,
+      "fileSha256": "d6a2c9ea67ea93b5152252da20afd699bb2f55f6117b647f34f69dbf70a1f7c1",
+      "sceneSha256": "efd2283e39a0d98ea04fd91864860d7c22138d59459f6d242a0c052468e2c79c",
+      "payloadSha256": "c877471e2fa3d2d27c4830f36c99e75e26b27e72fe76adf6e47bde6f9882889c",
+      "modes": [
+        0,
+        1,
+        3,
+        4,
+        8,
+        9,
+        14,
+        21
+      ],
+      "counts": {
+        "gameObjects": 315,
+        "boxColliders": 203,
+        "boxSolid": 192,
+        "boxTrigger": 11,
+        "meshColliders": 15,
+        "meshSolid": 15,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 2753,
+        "vertices": 4965,
+        "uniqueMeshes": 15,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 1,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 1
+        },
+        "monoBehaviours": 75,
+        "unityEventCalls": 1
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [
+        {
+          "id": 1,
+          "scriptId": 1,
+          "gameObjectId": 1,
+          "kind": 355,
+          "requiredModeMask": 2097152,
+          "requiredModes": [
+            21
+          ],
+          "enabled": true,
+          "activeInHierarchy": true,
+          "childGoIds": [
+            2
+          ],
+          "references": [
+            {
+              "field": "gameObject136",
+              "kind": 1,
+              "id": 2,
+              "fileId": 529,
+              "type": "GameObject",
+              "guid": ""
+            }
+          ]
+        }
+      ],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "deep",
+      "name": "Deep",
+      "scene": "Assets/Levels/Maps/Surf/Deep/Deep.unity",
+      "file": "deep.bsmap",
+      "sizeBytes": 21974,
+      "fileSha256": "5ab3e28fe99e7feef9eaeb7448aad592cf04756cefea21b7c12b91db4b876ad9",
+      "sceneSha256": "9b06e659aa16b5ed6508308e3e53792b3bcbfbd7dfe1f33cd031c83264b259e5",
+      "payloadSha256": "f0b06f69327ec9f3bce0216199da75a1d2f7e55d37673aa88a29a1fcc277d93b",
+      "modes": [
+        15
+      ],
+      "counts": {
+        "gameObjects": 91,
+        "boxColliders": 4,
+        "boxSolid": 0,
+        "boxTrigger": 4,
+        "meshColliders": 35,
+        "meshSolid": 35,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 1638,
+        "vertices": 3420,
+        "uniqueMeshes": 35,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 65,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "jet",
+      "name": "Jet",
+      "scene": "Assets/Levels/Maps/Surf/Jet/Jet.unity",
+      "file": "jet.bsmap",
+      "sizeBytes": 39760,
+      "fileSha256": "38ce94fa63746cb0ba2cabc4137e74b76385814df0ceb2bbab2b25c32fded4b4",
+      "sceneSha256": "1d94de4462d71d54dfe7b7d33b3ec57608047169d36216d08b26ff14583052f5",
+      "payloadSha256": "522924b214365967ae7a2eec670b0b119d5de3997e5de55ed00fc9d7b5f005ea",
+      "modes": [
+        15
+      ],
+      "counts": {
+        "gameObjects": 445,
+        "boxColliders": 5,
+        "boxSolid": 0,
+        "boxTrigger": 5,
+        "meshColliders": 75,
+        "meshSolid": 50,
+        "meshTrigger": 25,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 2679,
+        "vertices": 5329,
+        "uniqueMeshes": 75,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 91,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [],
+      "warnings": []
+    },
+    {
+      "id": "maintutorial",
+      "name": "MainTutorial",
+      "scene": "Assets/Levels/Maps/Tutorials/MainTutorial/MainTutorial.unity",
+      "file": "maintutorial.bsmap",
+      "sizeBytes": 9957,
+      "fileSha256": "9545eb4e5928f61f1027d93d03448dac2da2647177a5a48fca70c3db396616be",
+      "sceneSha256": "cce1afbbf4526429b36ce8d7cdf22202d239489146e223182673a606eb9abf16",
+      "payloadSha256": "b665699f1514c0b0ec2228aa96cb5a0c5411ce8c6d10a953cab3bf65d57e434c",
+      "modes": [],
+      "counts": {
+        "gameObjects": 116,
+        "boxColliders": 21,
+        "boxSolid": 9,
+        "boxTrigger": 12,
+        "meshColliders": 2,
+        "meshSolid": 2,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 62,
+        "vertices": 124,
+        "uniqueMeshes": 2,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 79,
+        "unityEventCalls": 8
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [
+        "SpawnBlueRedCoincide",
+        "SpawnZeroPosition"
+      ],
+      "warnings": [
+        "SpawnBlueRedCoincide: точки Blue #2 и Red #3 совпадают в (0; 0; 0)",
+        "SpawnZeroPosition: точка спавна #2 (роль 1) в (0,0,0); точка спавна #3 (роль 2) в (0,0,0); точка спавна #4 (роль 4) в (0,0,0); точка спавна #5 (роль 4) в (0,0,0); точка спавна #6 (роль 4) в (0,0,0); точка спавна #7 (роль 4) в (0,0,0); точка спавна #8 (роль 4) в (0,0,0); точка спавна #9 (роль 4) в (0,0,0); точка спавна #10 (роль 4) в (0,0,0); точка спавна #11 (роль 4) в (0,0,0); точка спавна #12 (роль 4) в (0,0,0); точка спавна #13 (роль 4) в (0,0,0); точка спавна #14 (роль 4) в (0,0,0)"
+      ]
+    },
+    {
+      "id": "shooting-range",
+      "name": "Shooting Range",
+      "scene": "Assets/Levels/Maps/Tutorials/ShootingRange/Shooting Range.unity",
+      "file": "shooting-range.bsmap",
+      "sizeBytes": 41546,
+      "fileSha256": "59717b59f7cf2a6fa39f2075209c0d2f77751b0120ae5eb2718396a02f9dbbc6",
+      "sceneSha256": "220507b10b0982e1f8bb8104b50d28d3d04c0ac19f45fe193d07a835871b335b",
+      "payloadSha256": "0ab6b643c52244ac961f3f2cfcde58a50bcae2e228be23f8b73198ddf63cb78c",
+      "modes": [],
+      "counts": {
+        "gameObjects": 474,
+        "boxColliders": 149,
+        "boxSolid": 50,
+        "boxTrigger": 99,
+        "meshColliders": 79,
+        "meshSolid": 79,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 2047,
+        "vertices": 3915,
+        "uniqueMeshes": 79,
+        "rigidbodies": 90,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 199,
+        "unityEventCalls": 3
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [
+        "SpawnBlueRedCoincide",
+        "SpawnZeroPosition"
+      ],
+      "warnings": [
+        "SpawnBlueRedCoincide: точки Blue #2 и Red #3 совпадают в (0; 0; 0)",
+        "SpawnZeroPosition: точка спавна #2 (роль 1) в (0,0,0); точка спавна #3 (роль 2) в (0,0,0); точка спавна #4 (роль 4) в (0,0,0); точка спавна #5 (роль 4) в (0,0,0); точка спавна #6 (роль 4) в (0,0,0); точка спавна #7 (роль 4) в (0,0,0); точка спавна #8 (роль 4) в (0,0,0); точка спавна #9 (роль 4) в (0,0,0); точка спавна #10 (роль 4) в (0,0,0); точка спавна #11 (роль 4) в (0,0,0); точка спавна #12 (роль 4) в (0,0,0); точка спавна #13 (роль 4) в (0,0,0); точка спавна #14 (роль 4) в (0,0,0)"
+      ]
+    },
+    {
+      "id": "battleforce",
+      "name": "Battleforce",
+      "scene": "Assets/Levels/Maps/Zombie/Battleforce/Battleforce.unity",
+      "file": "battleforce.bsmap",
+      "sizeBytes": 25576,
+      "fileSha256": "9e91362843df604d704117f2252691b08efd3b00b66951f720a1b272693b1406",
+      "sceneSha256": "0dcb38751e098ec66b8512783a24582356355b9a076b520adeed0857b0df6a84",
+      "payloadSha256": "484332c843ef320c4d0c90976f055d731ef835fa8c8721194eb7a5e8e2c25886",
+      "modes": [
+        7
+      ],
+      "counts": {
+        "gameObjects": 174,
+        "boxColliders": 38,
+        "boxSolid": 10,
+        "boxTrigger": 28,
+        "meshColliders": 24,
+        "meshSolid": 24,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 1687,
+        "vertices": 3240,
+        "uniqueMeshes": 24,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 103,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [
+        "ModeObjectMissingForMode",
+        "SpawnBlueRedCoincide"
+      ],
+      "warnings": [
+        "ModeObjectMissingForMode: у карты в режимах есть 7 (MonoBehaviour177 (Zombie)), но соответствующей Mode Object-обёртки нет",
+        "SpawnBlueRedCoincide: точки Blue #2 и Red #3 совпадают в (-10.5; -1.5; 20)"
+      ]
+    },
+    {
+      "id": "escape",
+      "name": "Escape",
+      "scene": "Assets/Levels/Maps/Zombie/Escape/Escape.unity",
+      "file": "escape.bsmap",
+      "sizeBytes": 17873,
+      "fileSha256": "1316569433522df0743e2eb83a61fd8e09ccad67bb2d61d2a2886f902dd35861",
+      "sceneSha256": "6368ae9beabe43bb99dc824b6b2b14f60fe71785b14bb949aa77acd35370b69d",
+      "payloadSha256": "8765de8eff3ef4b946e5eb62db17d51d502da39806311c1f8bb0c667de297bbc",
+      "modes": [
+        7
+      ],
+      "counts": {
+        "gameObjects": 196,
+        "boxColliders": 25,
+        "boxSolid": 18,
+        "boxTrigger": 7,
+        "meshColliders": 16,
+        "meshSolid": 16,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 896,
+        "vertices": 1649,
+        "uniqueMeshes": 16,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 16,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 70,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [
+        "ModeObjectMissingForMode",
+        "SpawnBlueRedCoincide",
+        "SpawnPointUnreferenced"
+      ],
+      "warnings": [
+        "ModeObjectMissingForMode: у карты в режимах есть 7 (MonoBehaviour177 (Zombie)), но соответствующей Mode Object-обёртки нет",
+        "SpawnBlueRedCoincide: точки Blue #2 и Red #3 совпадают в (-5; 11; 2.75)",
+        "SpawnPointUnreferenced: точка спавна #16 не используется SpawnManager"
+      ]
+    },
+    {
+      "id": "playground",
+      "name": "Playground",
+      "scene": "Assets/Levels/Maps/Zombie/Playground/Playground.unity",
+      "file": "playground.bsmap",
+      "sizeBytes": 37941,
+      "fileSha256": "fc1b8b5c02b387b4d357e1fa72ce5b5adddb8be1786bc9a186b9f5a9bc613fd7",
+      "sceneSha256": "65eefb01e8dfccf70ef8d6c7a40b194b7caaa26f41bea4d4d57d08232810e0bd",
+      "payloadSha256": "fdaee75ed3b22ce36708480f95fd8be7d63d861855d5f091dff461ffd6ee098a",
+      "modes": [
+        7
+      ],
+      "counts": {
+        "gameObjects": 381,
+        "boxColliders": 122,
+        "boxSolid": 67,
+        "boxTrigger": 55,
+        "meshColliders": 69,
+        "meshSolid": 69,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 2221,
+        "vertices": 3994,
+        "uniqueMeshes": 69,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 156,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [
+        "ModeObjectMissingForMode"
+      ],
+      "warnings": [
+        "ModeObjectMissingForMode: у карты в режимах есть 7 (MonoBehaviour177 (Zombie)), но соответствующей Mode Object-обёртки нет"
+      ]
+    },
+    {
+      "id": "upland",
+      "name": "Upland",
+      "scene": "Assets/Levels/Maps/Zombie/Upland/Upland.unity",
+      "file": "upland.bsmap",
+      "sizeBytes": 17175,
+      "fileSha256": "f69cfdd6bc3fed898a8a5bc3950ad2b83fd8fb316d688664353c58b17497da81",
+      "sceneSha256": "f4101aa86f59cd9cc75736704f979a7a5640ab2383ce5c3f39368dfb0613b2d8",
+      "payloadSha256": "695378b68069df1011fae22fb4ef3a2ce2ac2267e55042b95fb0260ac5b41760",
+      "modes": [
+        7
+      ],
+      "counts": {
+        "gameObjects": 173,
+        "boxColliders": 11,
+        "boxSolid": 0,
+        "boxTrigger": 11,
+        "meshColliders": 19,
+        "meshSolid": 19,
+        "meshTrigger": 0,
+        "meshConvex": 0,
+        "meshMissing": 0,
+        "triangles": 907,
+        "vertices": 1607,
+        "uniqueMeshes": 19,
+        "rigidbodies": 0,
+        "spawnManagers": 1,
+        "spawnPoints": 15,
+        "modeObjects": 0,
+        "modeObjectsByKind": {
+          "177": 0,
+          "233": 0,
+          "056": 0,
+          "355": 0
+        },
+        "monoBehaviours": 81,
+        "unityEventCalls": 0
+      },
+      "modeControllers": [
+        "MonoBehaviour004",
+        "MonoBehaviour040",
+        "MonoBehaviour061",
+        "MonoBehaviour081",
+        "MonoBehaviour113",
+        "MonoBehaviour134",
+        "MonoBehaviour137",
+        "MonoBehaviour146",
+        "MonoBehaviour167",
+        "MonoBehaviour189",
+        "MonoBehaviour222",
+        "MonoBehaviour229",
+        "MonoBehaviour260",
+        "MonoBehaviour266",
+        "MonoBehaviour272",
+        "MonoBehaviour275",
+        "MonoBehaviour300",
+        "MonoBehaviour314",
+        "MonoBehaviour324",
+        "MonoBehaviour372"
+      ],
+      "modeObjects": [],
+      "flags": [
+        "ModeObjectMissingForMode"
+      ],
+      "warnings": [
+        "ModeObjectMissingForMode: у карты в режимах есть 7 (MonoBehaviour177 (Zombie)), но соответствующей Mode Object-обёртки нет"
+      ]
+    }
+  ]
+}
