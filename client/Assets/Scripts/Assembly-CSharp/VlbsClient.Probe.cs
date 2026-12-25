@@ -12,6 +12,7 @@ public sealed partial class VlbsClient
         public bool Available;
         public int Players;
         public int MaxPlayers;
+        public int PingMs;
     }
 
     private sealed class ProbeState
@@ -22,16 +23,29 @@ public sealed partial class VlbsClient
         public Action<VlbsServerProbeResult> Callback;
         public float NextSendTime;
         public float Deadline;
+        public float LastSendTime;
         public int AttemptsSent;
     }
 
     private const int ProbeMaxAttempts = 3;
     private const float ProbeRetryInterval = 0.8f;
     private const float ProbeTimeout = 2.5f;
+    private const string FlowProbeChannel = "flow";
+    private const string ListProbeChannel = "list";
 
     private readonly Dictionary<string, ProbeState> _probes = new Dictionary<string, ProbeState>();
 
     public void Probe(string host, int port, Action<VlbsServerProbeResult> callback)
+    {
+        ProbeInternal(FlowProbeChannel, host, port, callback);
+    }
+
+    public void ProbeList(string host, int port, Action<VlbsServerProbeResult> callback)
+    {
+        ProbeInternal(ListProbeChannel, host, port, callback);
+    }
+
+    private void ProbeInternal(string channel, string host, int port, Action<VlbsServerProbeResult> callback)
     {
         IPAddress address;
         if (_net == null || _startFailed || port < 1 || port > 65535
@@ -42,7 +56,7 @@ public sealed partial class VlbsClient
             InvokeProbe(callback, new VlbsServerProbeResult());
             return;
         }
-        string key = host + ":" + port;
+        string key = channel + "|" + host + ":" + port;
         ProbeState state;
         if (!_probes.TryGetValue(key, out state))
         {
@@ -65,7 +79,9 @@ public sealed partial class VlbsClient
     private void SendProbe(ProbeState state)
     {
         state.AttemptsSent++;
-        state.NextSendTime = Time.unscaledTime + ProbeRetryInterval;
+        state.Nonce = NextNonce();
+        state.LastSendTime = Time.unscaledTime;
+        state.NextSendTime = state.LastSendTime + ProbeRetryInterval;
         VlbsDiscover discover = new VlbsDiscover { Nonce = state.Nonce };
         byte[] datagram = VlbsMessageCodec.EncodeDatagram(VlbsPacketType.Discover, discover);
         _net.SendUnconnectedMessage(datagram, state.EndPoint);
@@ -144,6 +160,7 @@ public sealed partial class VlbsClient
             result.Available = true;
             result.Players = info.Players;
             result.MaxPlayers = info.MaxPlayers;
+            result.PingMs = Mathf.Max(0, Mathf.RoundToInt((Time.unscaledTime - matched.LastSendTime) * 1000f));
         }
         InvokeProbe(matched.Callback, result);
     }

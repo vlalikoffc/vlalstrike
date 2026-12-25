@@ -176,6 +176,7 @@ public class MonoBehaviour057 : MonoBehaviour
 
 	private MonoBehaviour250 _iconView;
 	private GameObject _iconObject;
+	private VlbsServerRowView _savedView;
 
 	public VlbsServerEntry Entry { get; private set; }
 
@@ -190,16 +191,40 @@ public class MonoBehaviour057 : MonoBehaviour
 		{
 			monoBehaviour419_55.Method03820(entry != null ? entry.Host + ":" + entry.Port : string.Empty);
 		}
-		SetPlayers(playersText);
 		if (gameObject34 != null)
 		{
 			gameObject34.SetActive(false);
 		}
 		ApplyIcon(icon);
+		if (Entry != null)
+		{
+			if (_savedView == null)
+			{
+				_savedView = GetComponent<VlbsServerRowView>();
+				if (_savedView == null)
+				{
+					_savedView = gameObject.AddComponent<VlbsServerRowView>();
+				}
+			}
+			_savedView.Bind(this, Entry);
+		}
+		else if (_savedView != null)
+		{
+			_savedView.Unbind();
+		}
+		SetPlayers(playersText);
 	}
 
 	public void SetPlayers(string playersText)
 	{
+		if (Entry != null)
+		{
+			if (_savedView != null)
+			{
+				_savedView.Refresh();
+			}
+			return;
+		}
 		if (monoBehaviour419_56 != null)
 		{
 			monoBehaviour419_56.Method03820(playersText ?? string.Empty);
@@ -208,6 +233,10 @@ public class MonoBehaviour057 : MonoBehaviour
 
 	private void ClearSavedBinding()
 	{
+		if (_savedView != null)
+		{
+			_savedView.Unbind();
+		}
 		Entry = null;
 		if (_iconObject != null)
 		{
@@ -289,7 +318,7 @@ public class MonoBehaviour057 : MonoBehaviour
 		return _iconView;
 	}
 
-	private static MonoBehaviour250 FindIconTemplate()
+	internal static MonoBehaviour250 FindIconTemplate()
 	{
 		if (_iconTemplate != null)
 		{

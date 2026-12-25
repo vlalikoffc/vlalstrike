@@ -94,6 +94,57 @@ public static class VlbsServerStore
         return ContainsKey(Load(), host + ":" + port);
     }
 
+    public static bool Update(VlbsServerEntry original, VlbsServerEntry updated)
+    {
+        if (original == null || updated == null || string.IsNullOrEmpty(updated.Host)
+            || updated.Port < 1 || updated.Port > 65535)
+        {
+            return false;
+        }
+        List<VlbsServerEntry> servers = Load();
+        int index = FindIndex(servers, original.Key);
+        if (index < 0)
+        {
+            return false;
+        }
+        bool keyChanged = updated.Key != original.Key;
+        if (keyChanged && ContainsKey(servers, updated.Key))
+        {
+            return false;
+        }
+        if (string.IsNullOrEmpty(updated.Name))
+        {
+            updated.Name = updated.Host + ":" + updated.Port;
+        }
+        if (keyChanged)
+        {
+            MoveCredentials(original, updated);
+        }
+        servers[index] = updated;
+        Save(servers);
+        return true;
+    }
+
+    public static bool Delete(VlbsServerEntry entry)
+    {
+        if (entry == null)
+        {
+            return false;
+        }
+        List<VlbsServerEntry> servers = Load();
+        int index = FindIndex(servers, entry.Key);
+        if (index < 0)
+        {
+            return false;
+        }
+        servers.RemoveAt(index);
+        Save(servers);
+        PlayerPrefs.DeleteKey(TokenKey(entry));
+        PlayerPrefs.DeleteKey(LoginKey(entry));
+        PlayerPrefs.Save();
+        return true;
+    }
+
     public static string NextDefaultName()
     {
         int number = Load().Count + 1;
@@ -248,6 +299,37 @@ public static class VlbsServerStore
         }
         host = values[0] + "." + values[1] + "." + values[2] + "." + values[3];
         return true;
+    }
+
+    private static int FindIndex(List<VlbsServerEntry> servers, string key)
+    {
+        for (int i = 0; i < servers.Count; i++)
+        {
+            if (servers[i] != null && servers[i].Key == key)
+            {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    private static void MoveCredentials(VlbsServerEntry original, VlbsServerEntry updated)
+    {
+        string tokenKey = TokenKey(original);
+        string loginKey = LoginKey(original);
+        string token = PlayerPrefs.GetString(tokenKey, string.Empty);
+        string login = PlayerPrefs.GetString(loginKey, string.Empty);
+        if (token.Length > 0)
+        {
+            PlayerPrefs.SetString(TokenKey(updated), token);
+        }
+        if (login.Length > 0)
+        {
+            PlayerPrefs.SetString(LoginKey(updated), login);
+        }
+        PlayerPrefs.DeleteKey(tokenKey);
+        PlayerPrefs.DeleteKey(loginKey);
+        PlayerPrefs.Save();
     }
 
     private static bool ContainsKey(List<VlbsServerEntry> servers, string key)
