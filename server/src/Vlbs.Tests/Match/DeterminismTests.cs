@@ -74,7 +74,7 @@ namespace Vlbs.Tests
                 float single = rng.NextFloat(RngStreamId.Spread, -0.25f, 0.75f);
                 Assert.True(single >= -0.25f && single < 0.75f);
                 int full = rng.NextInt(RngStreamId.Loot, int.MinValue, int.MaxValue);
-                Assert.True(full >= int.MinValue);
+                Assert.InRange(full, int.MinValue, int.MaxValue - 1);
             }
             Assert.Equal(5, seen.Count);
             Assert.Throws<ArgumentOutOfRangeException>(() => rng.NextInt(RngStreamId.Mode, 5, 5));

@@ -131,7 +131,7 @@ namespace Vlbs.Tests
             Assert.Equal(expectRed, audit.RedFallbackListed);
             if (mapId == "eazy" || mapId == "maintutorial" || mapId == "shooting-range")
             {
-                Assert.True((audit.RedIssues & SpawnIssue.ZeroPosition) != 0 || expectBlue);
+                Assert.True((audit.RedIssues & SpawnIssue.ZeroPosition) != 0);
             }
         }
 
