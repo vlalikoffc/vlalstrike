@@ -8,7 +8,7 @@ namespace Vlbs.Server.Match
     {
         None = 0,
         Jump = 1,
-        Crouch = 2,
+        SlowWalk = 2,
         Sprint = 4,
         Fire = 8,
         AltFire = 16,
@@ -17,7 +17,7 @@ namespace Vlbs.Server.Match
 
     public struct MatchInput
     {
-        public const uint AllButtons = (uint)(MatchButtons.Jump | MatchButtons.Crouch | MatchButtons.Sprint
+        public const uint AllButtons = (uint)(MatchButtons.Jump | MatchButtons.SlowWalk | MatchButtons.Sprint
             | MatchButtons.Fire | MatchButtons.AltFire | MatchButtons.Use);
         public const int MaxSlot = 15;
 

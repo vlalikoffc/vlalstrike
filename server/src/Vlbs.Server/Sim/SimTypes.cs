@@ -37,8 +37,8 @@ namespace Vlbs.Server.Sim
         public const int GroundMask = -1749041173;
         public const int PlatformLayer = 28;
 
-        // MB025: присед/особый режим, разворот спиной, bhop, surf.
-        public const float CrouchScale = 0.4f;
+        // MB025: Shift (флаг61) — медленная ходьба x0.4, разворот спиной, bhop, surf.
+        public const float SlowWalkScale = 0.4f;
         public const float BackwardScale = Fast3;
         public const float SurfSlopeDegrees = 30f;
         public const float SurfBuildPerTick = 2f;
@@ -68,7 +68,7 @@ namespace Vlbs.Server.Sim
         Flag58 = 1 << 4,
         Flag59 = 1 << 5,
         Flag60 = 1 << 6,
-        Flag61 = 1 << 7,  // присед/замедление x0.4
+        Flag61 = 1 << 7,  // Shift: медленная ходьба x0.4 (MB025.Method00420)
         Flag62 = 1 << 8,  // лестница/зафиксирован (cryptoBool3)
         Flag63 = 1 << 9,  // фиксация
         Flag64 = 1 << 10,

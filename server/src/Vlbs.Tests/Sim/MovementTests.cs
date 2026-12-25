@@ -12,12 +12,12 @@ namespace Vlbs.Tests
         {
             float forward = MeasureSpeed(SimInput.Move(0f, 1f), SimActorFlags.None);
             float backward = MeasureSpeed(SimInput.Move(0f, -1f), SimActorFlags.None);
-            float crouched = MeasureSpeed(SimInput.Move(0f, 1f), SimActorFlags.Flag61);
+            float slowWalk = MeasureSpeed(SimInput.Move(0f, 1f), SimActorFlags.Flag61);
             float diagonal = MeasureSpeed(SimInput.Move(1f, 1f), SimActorFlags.None);
             float expected = 0.18f * 0.1f / 0.17f * 60f;
             Assert.InRange(forward, expected - 0.12f, expected + 0.12f);
             Assert.InRange(backward, expected * 0.9f - 0.12f, expected * 0.9f + 0.12f);
-            Assert.InRange(crouched, expected * 0.4f - 0.08f, expected * 0.4f + 0.08f);
+            Assert.InRange(slowWalk, expected * 0.4f - 0.08f, expected * 0.4f + 0.08f);
             Assert.InRange(diagonal, expected - 0.12f, expected + 0.12f);
         }
 

@@ -24,7 +24,7 @@ namespace Vlbs.Server.Match
         None = 0,
         Grounded = 1,
         CanMove = 2,
-        Crouching = 4,
+        SlowWalk = 4,
         OnLadder = 8,
         Surfing = 16,
         OnPlatform = 32,

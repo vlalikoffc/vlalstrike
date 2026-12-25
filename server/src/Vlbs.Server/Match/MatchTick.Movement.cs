@@ -20,12 +20,12 @@ namespace Vlbs.Server.Match
             actor.Flags = MergeSimFlags(actor.Flags, in sim);
         }
 
-        // Кнопки этапа 3 — движение, прыжок, присед; bhop/surf/лестница только через явные флаги актёра.
+        // Кнопки этапа 3 — движение, прыжок, Shift (медленная ходьба); bhop/surf/лестница только через явные флаги актёра.
         private static void ApplyMatchFlagsToSim(ref SimActor sim, ActorFlags matchFlags, in MatchInput input)
         {
             SimActorFlags flags = sim.Flags & ~(SimActorFlags.Flag61 | SimActorFlags.Flag62
                 | SimActorFlags.Flag63 | SimActorFlags.Flag71);
-            if ((input.Buttons & (uint)MatchButtons.Crouch) != 0)
+            if ((input.Buttons & (uint)MatchButtons.SlowWalk) != 0)
             {
                 flags |= SimActorFlags.Flag61;
             }
@@ -70,7 +70,7 @@ namespace Vlbs.Server.Match
             }
             if ((sim.Flags & SimActorFlags.Flag61) != 0)
             {
-                flags |= ActorFlags.Crouching;
+                flags |= ActorFlags.SlowWalk;
             }
             if ((sim.Flags & SimActorFlags.Flag62) != 0)
             {

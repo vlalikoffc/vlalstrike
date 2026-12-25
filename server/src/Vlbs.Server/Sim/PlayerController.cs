@@ -43,8 +43,8 @@ namespace Vlbs.Server.Sim
             }
             if (Has(actor.Flags, SimActorFlags.Flag61))
             {
-                x *= SimConstants.CrouchScale;
-                y *= SimConstants.CrouchScale;
+                x *= SimConstants.SlowWalkScale;
+                y *= SimConstants.SlowWalkScale;
             }
             actor.ControllerInputY = y;
             if (y < 0f)

@@ -107,5 +107,25 @@ namespace Vlbs.Tests
             Assert.Equal(endedAt, room.State.Actors[0].Position);
             Assert.Contains(MatchTestRooms.DrainEvents(room), item => item.Type == (byte)MatchEventType.MatchEnd);
         }
+
+        [Fact]
+        public void SlowWalkButton_SetsSlowWalkFlagAndSlowsMovement()
+        {
+            MatchRoom normal = MatchTestRooms.CreateStarted(707u, 1, 30);
+            MatchRoom slow = MatchTestRooms.CreateStarted(707u, 1, 30);
+            float yaw = normal.State.Actors[0].Yaw;
+            for (int i = 0; i < 30; i++)
+            {
+                normal.InputRings[0].TryWrite(MatchTestRooms.Input((uint)(i + 1), 0f, 1f, yaw, 0f, 0u));
+                slow.InputRings[0].TryWrite(MatchTestRooms.Input((uint)(i + 1), 0f, 1f, yaw, 0f, (uint)MatchButtons.SlowWalk));
+                MatchTick.Step(normal);
+                MatchTick.Step(slow);
+            }
+            Assert.True((normal.State.Actors[0].Flags & ActorFlags.SlowWalk) == 0);
+            Assert.True((slow.State.Actors[0].Flags & ActorFlags.SlowWalk) != 0);
+            float normalSpeed = normal.State.Actors[0].Velocity.Length();
+            float slowSpeed = slow.State.Actors[0].Velocity.Length();
+            Assert.InRange(slowSpeed, normalSpeed * 0.3f, normalSpeed * 0.5f);
+        }
     }
 }
