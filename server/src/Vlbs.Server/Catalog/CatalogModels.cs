@@ -20,6 +20,7 @@ namespace Vlbs.Server.Catalog
         public string Type { get; set; }
         public bool Lock { get; set; }
         public bool Secret { get; set; }
+        public int StickerSlots { get; set; }
         public long Price { get; set; }
         public int Currency { get; set; }
     }

@@ -82,7 +82,7 @@ public static class VlbsInventoryMapper
             int weaponId = CryptoInt.Method00074(settings.Weapons[i].ID);
             VlbsWeaponState state = FindWeapon(profile.Weapons, weaponId);
             AccountWeapon entry = BuildWeapon(settings, i, weaponId, state);
-            AttachStickerLayouts(entry, profile.WeaponStickers);
+            AttachStickerLayouts(entry, weaponId, profile.WeaponStickers);
             data.Weapons.Add(entry);
         }
     }
@@ -151,7 +151,7 @@ public static class VlbsInventoryMapper
         return store.Skins.Count;
     }
 
-    private static void AttachStickerLayouts(AccountWeapon entry, VlbsWeaponSticker[] layouts)
+    private static void AttachStickerLayouts(AccountWeapon entry, int weaponId, VlbsWeaponSticker[] layouts)
     {
         if (!entry.Buy || layouts == null)
         {
@@ -160,7 +160,8 @@ public static class VlbsInventoryMapper
         for (int i = 0; i < layouts.Length; i++)
         {
             VlbsWeaponSticker layout = layouts[i];
-            if (layout == null || !OwnsSkin(entry, layout.SkinId) || HasLayout(entry, layout.SkinId))
+            if (layout == null || layout.WeaponId <= 0 || layout.WeaponId != weaponId
+                || !OwnsSkin(entry, layout.SkinId) || HasLayout(entry, layout.SkinId))
             {
                 continue;
             }

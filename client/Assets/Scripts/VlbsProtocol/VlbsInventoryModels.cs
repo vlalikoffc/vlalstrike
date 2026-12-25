@@ -22,6 +22,7 @@ namespace Vlbs.Protocol
 
     public sealed class VlbsWeaponSticker
     {
+        public int WeaponId { get; set; }
         public int SkinId { get; set; }
         public VlbsStickerSlot[] Slots { get; set; } = new VlbsStickerSlot[0];
     }

@@ -51,10 +51,13 @@ namespace Vlbs.Server.Net
 
         private void ApplyAuthOutcome(ClientSession session, AuthOutcome outcome)
         {
+            bool cameOnline = false;
             if (outcome.Ok)
             {
                 session.AccountId = outcome.Profile.AccountId;
-                bool cameOnline = _registry.Attach(session.AccountId, session.Peer.Id);
+                session.Login = outcome.Profile.Login;
+                session.DisplayName = outcome.Profile.DisplayName;
+                cameOnline = _registry.Attach(session.AccountId, session.Peer.Id);
                 if (cameOnline && _socialHandler != null)
                 {
                     SendSocialSyncs(_socialHandler.NotifyOnline(session.AccountId), session.Peer.Id);
@@ -62,6 +65,10 @@ namespace Vlbs.Server.Net
             }
             LogAuthResult(outcome);
             SendAuthResult(session, outcome);
+            if (outcome.Ok && cameOnline)
+            {
+                NotifyRoomsOnline(session.AccountId, session.DisplayName);
+            }
         }
     }
 }

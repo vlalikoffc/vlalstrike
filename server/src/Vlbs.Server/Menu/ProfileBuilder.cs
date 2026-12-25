@@ -70,24 +70,31 @@ namespace Vlbs.Server.Menu
 
         private static VlbsWeaponState[] BuildWeapons(MenuState state)
         {
-            return state.Weapons
-                .OrderBy(weapon => weapon.Id)
-                .Select(weapon => BuildWeapon(state, weapon))
-                .ToArray();
+            List<int> weaponIds = state.Weapons.Select(weapon => weapon.Id).ToList();
+            foreach (MenuWeaponSkin skin in state.OwnedSkins)
+            {
+                if (!weaponIds.Contains(skin.WeaponId))
+                {
+                    weaponIds.Add(skin.WeaponId);
+                }
+            }
+            weaponIds.Sort();
+            return weaponIds.Select(id => BuildWeapon(state, id)).ToArray();
         }
 
-        private static VlbsWeaponState BuildWeapon(MenuState state, MenuWeapon weapon)
+        private static VlbsWeaponState BuildWeapon(MenuState state, int weaponId)
         {
+            MenuWeapon weapon = state.Weapons.FirstOrDefault(entry => entry.Id == weaponId);
             MenuWeaponSkin[] skins = state.OwnedSkins
-                .Where(skin => skin.WeaponId == weapon.Id)
+                .Where(skin => skin.WeaponId == weaponId)
                 .OrderBy(skin => skin.SkinId)
                 .ToArray();
             return new VlbsWeaponState
             {
-                Id = weapon.Id,
-                Owned = weapon.Owned,
-                Skin = weapon.SelectedSkin,
-                LastSkin = weapon.LastSkin,
+                Id = weaponId,
+                Owned = weapon != null && weapon.Owned,
+                Skin = weapon != null ? weapon.SelectedSkin : 0,
+                LastSkin = weapon != null ? weapon.LastSkin : 0,
                 OwnedSkins = skins.Select(skin => skin.SkinId).ToArray(),
                 FireStats = skins.Select(skin => skin.Firestat).ToArray()
             };
@@ -101,6 +108,7 @@ namespace Vlbs.Server.Menu
                 .ThenBy(group => group.Key.SkinId)
                 .Select(group => new VlbsWeaponSticker
                 {
+                    WeaponId = group.Key.WeaponId,
                     SkinId = group.Key.SkinId,
                     Slots = group
                         .OrderBy(sticker => sticker.Slot)

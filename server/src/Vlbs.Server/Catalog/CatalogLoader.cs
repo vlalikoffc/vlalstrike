@@ -133,6 +133,7 @@ namespace Vlbs.Server.Catalog
                 Require(weapon.Id > 0, "weapons: id должен быть положительным");
                 Require(!byId.ContainsKey(weapon.Id), "weapons: повтор id " + weapon.Id);
                 Require(!string.IsNullOrWhiteSpace(weapon.Type), "weapons[" + weapon.Id + "]: пустой type");
+                Require(weapon.StickerSlots >= 0, "weapons[" + weapon.Id + "]: отрицательное число слотов наклеек");
                 Require(weapon.Price >= 0, "weapons[" + weapon.Id + "]: отрицательная цена");
                 Require(weapon.Currency == 0 || weapon.Currency == 1, "weapons[" + weapon.Id + "]: валюта не 0/1");
                 byId.Add(weapon.Id, weapon);

@@ -205,6 +205,29 @@ VALUES ($id, 10, 1, $outcome, $old), ($id, 11, 1, $outcome, $fresh);", command =
             Assert.Throws<InvalidOperationException>(() => inventory.LoadState(9999));
         }
 
+        [Fact]
+        public void Execute_LoadState_KeepsWeaponStickersPerWeaponWithSharedSkin()
+        {
+            using TempDatabase database = new TempDatabase();
+            CreateStore(database.Path);
+            long accountId = StorageTestSupport.InsertAccount(database.Path, "stickers", 0, 0, true);
+            InventoryStore inventory = new InventoryStore(database.Path);
+
+            inventory.Execute(accountId, 7UL, 1, state =>
+            {
+                state.WeaponStickers.Add(new MenuWeaponSticker { WeaponId = 2, SkinId = 14, Slot = 1, StickerId = 0 });
+                state.WeaponStickers.Add(new MenuWeaponSticker { WeaponId = 31, SkinId = 14, Slot = 1, StickerId = 1 });
+                return new MenuOutcome { Ok = true };
+            });
+
+            MenuState loaded = inventory.LoadState(accountId);
+            Assert.Equal(2, loaded.WeaponStickers.Count);
+            Assert.Contains(loaded.WeaponStickers, sticker => sticker.WeaponId == 2 && sticker.SkinId == 14
+                && sticker.Slot == 1 && sticker.StickerId == 0);
+            Assert.Contains(loaded.WeaponStickers, sticker => sticker.WeaponId == 31 && sticker.SkinId == 14
+                && sticker.Slot == 1 && sticker.StickerId == 1);
+        }
+
         private static AccountStore CreateStore(string databasePath, int startMoney = 999999, int startGold = 999999)
         {
             AccountStore store = new AccountStore(databasePath, null, startMoney, startGold);

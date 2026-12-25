@@ -1374,7 +1374,20 @@ public class MonoBehaviour408 : MonoBehaviour
 					playerWeaponData.Stickers = new CryptoInt[0];
 				}
 			}
-			playerWeaponData.Script.Method00475(playerWeaponData);
+			try
+			{
+				playerWeaponData.Script.Method00475(playerWeaponData);
+			}
+			catch
+			{
+				// Префаб уже добавлен в dictionary111 и активирован, поэтому при сбое прячем его,
+				// чтобы он не остался видимым без записи в playerWeaponData2/3/4.
+				if (playerWeaponData.Script != null)
+				{
+					playerWeaponData.Script.gameObject.SetActive(false);
+				}
+				throw;
+			}
 		}
 		else
 		{
@@ -1403,11 +1416,18 @@ public class MonoBehaviour408 : MonoBehaviour
 		camera27.cullingMask = 0;
 		Method06872();
 		Method04046();
-		Method00475(number2893, weaponCustomData14);
-		Method00475(number2895, weaponCustomData15);
-		Method00475(number2894, weaponCustomData13);
-		TimerManager.In(MonoBehaviour403.float005, class356_1.Method06828);
-		Method06856();
+		try
+		{
+			Method00475(number2893, weaponCustomData14);
+			Method00475(number2895, weaponCustomData15);
+			Method00475(number2894, weaponCustomData13);
+			TimerManager.In(MonoBehaviour403.float005, class356_1.Method06828);
+			Method06856();
+		}
+		catch (Exception exception)
+		{
+			RecoverWeaponLoad(exception);
+		}
 	}
 
 	public void Method05055(Enum104 enum104_30)
@@ -1424,10 +1444,25 @@ public class MonoBehaviour408 : MonoBehaviour
 		camera27.cullingMask = 0;
 		Method06872();
 		Method04046();
-		Method00475(Enum104.Knife, weaponCustomData17);
-		Method00475(Enum104.Pistol, weaponCustomData18);
-		Method00475(Enum104.Rifle, weaponCustomData16);
-		TimerManager.In(MonoBehaviour403.float005, class355_1.Method06821);
+		try
+		{
+			Method00475(Enum104.Knife, weaponCustomData17);
+			Method00475(Enum104.Pistol, weaponCustomData18);
+			Method00475(Enum104.Rifle, weaponCustomData16);
+			TimerManager.In(MonoBehaviour403.float005, class355_1.Method06821);
+			Method06856();
+		}
+		catch (Exception exception)
+		{
+			RecoverWeaponLoad(exception);
+		}
+	}
+
+	private void RecoverWeaponLoad(Exception exception)
+	{
+		Debug.LogException(exception);
+		flag580 = false;
+		camera27.cullingMask = int.MinValue;
 		Method06856();
 	}
 

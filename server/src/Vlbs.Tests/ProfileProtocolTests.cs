@@ -23,10 +23,42 @@ namespace Vlbs.Tests
             VlbsMenuResponse decoded = (VlbsMenuResponse)VlbsMessageCodec.DecodePayload(packet.Type, packet.Payload);
             Assert.Equal(JsonSerializer.Serialize(response), JsonSerializer.Serialize(decoded));
             Assert.Equal(53, decoded.Profile.Weapons.Length);
+            Assert.Equal(53, decoded.Profile.WeaponStickers.Length);
+            Assert.Equal(11, decoded.Profile.WeaponStickers[10].WeaponId);
             Assert.Equal(769, CountOwnedSkins(decoded.Profile.Weapons));
             Assert.Equal(64, decoded.Profile.Stickers.Length);
             Assert.Equal(20, decoded.Profile.Friends.Length);
             Assert.Equal("VLAL", decoded.Profile.Clan);
+        }
+
+        [Fact]
+        public void WeaponStickers_KeepWeaponIdForSharedSkin()
+        {
+            VlbsProfile profile = new VlbsProfile
+            {
+                WeaponStickers = new[]
+                {
+                    new VlbsWeaponSticker
+                    {
+                        WeaponId = 3, SkinId = 14,
+                        Slots = new[] { new VlbsStickerSlot { Slot = 1, StickerId = 7 } }
+                    },
+                    new VlbsWeaponSticker
+                    {
+                        WeaponId = 31, SkinId = 14,
+                        Slots = new[] { new VlbsStickerSlot { Slot = 2, StickerId = 8 } }
+                    }
+                }
+            };
+            VlbsWriter writer = new VlbsWriter();
+            VlbsProfileCodec.Write(writer, profile);
+            VlbsProfile decoded = VlbsProfileCodec.Read(new VlbsReader(writer.ToArray()));
+
+            Assert.Equal(2, decoded.WeaponStickers.Length);
+            Assert.Equal((3, 14), (decoded.WeaponStickers[0].WeaponId, decoded.WeaponStickers[0].SkinId));
+            Assert.Equal((31, 14), (decoded.WeaponStickers[1].WeaponId, decoded.WeaponStickers[1].SkinId));
+            Assert.Equal((1, 7), (decoded.WeaponStickers[0].Slots[0].Slot, decoded.WeaponStickers[0].Slots[0].StickerId));
+            Assert.Equal((2, 8), (decoded.WeaponStickers[1].Slots[0].Slot, decoded.WeaponStickers[1].Slots[0].StickerId));
         }
 
         [Fact]
@@ -163,6 +195,7 @@ namespace Vlbs.Tests
             writer.WriteUInt16(0);
             writer.WriteUInt16(1);
             writer.WriteInt32(0);
+            writer.WriteInt32(0);
             writer.WriteUInt16((ushort)count);
         }
 
@@ -193,7 +226,7 @@ namespace Vlbs.Tests
                 {
                     slots[j] = new VlbsStickerSlot { Slot = j + 1, StickerId = (i * 16 + j) % 64 };
                 }
-                layouts[i] = new VlbsWeaponSticker { SkinId = i, Slots = slots };
+                layouts[i] = new VlbsWeaponSticker { WeaponId = i + 1, SkinId = i, Slots = slots };
             }
 
             int[] head = new int[20];

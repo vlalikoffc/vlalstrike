@@ -9,16 +9,16 @@ namespace Vlbs.Tests
     public class MenuProtocolTests
     {
         [Fact]
-        public void ProtocolVersion_IsTwo()
+        public void ProtocolVersion_IsThree()
         {
-            Assert.Equal(2, VlbsConstants.ProtocolVersion);
+            Assert.Equal(3, VlbsConstants.ProtocolVersion);
         }
 
         [Fact]
         public void V1Datagram_IsRejectedWithBadVersion()
         {
             byte[] datagram = VlbsMessageCodec.EncodeDatagram(VlbsPacketType.Ping, new VlbsPing { Nonce = 1 });
-            Assert.Equal(2, datagram[4]);
+            Assert.Equal(3, datagram[4]);
             datagram[4] = 1;
             VlbsProtocolException error = Assert.Throws<VlbsProtocolException>(() => VlbsPacketCodec.Decode(datagram));
             Assert.Equal(VlbsErrorCode.BadVersion, error.ErrorCode);
@@ -50,7 +50,7 @@ namespace Vlbs.Tests
         public void ErrorCodes_AreUniqueContiguousAndRoundtrip()
         {
             VlbsErrorCode[] values = (VlbsErrorCode[])Enum.GetValues(typeof(VlbsErrorCode));
-            Assert.Equal(37, values.Length);
+            Assert.Equal(52, values.Length);
             for (int i = 0; i < values.Length; i++)
             {
                 Assert.Equal(i, (int)values[i]);
@@ -188,7 +188,7 @@ namespace Vlbs.Tests
                 {
                     new VlbsWeaponSticker
                     {
-                        SkinId = 2,
+                        WeaponId = 5, SkinId = 2,
                         Slots = new[]
                         {
                             new VlbsStickerSlot { Slot = 1, StickerId = 5 },

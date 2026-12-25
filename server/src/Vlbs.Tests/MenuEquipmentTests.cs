@@ -97,5 +97,52 @@ INSERT INTO account_stickers (account_id, sticker_id, count) VALUES ($id, 0, 2),
             Assert.Equal(VlbsErrorCode.BadState,
                 context.Send(VlbsMenuAction.RemoveSticker, 13, 5, 0, 0).ErrorCode);
         }
+
+        [Fact]
+        public void Stickers_RejectKnifeAndSlotsAboveWeaponLimit()
+        {
+            using MenuTestContext context = new MenuTestContext();
+            StorageTestSupport.Execute(context.Database.Path, @"
+INSERT INTO account_weapons (account_id, weapon_id, owned, selected_skin, last_skin)
+VALUES ($id, 5, 1, 0, 0), ($id, 31, 1, 0, 0);
+INSERT INTO account_weapon_skins (account_id, weapon_id, skin_id, firestat, acquired_at)
+VALUES ($id, 5, 0, 0, 100), ($id, 31, 0, 0, 100);
+INSERT INTO account_stickers (account_id, sticker_id, count) VALUES ($id, 0, 3);",
+                command => command.Parameters.AddWithValue("$id", context.AccountId));
+
+            Assert.True(context.Send(VlbsMenuAction.AttachSticker, 1, 5, 0, 8, 0).Ok);
+            Assert.Equal(VlbsErrorCode.BadState,
+                context.Send(VlbsMenuAction.AttachSticker, 2, 5, 0, 9, 0).ErrorCode);
+            Assert.Equal(VlbsErrorCode.BadState,
+                context.Send(VlbsMenuAction.AttachSticker, 3, 31, 0, 1, 0).ErrorCode);
+            MenuState state = context.Inventory.LoadState(context.AccountId);
+            Assert.Equal(2, state.Stickers.Single(sticker => sticker.Id == 0).Count);
+            Assert.Single(state.WeaponStickers);
+        }
+
+        [Fact]
+        public void Stickers_WithSharedSkinId_StayOnOwnWeapon()
+        {
+            using MenuTestContext context = new MenuTestContext();
+            StorageTestSupport.Execute(context.Database.Path, @"
+INSERT INTO account_weapons (account_id, weapon_id, owned, selected_skin, last_skin)
+VALUES ($id, 1, 1, 0, 0), ($id, 2, 1, 0, 0);
+INSERT INTO account_weapon_skins (account_id, weapon_id, skin_id, firestat, acquired_at)
+VALUES ($id, 1, 3, 0, 100), ($id, 2, 3, 0, 100);
+INSERT INTO account_stickers (account_id, sticker_id, count) VALUES ($id, 0, 2);",
+                command => command.Parameters.AddWithValue("$id", context.AccountId));
+
+            Assert.True(context.Send(VlbsMenuAction.AttachSticker, 1, 1, 3, 1, 0).Ok);
+            Assert.True(context.Send(VlbsMenuAction.AttachSticker, 2, 2, 3, 2, 0).Ok);
+            VlbsProfile profile = context.Send(VlbsMenuAction.RefreshProfile, 3).Profile;
+
+            Assert.Equal(2, profile.WeaponStickers.Length);
+            VlbsWeaponSticker rifle = profile.WeaponStickers.Single(layout => layout.WeaponId == 1);
+            VlbsWeaponSticker pistol = profile.WeaponStickers.Single(layout => layout.WeaponId == 2);
+            Assert.Equal(3, rifle.SkinId);
+            Assert.Equal(3, pistol.SkinId);
+            Assert.Equal((1, 0), (rifle.Slots.Single().Slot, rifle.Slots.Single().StickerId));
+            Assert.Equal((2, 0), (pistol.Slots.Single().Slot, pistol.Slots.Single().StickerId));
+        }
     }
 }

@@ -13,6 +13,8 @@ using Vlbs.Server.Catalog;
 using Vlbs.Server.Chat;
 using Vlbs.Server.Menu;
 using Vlbs.Server.Net;
+using Vlbs.Server.Realtime;
+using Vlbs.Server.Rooms;
 using Vlbs.Server.Security;
 using Vlbs.Server.Social;
 using Vlbs.Server.Storage;
@@ -28,11 +30,13 @@ namespace Vlbs.Tests
         public ManualClock Clock { get; }
         public SessionRegistry Registry { get; }
         public CatalogData Catalog { get; }
+        public RoomService Rooms { get; }
 
         private readonly bool _ownsDatabase;
 
         private TestServer(TempDatabase database, AccountStore store, VlbsServer server, int port,
-            ManualClock clock, SessionRegistry registry, CatalogData catalog, bool ownsDatabase)
+            ManualClock clock, SessionRegistry registry, CatalogData catalog, bool ownsDatabase,
+            RoomService rooms)
         {
             Database = database;
             Store = store;
@@ -42,6 +46,7 @@ namespace Vlbs.Tests
             Registry = registry;
             Catalog = catalog;
             _ownsDatabase = ownsDatabase;
+            Rooms = rooms;
         }
 
         public static TestServer Start(
@@ -54,7 +59,13 @@ namespace Vlbs.Tests
             TempDatabase database = null,
             IconStore iconStore = null,
             bool withSocial = false,
-            bool withChat = false)
+            bool withChat = false,
+            bool withRooms = false,
+            int roomGraceSeconds = 30,
+            int roomRateLimit = 1000,
+            int maxRooms = VlbsConstants.MaxRooms,
+            string[] admins = null,
+            Action<string> log = null)
         {
             bool ownsDatabase = database == null;
             TempDatabase db = database ?? new TempDatabase();
@@ -70,7 +81,10 @@ namespace Vlbs.Tests
                 ServerName = "Test Server",
                 MaxPlayers = maxPlayers,
                 TickDelayMs = 1,
-                DatabasePath = db.Path
+                DatabasePath = db.Path,
+                MaxRooms = maxRooms,
+                RoomGraceSeconds = roomGraceSeconds,
+                Admins = admins ?? Array.Empty<string>()
             };
             RateLimiter limiter = new RateLimiter(rateLimit, TimeSpan.FromSeconds(60));
             SessionRegistry registry = new SessionRegistry();
@@ -109,11 +123,29 @@ namespace Vlbs.Tests
                     chatStore, store, chatLimiter, badWords, clock.Now);
                 chatHandler = new ChatHandler(chatService);
             }
+            RealtimeSyncPolicy realtimePolicy = new RealtimeSyncPolicy();
+            RoomService roomService = null;
+            RoomRequestHandler roomHandler = null;
+            if (withRooms)
+            {
+                RoomRegistry roomRegistry = new RoomRegistry(maxRooms);
+                RoomRules roomRules = new RoomRules(admins);
+                RoomRateLimiter roomLimiter = new RoomRateLimiter(
+                    roomRateLimit, TimeSpan.FromSeconds(10));
+                roomService = new RoomService(
+                    roomRegistry,
+                    roomRules,
+                    roomLimiter,
+                    TimeSpan.FromSeconds(roomGraceSeconds),
+                    realtimePolicy);
+                roomHandler = new RoomRequestHandler(roomService, clock.Now, log);
+            }
             VlbsServer server = new VlbsServer(
-                options, auth, clock.Now, limiter, null, registry, menuHandler, iconStore,
-                socialHandler, chatHandler);
+                options, auth, clock.Now, limiter, log, registry, menuHandler, iconStore,
+                socialHandler, chatHandler, roomHandler, realtimePolicy);
             server.Start();
-            return new TestServer(db, store, server, port, clock, registry, catalog, ownsDatabase);
+            return new TestServer(
+                db, store, server, port, clock, registry, catalog, ownsDatabase, roomService);
         }
 
         public void Dispose()
@@ -150,7 +182,8 @@ namespace Vlbs.Tests
                 UnconnectedMessagesEnabled = true,
                 AutoRecycle = false,
                 UpdateTime = 10,
-                DisconnectTimeout = 5000
+                DisconnectTimeout = 5000,
+                ChannelsCount = 3
             };
         }
 
@@ -186,6 +219,17 @@ namespace Vlbs.Tests
                 throw new InvalidOperationException("Client is not connected");
             }
             peer.Send(datagram, 0, DeliveryMethod.ReliableOrdered);
+        }
+
+        public void SendOnChannel(VlbsPacketType type, object message, byte channel, ulong sessionId = 0)
+        {
+            NetPeer peer = _net.FirstPeer;
+            if (peer == null)
+            {
+                throw new InvalidOperationException("Client is not connected");
+            }
+            byte[] datagram = VlbsMessageCodec.EncodeDatagram(type, message, sessionId);
+            peer.Send(datagram, channel, DeliveryMethod.ReliableOrdered);
         }
 
         public bool SendUnconnected(byte[] datagram, IPEndPoint target)

@@ -129,6 +129,7 @@ namespace Vlbs.Protocol
             for (int i = 0; i < count; i++)
             {
                 VlbsWeaponSticker layout = layouts[i] ?? new VlbsWeaponSticker();
+                writer.WriteInt32(layout.WeaponId);
                 writer.WriteInt32(layout.SkinId);
                 VlbsStickerSlot[] slots = layout.Slots ?? new VlbsStickerSlot[0];
                 VlbsCodecIO.WriteCount(writer, slots.Length, VlbsConstants.MaxStickerSlots, "sticker slots");
@@ -148,6 +149,7 @@ namespace Vlbs.Protocol
             for (int i = 0; i < count; i++)
             {
                 VlbsWeaponSticker layout = new VlbsWeaponSticker();
+                layout.WeaponId = reader.ReadInt32();
                 layout.SkinId = reader.ReadInt32();
                 int slotCount = VlbsCodecIO.ReadCount(reader, VlbsConstants.MaxStickerSlots, "sticker slots");
                 VlbsStickerSlot[] slots = new VlbsStickerSlot[slotCount];

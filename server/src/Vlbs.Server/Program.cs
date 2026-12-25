@@ -7,6 +7,8 @@ using Vlbs.Server.Catalog;
 using Vlbs.Server.Chat;
 using Vlbs.Server.Menu;
 using Vlbs.Server.Net;
+using Vlbs.Server.Realtime;
+using Vlbs.Server.Rooms;
 using Vlbs.Server.Security;
 using Vlbs.Server.Social;
 using Vlbs.Server.Storage;
@@ -87,6 +89,18 @@ namespace Vlbs.Server
                 chatStore, store, chatLimiter, loaded.BadWords, clock, log);
             ChatHandler chatHandler = new ChatHandler(chatService);
 
+            RealtimeSyncPolicy realtimePolicy = new RealtimeSyncPolicy();
+            RoomRegistry roomRegistry = new RoomRegistry(options.MaxRooms);
+            RoomRules roomRules = new RoomRules(options.Admins);
+            RoomRateLimiter roomLimiter = new RoomRateLimiter();
+            RoomService roomService = new RoomService(
+                roomRegistry,
+                roomRules,
+                roomLimiter,
+                TimeSpan.FromSeconds(options.RoomGraceSeconds),
+                realtimePolicy);
+            RoomRequestHandler roomHandler = new RoomRequestHandler(roomService, clock, log);
+
             IconStore iconStore = IconStore.LoadFromFile(options.IconPath, log);
             using VlbsServer server = new VlbsServer(
                 options,
@@ -97,7 +111,9 @@ namespace Vlbs.Server
                 menuHandler: menuHandler,
                 iconStore: iconStore,
                 socialHandler: socialHandler,
-                chatHandler: chatHandler);
+                chatHandler: chatHandler,
+                roomHandler: roomHandler,
+                realtimePolicy: realtimePolicy);
 
             using ManualResetEventSlim shutdown = new ManualResetEventSlim(false);
             Console.CancelKeyPress += (sender, eventArgs) =>

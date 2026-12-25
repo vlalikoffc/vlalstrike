@@ -144,6 +144,44 @@ namespace Vlbs.Tests
         }
 
         [Fact]
+        public void OpenCase_SkinForUnownedWeapon_StaysInProfileAndSurvivesPurchase()
+        {
+            using MenuTestContext context = new MenuTestContext(random: new SequenceRandom(99, 0));
+            CasePoolItem expected = MenuTestSupport.PoolItem(context.Catalog, "weapon:4", 0);
+            int weaponId = expected.WeaponId.Value;
+            int skinId = expected.SkinId.Value;
+            Assert.DoesNotContain(context.Inventory.LoadState(context.AccountId).Weapons,
+                weapon => weapon.Id == weaponId);
+
+            VlbsMenuResponse response = context.Send(VlbsMenuAction.OpenCase, 1, itemId: 2, kind: 0);
+
+            Assert.True(response.Ok);
+            VlbsWeaponState unowned = response.Profile.Weapons.Single(weapon => weapon.Id == weaponId);
+            Assert.False(unowned.Owned);
+            Assert.Equal(new[] { skinId }, unowned.OwnedSkins);
+
+            VlbsMenuResponse bought = context.Send(VlbsMenuAction.BuyWeapon, 2, itemId: weaponId);
+
+            Assert.True(bought.Ok);
+            VlbsWeaponState owned = bought.Profile.Weapons.Single(weapon => weapon.Id == weaponId);
+            Assert.True(owned.Owned);
+            Assert.Equal(new[] { skinId }, owned.OwnedSkins);
+            Assert.Equal(1, StorageTestSupport.Scalar(context.Database.Path,
+                "SELECT COUNT(*) FROM account_weapon_skins WHERE account_id = $id AND weapon_id = $w AND skin_id = $s",
+                command =>
+                {
+                    command.Parameters.AddWithValue("$id", context.AccountId);
+                    command.Parameters.AddWithValue("$w", weaponId);
+                    command.Parameters.AddWithValue("$s", skinId);
+                }));
+            context.Restart();
+            VlbsProfile reloaded = context.Send(VlbsMenuAction.RefreshProfile, 3).Profile;
+            VlbsWeaponState again = reloaded.Weapons.Single(weapon => weapon.Id == weaponId);
+            Assert.True(again.Owned);
+            Assert.Equal(new[] { skinId }, again.OwnedSkins);
+        }
+
+        [Fact]
         public void OpenCase_QualityWeights_HitEveryBoundary()
         {
             int[] rolls = { 24, 25, 84, 85, 94, 95, 99 };

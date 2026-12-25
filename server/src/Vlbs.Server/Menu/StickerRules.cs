@@ -24,6 +24,11 @@ namespace Vlbs.Server.Menu
             {
                 return Fail(VlbsErrorCode.NotOwned);
             }
+            WeaponDefinition weapon = CatalogLookup.FindWeapon(catalog, weaponId);
+            if (weapon == null || slot > weapon.StickerSlots)
+            {
+                return Fail(VlbsErrorCode.BadState);
+            }
             if (CatalogLookup.FindSticker(catalog, stickerId) == null)
             {
                 return Fail(VlbsErrorCode.ItemNotFound);

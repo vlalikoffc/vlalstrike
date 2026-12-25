@@ -18,6 +18,7 @@ GAME_SETTINGS = ROOT / "client/Assets/Resources/others/GameSettings.asset"
 STICKERS_PREFAB = ROOT / "client/Assets/Resources/others/StickersManager.prefab"
 MENU_SCENE = ROOT / "client/Assets/Levels/Menu.unity"
 BAD_WORDS = ROOT / "client/Assets/Resources/others/BadWords.txt"
+WEAPONS_PREFABS = ROOT / "client/Assets/Resources/prefabs/weapons"
 CATALOG_OUT = ROOT / "server/catalog/catalog.json"
 BAD_WORDS_OUT = ROOT / "server/catalog/badwords.txt"
 
@@ -38,6 +39,27 @@ WEAPON_TYPES = {"1": "Knife", "2": "Pistol", "3": "Rifle"}
 
 # --- сборка каталога ---
 
+def extract_sticker_slots(weapon_id):
+    # Слоты наклеек заданы в FPS-префабе (MonoBehaviour068.arrayOfMonoBehaviour162_7) — по нему работает клиент.
+    folder_pattern = f"{weapon_id}-*"
+    folders = [path for path in sorted(WEAPONS_PREFABS.glob(folder_pattern)) if path.is_dir()]
+    if len(folders) != 1:
+        raise ExtractError(f"weapons[{weapon_id}]: ожидалась одна папка {folder_pattern}, найдено {len(folders)}")
+    hits = []
+    for prefab in sorted(folders[0].glob("*.prefab")):
+        text = prefab.read_text(encoding="utf-8-sig", errors="replace")
+        if "arrayOfMonoBehaviour162_7:" not in text:
+            continue
+        component = read_component(prefab, "arrayOfMonoBehaviour162_7:")
+        slots = component.get("arrayOfMonoBehaviour162_7")
+        if not isinstance(slots, list):
+            raise ExtractError(f"weapons[{weapon_id}]: в {prefab.name} битое поле arrayOfMonoBehaviour162_7")
+        hits.append(len(slots))
+    if len(hits) != 1:
+        raise ExtractError(f"weapons[{weapon_id}]: ожидался один FPS-префаб с arrayOfMonoBehaviour162_7, найдено {len(hits)}")
+    return hits[0]
+
+
 def extract_weapons_and_skins(settings):
     weapons_raw, store_raw = settings.get("Weapons"), settings.get("WeaponsStore")
     if not isinstance(weapons_raw, list) or not isinstance(store_raw, list):
@@ -56,6 +78,7 @@ def extract_weapons_and_skins(settings):
             "id": weapon_id, "type": WEAPON_TYPES[type_code],
             "lock": crypto_bool(weapon.get("Lock"), where + ".Lock"),
             "secret": crypto_bool(weapon.get("Secret"), where + ".Secret"),
+            "stickerSlots": extract_sticker_slots(weapon_id),
             "price": crypto_int(store.get("Price"), where + ".Store.Price"),
             "currency": plain_int(store.get("Currency"), where + ".Store.Currency"),
         })
@@ -247,6 +270,9 @@ def check_catalog(catalog, weapons_store_count, bad_word_count):
         ("cases=8 (weapon 5, sticker 3)", len(cases) == 8
          and [sum(1 for c in cases if c["kind"] == k) for k in (0, 1)] == [5, 3]),
         ("weapon ids 1..53", sorted(w["id"] for w in weapons) == list(range(1, 54))),
+        ("stickerSlots 0..16 и известные значения", all(0 <= w["stickerSlots"] <= 16 for w in weapons)
+         and {wid: by_slots for wid, by_slots in ((w["id"], w["stickerSlots"]) for w in weapons) if wid in (1, 2, 31, 48)}
+         == {1: 8, 2: 6, 31: 0, 48: 0}),
         ("уникальные (weaponId, skinId)", len({(s["weaponId"], s["skinId"]) for s in skins}) == len(skins)),
         ("sticker ids 0..63", sorted(s["stickerId"] for s in stickers) == list(range(64))),
         ("качество скинов 51/29/138/331/220", quality_counts == {0: 51, 1: 29, 2: 138, 3: 331, 4: 220}),

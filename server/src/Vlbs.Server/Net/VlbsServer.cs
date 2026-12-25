@@ -8,6 +8,7 @@ using LiteNetLib;
 using LiteNetLib.Utils;
 using Vlbs.Protocol;
 using Vlbs.Server.Auth;
+using Vlbs.Server.Realtime;
 using Vlbs.Server.Security;
 using Vlbs.Server.Storage;
 
@@ -20,6 +21,8 @@ namespace Vlbs.Server.Net
             public NetPeer Peer;
             public ulong SessionId;
             public long AccountId;
+            public string Login;
+            public string DisplayName;
             public bool Welcomed;
             public uint Sequence;
         }
@@ -32,12 +35,15 @@ namespace Vlbs.Server.Net
         private readonly IconStore _iconStore;
         private readonly SocialRequestHandler _socialHandler;
         private readonly ChatHandler _chatHandler;
+        private readonly RoomRequestHandler _roomHandler;
+        private readonly RealtimeSyncPolicy _realtimePolicy;
         private readonly Func<DateTimeOffset> _clock;
         private readonly Action<string> _log;
         private readonly object _sessionsLock = new object();
         private readonly Dictionary<int, ClientSession> _sessions = new Dictionary<int, ClientSession>();
         private readonly ulong _serverId;
         private long _lastSessionId;
+        private DateTimeOffset _lastRoomTick;
 
         private NetManager _net;
         private Thread _pollThread;
@@ -53,7 +59,9 @@ namespace Vlbs.Server.Net
             MenuRequestHandler menuHandler = null,
             IconStore iconStore = null,
             SocialRequestHandler socialHandler = null,
-            ChatHandler chatHandler = null)
+            ChatHandler chatHandler = null,
+            RoomRequestHandler roomHandler = null,
+            RealtimeSyncPolicy realtimePolicy = null)
         {
             _options = options ?? throw new ArgumentNullException(nameof(options));
             _auth = auth ?? throw new ArgumentNullException(nameof(auth));
@@ -64,9 +72,12 @@ namespace Vlbs.Server.Net
             _iconStore = iconStore ?? new IconStore();
             _socialHandler = socialHandler;
             _chatHandler = chatHandler;
+            _roomHandler = roomHandler;
+            _realtimePolicy = realtimePolicy ?? new RealtimeSyncPolicy();
             _log = log ?? (_ => { });
             _serverId = BitConverter.ToUInt64(RandomNumberGenerator.GetBytes(8), 0);
             _lastSessionId = (long)(_serverId & 0x0000FFFFFFFFFFFFUL);
+            _lastRoomTick = _clock();
         }
 
         public bool IsRunning => _running;
@@ -98,7 +109,8 @@ namespace Vlbs.Server.Net
                 UpdateTime = 15,
                 DisconnectTimeout = 15000,
                 AutoRecycle = false,
-                ReuseAddress = true
+                ReuseAddress = true,
+                ChannelsCount = 3
             };
             if (!_net.Start(_options.Port))
             {
@@ -145,6 +157,8 @@ namespace Vlbs.Server.Net
                 try
                 {
                     _net.PollEvents();
+                    TickRoomsIfDue();
+                    _realtimePolicy.RunDue(_clock());
                 }
                 catch (Exception exception)
                 {
@@ -188,6 +202,10 @@ namespace Vlbs.Server.Net
             if (offlineAccountId != 0 && _socialHandler != null)
             {
                 SendSocialSyncs(_socialHandler.NotifyOffline(offlineAccountId), -1);
+            }
+            if (offlineAccountId != 0)
+            {
+                NotifyRoomsOffline(offlineAccountId);
             }
             _log("client disconnected, reason " + disconnectInfo.Reason + ", total " + ConnectedClients);
         }
@@ -268,8 +286,10 @@ namespace Vlbs.Server.Net
                     AppVersion = VlbsConstants.AppVersion,
                     Players = (ushort)Math.Min(_registry.OnlinePeerCount, ushort.MaxValue),
                     MaxPlayers = (ushort)_options.MaxPlayers,
-                    Rooms = 0,
-                    Features = 0,
+                    Rooms = _roomHandler == null
+                        ? (ushort)0
+                        : (ushort)Math.Min(_roomHandler.RoomCount, ushort.MaxValue),
+                    Features = _roomHandler == null ? 0u : VlbsConstants.FeatureRooms,
                     Timestamp = _clock().ToUnixTimeSeconds()
                 };
                 byte[] response = VlbsMessageCodec.EncodeDatagram(VlbsPacketType.ServerInfo, info);
@@ -345,6 +365,9 @@ namespace Vlbs.Server.Net
                         break;
                     case VlbsPacketType.ChatHistory:
                         HandleChatHistory(session, VlbsChatMessages.ParseHistory(packet.Payload));
+                        break;
+                    case VlbsPacketType.RoomRequest:
+                        HandleRoomRequest(session, VlbsRoomMessages.ParseRequest(packet.Payload));
                         break;
                     default:
                         SendError(peer, VlbsErrorCode.BadProtocol, "Unsupported packet");

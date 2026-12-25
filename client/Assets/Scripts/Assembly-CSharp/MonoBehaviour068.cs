@@ -562,15 +562,21 @@ public class MonoBehaviour068 : MonoBehaviour
 	{
 		for (int i = 0; i < arrayOfMonoBehaviour162_7.Length; i++)
 		{
-			arrayOfMonoBehaviour162_7[i].Method00901().SetActive(false);
-		}
-		for (int j = 0; j < arrayOfNumber33.Length; j++)
-		{
-			if (arrayOfNumber33[j] != -1)
+			if (arrayOfMonoBehaviour162_7[i] != null && arrayOfMonoBehaviour162_7[i].Method00901() != null)
 			{
-				arrayOfMonoBehaviour162_7[j].Method00901().SetActive(true);
-				arrayOfMonoBehaviour162_7[j].Method03622(arrayOfNumber33[j].ToString());
+				arrayOfMonoBehaviour162_7[i].Method00901().SetActive(false);
 			}
+		}
+		int stickerCount = Mathf.Min(arrayOfMonoBehaviour162_7.Length, arrayOfNumber33.Length);
+		for (int j = 0; j < stickerCount; j++)
+		{
+			if (arrayOfNumber33[j] == -1 || arrayOfMonoBehaviour162_7[j] == null
+				|| arrayOfMonoBehaviour162_7[j].Method00901() == null)
+			{
+				continue;
+			}
+			arrayOfMonoBehaviour162_7[j].Method00901().SetActive(true);
+			arrayOfMonoBehaviour162_7[j].Method03622(arrayOfNumber33[j].ToString());
 		}
 	}
 

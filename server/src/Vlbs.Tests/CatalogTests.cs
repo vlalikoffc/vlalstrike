@@ -39,6 +39,11 @@ namespace Vlbs.Tests
             Assert.Equal((75L, 1), (weapons[10].Price, weapons[10].Currency));
             Assert.Equal((200L, 1), (weapons[36].Price, weapons[36].Currency));
             Assert.Equal(new[] { "Rifle", "Pistol", "Knife" }, new[] { weapons[1].Type, weapons[2].Type, weapons[4].Type });
+            Assert.Equal(8, weapons[1].StickerSlots);
+            Assert.Equal(6, weapons[2].StickerSlots);
+            Assert.Equal(0, weapons[4].StickerSlots);
+            Assert.Equal(0, weapons[31].StickerSlots);
+            Assert.Equal(0, weapons[48].StickerSlots);
             Assert.Equal(new[] { 17, 20, 46, 47, 52 },
                 weapons.Values.Where(w => w.Lock).Select(w => w.Id).OrderBy(id => id).ToArray());
             Assert.Equal(new[] { 31, 32, 33, 34, 35, 40, 44, 45, 48, 53 },
@@ -199,6 +204,7 @@ namespace Vlbs.Tests
         public void Validate_RejectsNegativeWeaponPrice()
         {
             AssertRejected(c => c.Weapons[0].Price = -1);
+            AssertRejected(c => c.Weapons[0].StickerSlots = -1);
         }
 
         [Fact]

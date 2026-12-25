@@ -11,10 +11,10 @@ namespace Vlbs.Tests
     public class IconAndOnlineTests
     {
         [Fact]
-        public void Options_DefaultMaxPlayersIs100_AndIconCanBeOverridden()
+        public void Options_DefaultMaxPlayersIs1536_AndIconCanBeOverridden()
         {
             ServerOptions defaults = ServerOptions.Parse(Array.Empty<string>());
-            Assert.Equal(100, defaults.MaxPlayers);
+            Assert.Equal(1536, defaults.MaxPlayers);
             Assert.Equal(VlbsConstants.DefaultMaxPlayers, defaults.MaxPlayers);
             Assert.Equal(Path.Combine("data", "icon.jpg"), defaults.IconPath);
 
@@ -22,7 +22,7 @@ namespace Vlbs.Tests
             Assert.Equal(42, custom.MaxPlayers);
             Assert.Equal("custom/logo.jpg", custom.IconPath);
 
-            Assert.Contains("--max-players 100", ServerOptions.Usage);
+            Assert.Contains("--max-players 1536", ServerOptions.Usage);
             Assert.Contains("--icon", ServerOptions.Usage);
             Assert.Throws<ArgumentException>(() => ServerOptions.Parse(new[] { "--icon", "  " }));
         }
@@ -200,8 +200,8 @@ namespace Vlbs.Tests
                 Nonce = 1
             });
             VlbsWelcome welcome = client.Expect(VlbsPacketType.Welcome).As<VlbsWelcome>();
-            Assert.Equal(100, welcome.MaxPlayers);
-            Assert.Equal(100, Discover(server.Port, 3).MaxPlayers);
+            Assert.Equal(1536, welcome.MaxPlayers);
+            Assert.Equal(1536, Discover(server.Port, 3).MaxPlayers);
         }
 
         private static TestClient Connect(int port)
