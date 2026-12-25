@@ -190,6 +190,43 @@ namespace Vlbs.Tests
         }
 
         [Fact]
+        public void Jump_GroundedPropFlags_SuppressJumpForFlag63AndFlag72()
+        {
+            CollisionWorld world = CreateFloorWorld();
+            SimInput jump = default;
+            jump.JumpHeld = true;
+
+            SimActor fixedActor = SettleOnFloor(world, SimActorFlags.Flag63);
+            MovementSim fixedSim = new MovementSim(world);
+            fixedSim.Step(ref fixedActor, in jump);
+            Assert.True(fixedActor.Velocity.Y < 0.01f, $"flag63 velY={fixedActor.Velocity.Y} y={fixedActor.Position.Y}");
+
+            SimActor autoActor = SettleOnFloor(world, SimActorFlags.Flag70 | SimActorFlags.Flag72);
+            MovementSim autoSim = new MovementSim(world);
+            autoSim.Step(ref autoActor, in jump);
+            Assert.True(autoActor.Velocity.Y < 0.01f, $"flag72 velY={autoActor.Velocity.Y} y={autoActor.Position.Y}");
+
+            SimActor plainActor = SettleOnFloor(world, 0);
+            MovementSim plainSim = new MovementSim(world);
+            plainSim.Step(ref plainActor, in jump);
+            Assert.InRange(plainActor.Velocity.Y, 0.149f, 0.151f);
+        }
+
+        private static SimActor SettleOnFloor(CollisionWorld world, SimActorFlags flags)
+        {
+            MovementSim sim = new MovementSim(world);
+            SimActor actor = SimActor.Create(Vector3.Zero);
+            SimInput idle = default;
+            for (int i = 0; i < 4; i++)
+            {
+                sim.Step(ref actor, in idle);
+            }
+            Assert.True(actor.Grounded, $"not grounded after settle: y={actor.Position.Y} vel={actor.Velocity}");
+            actor.Flags |= flags;
+            return actor;
+        }
+
+        [Fact]
         public void Determinism_SameInputs_ProduceSameBits()
         {
             SimActor first = RunScripted(CreateFloorWorld());
