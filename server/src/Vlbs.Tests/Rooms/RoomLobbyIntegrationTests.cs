@@ -240,9 +240,6 @@ namespace Vlbs.Tests
             RoomUdp.ExpectListPush(member);
             RoomUdp.ExpectListPush(observer);
 
-            VlbsRoomResponse start = RoomUdp.StartMatch(master, roomId);
-            Assert.False(start.Ok);
-            Assert.Equal(VlbsErrorCode.MatchUnavailable, start.ErrorCode);
             Assert.Equal(masterProfile.AccountId,
                 settingsResponse.Room.Summary.MasterAccountId);
         }

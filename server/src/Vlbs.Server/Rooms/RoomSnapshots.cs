@@ -21,7 +21,14 @@ namespace Vlbs.Server.Rooms
                 Bomb2 = room.Bomb2,
                 OnlyWeaponId = room.OnlyWeaponId,
                 MasterAccountId = (int)room.MasterAccountId,
-                Revision = room.Revision
+                Revision = room.Revision,
+                PreviousMap = room.PreviousMap ?? string.Empty,
+                NextMap = room.NextMap ?? string.Empty,
+                Of = room.Of,
+                Ml = room.Ml,
+                C1 = room.C1 ?? new int[0],
+                C2 = room.C2,
+                C3 = room.C3 ?? string.Empty
             };
         }
 

@@ -11,14 +11,33 @@ namespace Vlbs.Protocol
         Kick = 7,
         SetSettings = 8,
         SetOpen = 9,
-        StartMatch = 10
+        Resync = 11,
+        SetMap = 12,
+        TransferMaster = 13
     }
 
     public static class VlbsRoomActions
     {
         public static bool IsKnown(byte action)
         {
-            return action >= (byte)VlbsRoomAction.List && action <= (byte)VlbsRoomAction.StartMatch;
+            switch (action)
+            {
+                case (byte)VlbsRoomAction.List:
+                case (byte)VlbsRoomAction.Find:
+                case (byte)VlbsRoomAction.Create:
+                case (byte)VlbsRoomAction.Join:
+                case (byte)VlbsRoomAction.QuickJoin:
+                case (byte)VlbsRoomAction.Leave:
+                case (byte)VlbsRoomAction.Kick:
+                case (byte)VlbsRoomAction.SetSettings:
+                case (byte)VlbsRoomAction.SetOpen:
+                case (byte)VlbsRoomAction.Resync:
+                case (byte)VlbsRoomAction.SetMap:
+                case (byte)VlbsRoomAction.TransferMaster:
+                    return true;
+                default:
+                    return false;
+            }
         }
     }
 
@@ -57,6 +76,13 @@ namespace Vlbs.Protocol
         public bool Closed { get; set; }
         public int OnlyWeaponId { get; set; }
         public bool Bomb2 { get; set; }
+        public string PreviousMap { get; set; } = string.Empty;
+        public string NextMap { get; set; } = string.Empty;
+        public bool Of { get; set; }
+        public byte Ml { get; set; }
+        public int[] C1 { get; set; } = new int[0];
+        public int C2 { get; set; }
+        public string C3 { get; set; } = string.Empty;
     }
 
     public sealed class VlbsRoomRequest
@@ -64,6 +90,7 @@ namespace Vlbs.Protocol
         public ulong RequestId { get; set; }
         public byte Action { get; set; }
         public int RoomId { get; set; }
+        public string RoomName { get; set; } = string.Empty;
         public int TargetAccountId { get; set; }
         public bool Open { get; set; }
         public string Password { get; set; } = string.Empty;
@@ -87,6 +114,13 @@ namespace Vlbs.Protocol
         public int OnlyWeaponId { get; set; }
         public int MasterAccountId { get; set; }
         public ulong Revision { get; set; }
+        public string PreviousMap { get; set; } = string.Empty;
+        public string NextMap { get; set; } = string.Empty;
+        public bool Of { get; set; }
+        public byte Ml { get; set; }
+        public int[] C1 { get; set; } = new int[0];
+        public int C2 { get; set; }
+        public string C3 { get; set; } = string.Empty;
     }
 
     public sealed class VlbsRoomPlayer

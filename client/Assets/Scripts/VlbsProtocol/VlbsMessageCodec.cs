@@ -35,6 +35,9 @@ namespace Vlbs.Protocol
                 case VlbsPacketType.RoomResponse: return VlbsRoomMessages.EncodeResponse((VlbsRoomResponse)message);
                 case VlbsPacketType.RoomSync: return VlbsRoomMessages.EncodeSync((VlbsRoomSync)message);
                 case VlbsPacketType.RoomListPush: return VlbsRoomMessages.EncodeListPush((VlbsRoomListPush)message);
+                case VlbsPacketType.MatchSnapshot: return VlbsMatchMessages.EncodeSnapshot((VlbsMatchSnapshot)message);
+                case VlbsPacketType.RelayRequest: return VlbsMatchMessages.EncodeRelayRequest((VlbsRelayRequest)message);
+                case VlbsPacketType.RelayEvent: return VlbsMatchMessages.EncodeRelayEvent((VlbsRelayEvent)message);
                 case VlbsPacketType.Error: return VlbsMessages.EncodeError((VlbsError)message);
                 default: throw new VlbsProtocolException("Unsupported packet type " + type);
             }
@@ -71,6 +74,9 @@ namespace Vlbs.Protocol
                 case VlbsPacketType.RoomResponse: return VlbsRoomMessages.ParseResponse(payload);
                 case VlbsPacketType.RoomSync: return VlbsRoomMessages.ParseSync(payload);
                 case VlbsPacketType.RoomListPush: return VlbsRoomMessages.ParseListPush(payload);
+                case VlbsPacketType.MatchSnapshot: return VlbsMatchMessages.ParseSnapshot(payload);
+                case VlbsPacketType.RelayRequest: return VlbsMatchMessages.ParseRelayRequest(payload);
+                case VlbsPacketType.RelayEvent: return VlbsMatchMessages.ParseRelayEvent(payload);
                 case VlbsPacketType.Error: return VlbsMessages.ParseError(payload);
                 default: throw new VlbsProtocolException("Unsupported packet type " + type);
             }

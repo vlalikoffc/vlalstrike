@@ -58,7 +58,7 @@ namespace Vlbs.Protocol
         public const int MaxInputBytes = 96;
         public const int MaxCommandBytes = 64;
         public const int MaxStateBytes = 1200;
-        public const int MaxEventBytes = 1200;
+        public const int MaxEventBytes = 4096;
         public const int MaxSnapshotChunkBytes = 24 * 1024;
         public const int MaxSnapshotBytes = 64 * 1024;
         public const int MaxEntities = 512;

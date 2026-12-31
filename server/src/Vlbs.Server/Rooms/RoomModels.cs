@@ -25,6 +25,13 @@ namespace Vlbs.Server.Rooms
         public bool InMatch { get; set; }
         public int OnlyWeaponId;
         public bool Bomb2;
+        public string PreviousMap = string.Empty;
+        public string NextMap = string.Empty;
+        public bool Of = false;
+        public byte Ml = 0;
+        public int[] C1 = new int[0];
+        public int C2 = 0;
+        public string C3 = string.Empty;
         public long MasterAccountId;
         public ulong Revision;
         public DateTimeOffset LastSyncAt;

@@ -35,6 +35,37 @@ namespace Vlbs.Tests
                         Revision = 2,
                         Event = (byte)VlbsRoomSyncEvent.Closed
                     };
+                case VlbsPacketType.MatchSnapshot:
+                    return new VlbsMatchSnapshot
+                    {
+                        RoomId = 1,
+                        SnapshotId = 77,
+                        Seq = 9,
+                        ChunkIndex = 1,
+                        ChunkCount = 3,
+                        TotalBytes = 50000,
+                        Data = new byte[] { 1, 2, 3 }
+                    };
+                case VlbsPacketType.RelayRequest:
+                    return new VlbsRelayRequest
+                    {
+                        RoomId = 1,
+                        EventCode = 200,
+                        Flags = 1,
+                        TargetActor = 2,
+                        Payload = new byte[] { 4, 5, 6 }
+                    };
+                case VlbsPacketType.RelayEvent:
+                    return new VlbsRelayEvent
+                    {
+                        RoomId = 1,
+                        Seq = 10,
+                        SenderActor = 2,
+                        EventCode = 201,
+                        Flags = 0,
+                        TargetActor = 0,
+                        Payload = new byte[] { 7, 8 }
+                    };
                 default:
                     return new VlbsRoomListPush
                     {
@@ -62,7 +93,14 @@ namespace Vlbs.Tests
                 Bomb2 = true,
                 OnlyWeaponId = 7,
                 MasterAccountId = 100,
-                Revision = 9
+                Revision = 9,
+                PreviousMap = "Office",
+                NextMap = "Dust 2",
+                Of = true,
+                Ml = 12,
+                C1 = new[] { 0, 12, 22 },
+                C2 = 123456,
+                C3 = "bundle-url-test"
             };
         }
 

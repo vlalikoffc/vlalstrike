@@ -2,12 +2,15 @@ namespace Vlbs.Protocol
 {
     public static class VlbsRoomMessages
     {
+        private const int MaxCustomModes = 32;
+
         public static byte[] EncodeRequest(VlbsRoomRequest message)
         {
             VlbsWriter writer = new VlbsWriter();
             writer.WriteUInt64(message.RequestId);
             writer.WriteByte(message.Action);
             writer.WriteInt32(message.RoomId);
+            WriteLimitedString(writer, message.RoomName, VlbsConstants.MaxRoomNameLength, "room name");
             writer.WriteInt32(message.TargetAccountId);
             writer.WriteBool(message.Open);
             WriteLimitedString(writer, message.Password, VlbsConstants.MaxRoomPasswordLength, "password");
@@ -36,6 +39,7 @@ namespace Vlbs.Protocol
             }
             message.Action = action;
             message.RoomId = reader.ReadInt32();
+            message.RoomName = ReadLimitedString(reader, VlbsConstants.MaxRoomNameLength, "room name");
             message.TargetAccountId = reader.ReadInt32();
             message.Open = reader.ReadBool();
             message.Password = ReadLimitedString(reader, VlbsConstants.MaxRoomPasswordLength, "password");
@@ -202,6 +206,13 @@ namespace Vlbs.Protocol
             writer.WriteBool(settings.Closed);
             writer.WriteInt32(settings.OnlyWeaponId);
             writer.WriteBool(settings.Bomb2);
+            WriteLimitedString(writer, settings.PreviousMap, VlbsConstants.MaxMapNameLength, "previous map");
+            WriteLimitedString(writer, settings.NextMap, VlbsConstants.MaxMapNameLength, "next map");
+            writer.WriteBool(settings.Of);
+            writer.WriteByte(settings.Ml);
+            VlbsCodecIO.WriteIntArray(writer, settings.C1, MaxCustomModes, "custom modes");
+            writer.WriteInt32(settings.C2);
+            WriteLimitedString(writer, settings.C3, VlbsConstants.MaxStringBytes, "bundle url");
         }
 
         private static VlbsRoomSettings ReadSettings(VlbsReader reader)
@@ -216,6 +227,15 @@ namespace Vlbs.Protocol
             settings.Closed = reader.ReadBool();
             settings.OnlyWeaponId = reader.ReadInt32();
             settings.Bomb2 = reader.ReadBool();
+            settings.PreviousMap = ReadLimitedString(
+                reader, VlbsConstants.MaxMapNameLength, "previous map");
+            settings.NextMap = ReadLimitedString(
+                reader, VlbsConstants.MaxMapNameLength, "next map");
+            settings.Of = reader.ReadBool();
+            settings.Ml = reader.ReadByte();
+            settings.C1 = VlbsCodecIO.ReadIntArray(reader, MaxCustomModes, "custom modes");
+            settings.C2 = reader.ReadInt32();
+            settings.C3 = ReadLimitedString(reader, VlbsConstants.MaxStringBytes, "bundle url");
             return settings;
         }
 
@@ -235,6 +255,13 @@ namespace Vlbs.Protocol
             writer.WriteInt32(summary.OnlyWeaponId);
             writer.WriteInt32(summary.MasterAccountId);
             writer.WriteUInt64(summary.Revision);
+            WriteLimitedString(writer, summary.PreviousMap, VlbsConstants.MaxMapNameLength, "previous map");
+            WriteLimitedString(writer, summary.NextMap, VlbsConstants.MaxMapNameLength, "next map");
+            writer.WriteBool(summary.Of);
+            writer.WriteByte(summary.Ml);
+            VlbsCodecIO.WriteIntArray(writer, summary.C1, MaxCustomModes, "custom modes");
+            writer.WriteInt32(summary.C2);
+            WriteLimitedString(writer, summary.C3, VlbsConstants.MaxStringBytes, "bundle url");
         }
 
         private static VlbsRoomSummary ReadSummary(VlbsReader reader)
@@ -254,6 +281,15 @@ namespace Vlbs.Protocol
             summary.OnlyWeaponId = reader.ReadInt32();
             summary.MasterAccountId = reader.ReadInt32();
             summary.Revision = reader.ReadUInt64();
+            summary.PreviousMap = ReadLimitedString(
+                reader, VlbsConstants.MaxMapNameLength, "previous map");
+            summary.NextMap = ReadLimitedString(
+                reader, VlbsConstants.MaxMapNameLength, "next map");
+            summary.Of = reader.ReadBool();
+            summary.Ml = reader.ReadByte();
+            summary.C1 = VlbsCodecIO.ReadIntArray(reader, MaxCustomModes, "custom modes");
+            summary.C2 = reader.ReadInt32();
+            summary.C3 = ReadLimitedString(reader, VlbsConstants.MaxStringBytes, "bundle url");
             return summary;
         }
 

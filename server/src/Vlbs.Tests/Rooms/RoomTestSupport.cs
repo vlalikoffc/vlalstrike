@@ -213,11 +213,6 @@ namespace Vlbs.Tests
             return Send(client, VlbsRoomAction.SetOpen, requestId, roomId: roomId, open: open);
         }
 
-        public static VlbsRoomResponse StartMatch(TestClient client, int roomId = 0)
-        {
-            return Send(client, VlbsRoomAction.StartMatch, roomId: roomId);
-        }
-
         public static VlbsRoomDetail CreateRoom(
             TestClient client,
             string name,

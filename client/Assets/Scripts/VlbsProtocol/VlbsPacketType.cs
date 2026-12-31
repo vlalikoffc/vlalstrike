@@ -38,6 +38,8 @@ namespace Vlbs.Protocol
         RoomSync = 0x82,
         RoomListPush = 0x83,
         MatchSnapshot = 0x84,
+        RelayRequest = 0x85,
+        RelayEvent = 0x86,
 
         MatchInput = 0x90,
         MatchCommand = 0x91,

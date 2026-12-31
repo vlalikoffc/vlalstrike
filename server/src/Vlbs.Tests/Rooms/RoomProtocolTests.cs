@@ -15,6 +15,8 @@ namespace Vlbs.Tests
             Assert.Equal(0x82, (int)VlbsPacketType.RoomSync);
             Assert.Equal(0x83, (int)VlbsPacketType.RoomListPush);
             Assert.Equal(0x84, (int)VlbsPacketType.MatchSnapshot);
+            Assert.Equal(0x85, (int)VlbsPacketType.RelayRequest);
+            Assert.Equal(0x86, (int)VlbsPacketType.RelayEvent);
             Assert.Equal(0x90, (int)VlbsPacketType.MatchInput);
             Assert.Equal(0x91, (int)VlbsPacketType.MatchCommand);
             Assert.Equal(0x92, (int)VlbsPacketType.MatchState);
@@ -36,9 +38,12 @@ namespace Vlbs.Tests
             Assert.Equal(49, (int)VlbsErrorCode.RoomPasswordRequired);
             Assert.Equal(50, (int)VlbsErrorCode.RoomClosed);
             Assert.Equal(51, (int)VlbsErrorCode.InvalidRoomFilter);
+            Assert.Equal(52, (int)VlbsErrorCode.RelayForbidden);
+            Assert.Equal(53, (int)VlbsErrorCode.SnapshotTooLarge);
+            Assert.Equal(54, (int)VlbsErrorCode.RoomNameTaken);
 
             VlbsErrorCode[] codes = (VlbsErrorCode[])Enum.GetValues(typeof(VlbsErrorCode));
-            Assert.Equal(52, codes.Length);
+            Assert.Equal(55, codes.Length);
             for (int i = 0; i < codes.Length; i++)
             {
                 Assert.Equal(i, (int)codes[i]);
@@ -57,13 +62,25 @@ namespace Vlbs.Tests
             Assert.Equal(2u, VlbsConstants.FeatureMatch);
             Assert.Equal(1536, VlbsConstants.DefaultMaxPlayers);
             Assert.Equal(4096, VlbsConstants.MaxServerPlayers);
+            Assert.Equal(4096, VlbsConstants.MaxEventBytes);
+            Assert.Equal(24 * 1024, VlbsConstants.MaxSnapshotChunkBytes);
+            Assert.Equal(64 * 1024, VlbsConstants.MaxSnapshotBytes);
+            Assert.Equal((byte)11, (byte)VlbsRoomAction.Resync);
+            Assert.Equal((byte)12, (byte)VlbsRoomAction.SetMap);
+            Assert.Equal((byte)13, (byte)VlbsRoomAction.TransferMaster);
+            Assert.False(Enum.IsDefined(typeof(VlbsRoomAction), (byte)10));
 
-            for (byte action = 1; action <= 10; action++)
+            for (byte action = 1; action <= 9; action++)
+            {
+                Assert.True(VlbsRoomActions.IsKnown(action));
+            }
+            for (byte action = 11; action <= 13; action++)
             {
                 Assert.True(VlbsRoomActions.IsKnown(action));
             }
             Assert.False(VlbsRoomActions.IsKnown(0));
-            Assert.False(VlbsRoomActions.IsKnown(11));
+            Assert.False(VlbsRoomActions.IsKnown(10));
+            Assert.False(VlbsRoomActions.IsKnown(14));
             Assert.False(VlbsRoomActions.IsKnown(255));
         }
 
@@ -80,7 +97,14 @@ namespace Vlbs.Tests
                 ClearPassword = true,
                 Closed = true,
                 OnlyWeaponId = 7,
-                Bomb2 = true
+                Bomb2 = true,
+                PreviousMap = "Office",
+                NextMap = "Dust 2",
+                Of = true,
+                Ml = 12,
+                C1 = new[] { 0, 12, 22 },
+                C2 = 123456,
+                C3 = "bundle-url-test"
             };
             VlbsRoomFilter filter = new VlbsRoomFilter
             {
@@ -97,6 +121,7 @@ namespace Vlbs.Tests
                 RequestId = 9001,
                 Action = (byte)VlbsRoomAction.SetSettings,
                 RoomId = 5,
+                RoomName = "Комната 😀",
                 TargetAccountId = 77,
                 Open = true,
                 Password = "join-пароль",
@@ -173,5 +198,62 @@ namespace Vlbs.Tests
             Assert.NotNull(typeof(VlbsRoomSummary).GetProperty("HasPassword"));
         }
 
+        [Fact]
+        public void RelayAndSnapshotMessages_RoundtripThroughCodec()
+        {
+            RoomProtocolChecks.Roundtrip(VlbsPacketType.MatchSnapshot, new VlbsMatchSnapshot
+            {
+                RoomId = 5,
+                SnapshotId = 1234567890123UL,
+                Seq = 42,
+                ChunkIndex = 1,
+                ChunkCount = 3,
+                TotalBytes = 50000,
+                Data = new byte[] { 1, 2, 3, 4 }
+            });
+            RoomProtocolChecks.Roundtrip(VlbsPacketType.RelayRequest, new VlbsRelayRequest
+            {
+                RoomId = 5,
+                EventCode = 200,
+                Flags = 3,
+                TargetActor = 77,
+                Payload = new byte[] { 5, 6, 7 }
+            });
+            RoomProtocolChecks.Roundtrip(VlbsPacketType.RelayEvent, new VlbsRelayEvent
+            {
+                RoomId = 5,
+                Seq = 100,
+                SenderActor = 77,
+                EventCode = 201,
+                Flags = 1,
+                TargetActor = 0,
+                Payload = new byte[] { 8, 9 }
+            });
+        }
+
+        [Fact]
+        public void RelayRouting_MapsEventsToChannelsAndServerOnlyCodes()
+        {
+            Assert.Equal((byte)0, VlbsRelayRouting.ChannelReliable);
+            Assert.Equal((byte)1, VlbsRelayRouting.ChannelUnordered);
+            Assert.Equal((byte)2, VlbsRelayRouting.ChannelEphemeral);
+            Assert.Equal((byte)1, VlbsRelayRouting.ChannelFor(201));
+            foreach (byte code in new byte[]
+                     {
+                         0, 42, 199, 200, 202, 203, 204, 206, 207, 208, 209, 210, 212,
+                         226, 248, 253, 254, 255
+                     })
+            {
+                Assert.Equal((byte)0, VlbsRelayRouting.ChannelFor(code));
+            }
+            foreach (byte code in new byte[] { 42, 200, 201, 202, 203, 204, 206, 207, 208, 209, 210, 212 })
+            {
+                Assert.False(VlbsRelayRouting.IsServerOnly(code));
+            }
+            foreach (byte code in new byte[] { 226, 248, 253, 254, 255 })
+            {
+                Assert.True(VlbsRelayRouting.IsServerOnly(code));
+            }
+        }
     }
 }

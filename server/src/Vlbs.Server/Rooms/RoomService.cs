@@ -129,8 +129,6 @@ namespace Vlbs.Server.Rooms
                     return SetSettings(accountId, peerId, request, isAdmin, now);
                 case VlbsRoomAction.SetOpen:
                     return SetOpen(accountId, peerId, request, now);
-                case VlbsRoomAction.StartMatch:
-                    return Fail(VlbsErrorCode.MatchUnavailable);
                 default:
                     return Fail(VlbsErrorCode.UnknownAction);
             }

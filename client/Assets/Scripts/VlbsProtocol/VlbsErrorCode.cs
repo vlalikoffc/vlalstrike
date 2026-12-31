@@ -56,6 +56,9 @@ namespace Vlbs.Protocol
         CustomMapForbidden = 48,
         RoomPasswordRequired = 49,
         RoomClosed = 50,
-        InvalidRoomFilter = 51
+        InvalidRoomFilter = 51,
+        RelayForbidden = 52,
+        SnapshotTooLarge = 53,
+        RoomNameTaken = 54
     }
 }

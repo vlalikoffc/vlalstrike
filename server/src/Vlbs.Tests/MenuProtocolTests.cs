@@ -50,7 +50,7 @@ namespace Vlbs.Tests
         public void ErrorCodes_AreUniqueContiguousAndRoundtrip()
         {
             VlbsErrorCode[] values = (VlbsErrorCode[])Enum.GetValues(typeof(VlbsErrorCode));
-            Assert.Equal(52, values.Length);
+            Assert.Equal(55, values.Length);
             for (int i = 0; i < values.Length; i++)
             {
                 Assert.Equal(i, (int)values[i]);
