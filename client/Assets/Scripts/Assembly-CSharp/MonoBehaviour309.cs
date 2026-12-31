@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using BSCM.Game;
 using DG.Tweening;
-using ExitGames.Client.Photon;
 using UnityEngine;
 
 public class MonoBehaviour309 : MonoBehaviour109
@@ -255,7 +254,7 @@ public class MonoBehaviour309 : MonoBehaviour109
 		Method05566(Class033.Method01084().Method05811());
 	}
 
-	private void OnPhotonCustomRoomPropertiesChanged(Hashtable hashtable35)
+	private void OnPhotonCustomRoomPropertiesChanged(VlbsProps hashtable35)
 	{
 		if (hashtable35.ContainsKey(Class305.text227))
 		{

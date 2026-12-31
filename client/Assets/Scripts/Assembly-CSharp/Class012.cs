@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using ExitGames.Client.Photon;
 using UnityEngine;
 
 public class Class012 : IComparable<Class012>, IComparable<int>, IEquatable<Class012>, IEquatable<int>
@@ -18,7 +17,7 @@ public class Class012 : IComparable<Class012>, IComparable<int>, IEquatable<Clas
 
 	private bool flag30;
 
-	private Hashtable hashtable1;
+	private VlbsProps hashtable1;
 
 	public int NumberProp5
 	{
@@ -72,7 +71,7 @@ public class Class012 : IComparable<Class012>, IComparable<int>, IEquatable<Clas
 		}
 	}
 
-	public Hashtable HashtableProp1
+	public VlbsProps HashtableProp1
 	{
 		get
 		{
@@ -84,7 +83,7 @@ public class Class012 : IComparable<Class012>, IComparable<int>, IEquatable<Clas
 		}
 	}
 
-	public Hashtable HashtableProp2
+	public VlbsProps HashtableProp2
 	{
 		get
 		{
@@ -150,7 +149,7 @@ public class Class012 : IComparable<Class012>, IComparable<int>, IEquatable<Clas
 	}
 
 	[Obsolete("Please use CustomProperties (updated case for naming).")]
-	public Hashtable HashtableProp3
+	public VlbsProps HashtableProp3
 	{
 		get
 		{
@@ -163,7 +162,7 @@ public class Class012 : IComparable<Class012>, IComparable<int>, IEquatable<Clas
 	}
 
 	[Obsolete("Please use AllProperties (updated case for naming).")]
-	public Hashtable HashtableProp4
+	public VlbsProps HashtableProp4
 	{
 		get
 		{
@@ -207,7 +206,7 @@ public class Class012 : IComparable<Class012>, IComparable<int>, IEquatable<Clas
 		}
 	}
 
-	internal void Method00593(Hashtable hashtable7)
+	internal void Method00593(VlbsProps hashtable7)
 	{
 		Method00595(hashtable7);
 	}
@@ -217,7 +216,7 @@ public class Class012 : IComparable<Class012>, IComparable<int>, IEquatable<Clas
 		return Method00601(Method00620());
 	}
 
-	internal void Method00595(Hashtable hashtable8)
+	internal void Method00595(VlbsProps hashtable8)
 	{
 		hashtable1 = hashtable8;
 	}
@@ -264,7 +263,7 @@ public class Class012 : IComparable<Class012>, IComparable<int>, IEquatable<Clas
 		return text23;
 	}
 
-	internal void Method00600(Hashtable hashtable9)
+	internal void Method00600(VlbsProps hashtable9)
 	{
 		if (hashtable9 != null && hashtable9.Count != 0 && !Method00608().Equals(hashtable9))
 		{
@@ -305,13 +304,13 @@ public class Class012 : IComparable<Class012>, IComparable<int>, IEquatable<Clas
 		return Method00620();
 	}
 
-	public void Method00602(Hashtable hashtable10, Hashtable hashtable11 = null, bool flag672 = false)
+	public void Method00602(VlbsProps hashtable10, VlbsProps hashtable11 = null, bool flag672 = false)
 	{
 		Class078.Method01810("PhotonPlayer.SetCustomProperties");
 		if (hashtable10 != null)
 		{
-			Hashtable hashtable = hashtable10.Method07083();
-			Hashtable hashtable2 = hashtable11.Method07083();
+			VlbsProps hashtable = hashtable10.Method07083();
+			VlbsProps hashtable2 = hashtable11.Method07083();
 			bool flag = hashtable2 == null || hashtable2.Count == 0;
 			bool flag2 = number44 > 0 && !Class033.Method01096();
 			if (flag)
@@ -357,7 +356,7 @@ public class Class012 : IComparable<Class012>, IComparable<int>, IEquatable<Clas
 		return Method00589(number1134);
 	}
 
-	public Hashtable Method00608()
+	public VlbsProps Method00608()
 	{
 		return hashtable1;
 	}
@@ -386,7 +385,7 @@ public class Class012 : IComparable<Class012>, IComparable<int>, IEquatable<Clas
 		return GetHashCode().Equals(number1135);
 	}
 
-	public Hashtable Method00610()
+	public VlbsProps Method00610()
 	{
 		return Method00608();
 	}
@@ -421,15 +420,15 @@ public class Class012 : IComparable<Class012>, IComparable<int>, IEquatable<Clas
 
 	public Class012(bool flag674, int number1137, string text459)
 	{
-		Method00595(new Hashtable());
+		Method00595(new VlbsProps());
 		flag29 = flag674;
 		this.number44 = number1137;
 		text23 = text459;
 	}
 
-	protected internal Class012(bool flag675, int number1138, Hashtable hashtable12)
+	protected internal Class012(bool flag675, int number1138, VlbsProps hashtable12)
 	{
-		Method00595(new Hashtable());
+		Method00595(new VlbsProps());
 		flag29 = flag675;
 		this.number44 = number1138;
 		Method00600(hashtable12);
@@ -470,9 +469,9 @@ public class Class012 : IComparable<Class012>, IComparable<int>, IEquatable<Clas
 		return GetHashCode().CompareTo(number1139);
 	}
 
-	public Hashtable Method00616()
+	public VlbsProps Method00616()
 	{
-		Hashtable hashtable = new Hashtable();
+		VlbsProps hashtable = new VlbsProps();
 		hashtable.Method07081(Method00608());
 		hashtable[byte.MaxValue] = Method00599();
 		return hashtable;
@@ -483,7 +482,7 @@ public class Class012 : IComparable<Class012>, IComparable<int>, IEquatable<Clas
 		return Class033.class378_1.Method07350() == Method00620();
 	}
 
-	public Hashtable Method00618()
+	public VlbsProps Method00618()
 	{
 		return Method00616();
 	}
@@ -508,9 +507,9 @@ public class Class012 : IComparable<Class012>, IComparable<int>, IEquatable<Clas
 	}
 
 	[SpecialName]
-	public Hashtable Method00621()
+	public VlbsProps Method00621()
 	{
-		Hashtable hashtable = new Hashtable();
+		VlbsProps hashtable = new VlbsProps();
 		hashtable.Method07081(Method00608());
 		hashtable[(byte)195] = Method00599();
 		return hashtable;

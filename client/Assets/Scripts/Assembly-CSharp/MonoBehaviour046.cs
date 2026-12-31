@@ -71,7 +71,7 @@ public class MonoBehaviour046 : MonoBehaviour109, Interface007
 	{
 	}
 
-	public virtual void OnPhotonCustomRoomPropertiesChanged(Hashtable hashtable21)
+	public virtual void OnPhotonCustomRoomPropertiesChanged(VlbsProps hashtable21)
 	{
 	}
 

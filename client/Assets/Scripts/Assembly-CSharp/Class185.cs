@@ -1,5 +1,4 @@
 using System;
-using ExitGames.Client.Photon;
 
 public static class Class185
 {
@@ -84,7 +83,7 @@ public static class Class185
 
 	public static void Method03912(this Class012 class012_102)
 	{
-		Hashtable hashtable = new Hashtable();
+		VlbsProps hashtable = new VlbsProps();
 		hashtable[Class305.text216] = (byte)0;
 		class012_102.Method00602(hashtable);
 		if (class012_102.flag29)

@@ -1,10 +1,9 @@
 using System;
 using System.Runtime.CompilerServices;
-using ExitGames.Client.Photon;
 
 public class Class329
 {
-	private Hashtable hashtable6 = new Hashtable();
+	private VlbsProps hashtable6 = new VlbsProps();
 
 	protected byte byteValue171;
 
@@ -56,7 +55,7 @@ public class Class329
 		}
 	}
 
-	public Hashtable HashtableProp6
+	public VlbsProps HashtableProp6
 	{
 		get
 		{
@@ -121,7 +120,7 @@ public class Class329
 	}
 
 	[Obsolete("Please use CustomProperties (updated case for naming).")]
-	public Hashtable HashtableProp7
+	public VlbsProps HashtableProp7
 	{
 		get
 		{
@@ -239,7 +238,7 @@ public class Class329
 		return flag522;
 	}
 
-	protected internal Class329(string text1677, Hashtable hashtable37)
+	protected internal Class329(string text1677, VlbsProps hashtable37)
 	{
 		Method00600(hashtable37);
 		text259 = text1677;
@@ -250,7 +249,7 @@ public class Class329
 		flag521 = flag1319;
 	}
 
-	public Hashtable Method00608()
+	public VlbsProps Method00608()
 	{
 		return hashtable6;
 	}
@@ -275,7 +274,7 @@ public class Class329
 		Method06324(number2698);
 	}
 
-	protected internal void Method00600(Hashtable hashtable38)
+	protected internal void Method00600(VlbsProps hashtable38)
 	{
 		if (hashtable38 == null || hashtable38.Count == 0 || hashtable6.Equals(hashtable38))
 		{
@@ -372,7 +371,7 @@ public class Class329
 		return string.Format("Room: '{0}' {1},{2} {4}/{3} players.\ncustomProps: {5}", text259, (!flag519) ? "hidden" : "visible", (!flag518) ? "closed" : "open", byteValue171, Method00798(), hashtable6.Method00612());
 	}
 
-	public Hashtable Method00610()
+	public VlbsProps Method00610()
 	{
 		return Method00608();
 	}

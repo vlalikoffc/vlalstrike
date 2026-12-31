@@ -41,7 +41,7 @@ public interface Interface007
 
 	void OnPhotonMaxCccuReached();
 
-	void OnPhotonCustomRoomPropertiesChanged(Hashtable hashtable22);
+	void OnPhotonCustomRoomPropertiesChanged(VlbsProps hashtable22);
 
 	void OnPhotonPlayerPropertiesChanged(object[] arrayOfObject33);
 

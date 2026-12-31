@@ -1194,7 +1194,7 @@ internal class Class378 : Class175, IPhotonPeerListener
 		{
 			return false;
 		}
-		if (flag1426 && !Method03577(208, new Hashtable { 
+		if (flag1426 && !Method03577(208, new VlbsProps {
 		{
 			arrayOfObject9[1],
 			number3044
@@ -1450,10 +1450,10 @@ internal class Class378 : Class175, IPhotonPeerListener
 		Class078.Method01811();
 	}
 
-	internal Hashtable Method07309(string text1801, Vector3 vector3_462, Quaternion rotation63, byte byteValue289, int[] arrayOfNumber50, object[] arrayOfObject50, bool flag1428)
+	internal VlbsProps Method07309(string text1801, Vector3 vector3_462, Quaternion rotation63, byte byteValue289, int[] arrayOfNumber50, object[] arrayOfObject50, bool flag1428)
 	{
 		int num = arrayOfNumber50[0];
-		Hashtable hashtable = new Hashtable();
+		VlbsProps hashtable = new VlbsProps();
 		hashtable[arrayOfObject9[0]] = text1801;
 		if (vector3_462 != Vector3.zero)
 		{
@@ -1520,7 +1520,7 @@ internal class Class378 : Class175, IPhotonPeerListener
 		else if (Method07365() != null)
 		{
 			Method07365().Method00609(Method07311());
-			Hashtable hashtable = new Hashtable();
+			VlbsProps hashtable = new VlbsProps();
 			hashtable[byte.MaxValue] = Method07311();
 			if (Method07365().Method00620() > 0)
 			{
@@ -1548,14 +1548,14 @@ internal class Class378 : Class175, IPhotonPeerListener
 
 	private void Method07313(int number3049, int number3048, bool flag1429)
 	{
-		Hashtable hashtable = new Hashtable();
+		VlbsProps hashtable = new VlbsProps();
 		hashtable[arrayOfObject9[7]] = number3049;
 		Class112 class112_16 = new Class112();
 		class112_16.eventCaching1 = EventCaching.RemoveFromRoomCache;
 		class112_16.arrayOfNumber7 = new int[1] { number3048 };
 		Class112 class112_17 = class112_16;
 		Method03577(202, hashtable, true, class112_17);
-		Hashtable hashtable2 = new Hashtable();
+		VlbsProps hashtable2 = new VlbsProps();
 		hashtable2[arrayOfObject9[0]] = number3049;
 		class112_17 = null;
 		if (!flag1429)
@@ -1569,7 +1569,7 @@ internal class Class378 : Class175, IPhotonPeerListener
 
 	public void Method07314(MonoBehaviour346 monoBehaviour346_14)
 	{
-		Hashtable hashtable = new Hashtable();
+		VlbsProps hashtable = new VlbsProps();
 		hashtable[arrayOfObject9[0]] = monoBehaviour346_14.Method06017();
 		Class112 class112_18 = new Class112();
 		class112_18.eventCaching1 = EventCaching.RemoveFromRoomCache;
@@ -1690,11 +1690,11 @@ internal class Class378 : Class175, IPhotonPeerListener
 		case 230:
 		{
 			dictionary130 = new Dictionary<string, Class329>();
-			Hashtable hashtable3 = (Hashtable)eventData1[222];
+			VlbsProps hashtable3 = (VlbsProps)eventData1[222];
 			foreach (object key in hashtable3.Keys)
 			{
 				string text2 = (string)key;
-				dictionary130[text2] = new Class329(text2, (Hashtable)hashtable3[key]);
+				dictionary130[text2] = new Class329(text2, (VlbsProps)hashtable3[key]);
 			}
 			arrayOfClass329_3 = new Class329[dictionary130.Count];
 			dictionary130.Values.CopyTo(arrayOfClass329_3, 0);
@@ -1703,11 +1703,11 @@ internal class Class378 : Class175, IPhotonPeerListener
 		}
 		case 229:
 		{
-			Hashtable hashtable2 = (Hashtable)eventData1[222];
+			VlbsProps hashtable2 = (VlbsProps)eventData1[222];
 			foreach (object key2 in hashtable2.Keys)
 			{
 				string text = (string)key2;
-				Class329 class329_45 = new Class329(text, (Hashtable)hashtable2[key2]);
+				Class329 class329_45 = new Class329(text, (VlbsProps)hashtable2[key2]);
 				if (class329_45.Method06318())
 				{
 					dictionary130.Remove(text);
@@ -1730,7 +1730,7 @@ internal class Class378 : Class175, IPhotonPeerListener
 		case byte.MaxValue:
 		{
 			bool flag = false;
-			Hashtable hashtable49 = (Hashtable)eventData1[249];
+			VlbsProps hashtable49 = (VlbsProps)eventData1[249];
 			if (class012_215 == null)
 			{
 				bool flag1582 = Method07365().Method00620() == num;
@@ -1773,15 +1773,15 @@ internal class Class378 : Class175, IPhotonPeerListener
 		case 253:
 		{
 			int num7 = (int)eventData1[253];
-			Hashtable hashtable50 = null;
-			Hashtable hashtable51 = null;
+			VlbsProps hashtable50 = null;
+			VlbsProps hashtable51 = null;
 			if (num7 == 0)
 			{
-				hashtable50 = (Hashtable)eventData1[251];
+				hashtable50 = (VlbsProps)eventData1[251];
 			}
 			else
 			{
-				hashtable51 = (Hashtable)eventData1[251];
+				hashtable51 = (VlbsProps)eventData1[251];
 			}
 			Method07319(hashtable50, hashtable51, num7);
 			break;
@@ -1816,7 +1816,7 @@ internal class Class378 : Class175, IPhotonPeerListener
 			break;
 		}
 		case 202:
-			Method07330((Hashtable)eventData1[245], class012_215, null);
+			Method07330((VlbsProps)eventData1[245], class012_215, null);
 			break;
 		case 203:
 			if (class012_215 == null || !class012_215.Method00617())
@@ -1832,7 +1832,7 @@ internal class Class378 : Class175, IPhotonPeerListener
 			break;
 		case 207:
 		{
-			Hashtable hashtable = (Hashtable)eventData1[245];
+			VlbsProps hashtable = (VlbsProps)eventData1[245];
 			int num3 = (int)hashtable[arrayOfObject9[0]];
 			if (num3 >= 0)
 			{
@@ -1848,7 +1848,7 @@ internal class Class378 : Class175, IPhotonPeerListener
 		}
 		case 204:
 		{
-			Hashtable hashtable = (Hashtable)eventData1[245];
+			VlbsProps hashtable = (VlbsProps)eventData1[245];
 			int num8 = (int)hashtable[arrayOfObject9[0]];
 			MonoBehaviour346 value = null;
 			if (dictionary132.TryGetValue(num8, out value))
@@ -1863,7 +1863,7 @@ internal class Class378 : Class175, IPhotonPeerListener
 		}
 		case 208:
 		{
-			Hashtable hashtable = (Hashtable)eventData1[245];
+			VlbsProps hashtable = (VlbsProps)eventData1[245];
 			int number3609 = (int)hashtable[arrayOfObject9[1]];
 			Method01178(number3609, false);
 			break;
@@ -1995,7 +1995,7 @@ internal class Class378 : Class175, IPhotonPeerListener
 		return arrayOfObject52;
 	}
 
-	private void Method07319(Hashtable hashtable39, Hashtable hashtable40, int number3051)
+	private void Method07319(VlbsProps hashtable39, VlbsProps hashtable40, int number3051)
 	{
 		if (hashtable40 != null && hashtable40.Count > 0)
 		{
@@ -2004,7 +2004,7 @@ internal class Class378 : Class175, IPhotonPeerListener
 				Class012 class012_216 = Method07293(number3051);
 				if (class012_216 != null)
 				{
-					Hashtable hashtable = Method07345(hashtable40, number3051);
+					VlbsProps hashtable = Method07345(hashtable40, number3051);
 					class012_216.Method00600(hashtable);
 					Method07326(PhotonNetworkingMessage.OnPhotonPlayerPropertiesChanged, class012_216, hashtable);
 				}
@@ -2014,7 +2014,7 @@ internal class Class378 : Class175, IPhotonPeerListener
 				foreach (object key in hashtable40.Keys)
 				{
 					int num = (int)key;
-					Hashtable hashtable2 = (Hashtable)hashtable40[key];
+					VlbsProps hashtable2 = (VlbsProps)hashtable40[key];
 					string text2067 = (string)hashtable2[byte.MaxValue];
 					Class012 iIIIIJJJJIJIJJJIJJIJIJIIIJJJIJJIJIJJJJIJJIIJJII2 = Method07293(num);
 					if (iIIIIJJJJIJIJJJIJJIJIJIIIJJJIJJIJIJJJJIJJIIJJII2 == null)
@@ -2164,8 +2164,8 @@ internal class Class378 : Class175, IPhotonPeerListener
 			}
 			int number3610 = (int)operationResponse4[254];
 			Method07287(number3610);
-			Hashtable hashtable52 = (Hashtable)operationResponse4[249];
-			Hashtable hashtable53 = (Hashtable)operationResponse4[248];
+			VlbsProps hashtable52 = (VlbsProps)operationResponse4[249];
+			VlbsProps hashtable53 = (VlbsProps)operationResponse4[248];
 			Method07319(hashtable53, hashtable52, 0);
 			if (!Method07329().Method06320())
 			{
@@ -2341,7 +2341,7 @@ internal class Class378 : Class175, IPhotonPeerListener
 		case PhotonNetworkingMessage.OnPhotonCustomRoomPropertiesChanged:
 			if (Class033.delegate019_1 != null)
 			{
-				Class033.delegate019_1((Hashtable)arrayOfObject55[0]);
+				Class033.delegate019_1((VlbsProps)arrayOfObject55[0]);
 			}
 			break;
 		case PhotonNetworkingMessage.OnPhotonPlayerPropertiesChanged:
@@ -2584,7 +2584,7 @@ internal class Class378 : Class175, IPhotonPeerListener
 		Method07348(true);
 	}
 
-	internal GameObject Method07330(Hashtable hashtable41, Class012 class012_184, GameObject gameObject414)
+	internal GameObject Method07330(VlbsProps hashtable41, Class012 class012_184, GameObject gameObject414)
 	{
 		string text = (string)hashtable41[arrayOfObject9[0]];
 		int number3611 = (int)hashtable41[arrayOfObject9[6]];
@@ -3109,11 +3109,11 @@ internal class Class378 : Class175, IPhotonPeerListener
 		}
 	}
 
-	private Hashtable Method07345(Hashtable hashtable42, int number3058)
+	private VlbsProps Method07345(VlbsProps hashtable42, int number3058)
 	{
 		if (hashtable42.ContainsKey(number3058))
 		{
-			return (Hashtable)hashtable42[number3058];
+			return (VlbsProps)hashtable42[number3058];
 		}
 		return hashtable42;
 	}
@@ -3242,13 +3242,13 @@ internal class Class378 : Class175, IPhotonPeerListener
 		return Method03566(text290, Method07299(), class120_10, Method01075().ToString(), encryptionMode1, Class033.serverSettings1.Protocol);
 	}
 
-	private Hashtable Method07354()
+	private VlbsProps Method07354()
 	{
 		if (Class033.Method01085() != null)
 		{
 			return Class033.Method01085().Method00616();
 		}
-		Hashtable hashtable = new Hashtable();
+		VlbsProps hashtable = new VlbsProps();
 		hashtable[byte.MaxValue] = Method07311();
 		return hashtable;
 	}
@@ -3766,11 +3766,11 @@ internal class Class378 : Class175, IPhotonPeerListener
 				break;
 			}
 			dictionary130 = new Dictionary<string, Class329>();
-			Hashtable hashtable = (Hashtable)operationResponse5[222];
+			VlbsProps hashtable = (VlbsProps)operationResponse5[222];
 			foreach (object key in hashtable.Keys)
 			{
 				string text = (string)key;
-				dictionary130[text] = new Class329(text, (Hashtable)hashtable[key]);
+				dictionary130[text] = new Class329(text, (VlbsProps)hashtable[key]);
 			}
 			arrayOfClass329_3 = new Class329[dictionary130.Count];
 			dictionary130.Values.CopyTo(arrayOfClass329_3, 0);
@@ -3791,8 +3791,8 @@ internal class Class378 : Class175, IPhotonPeerListener
 			break;
 		case 251:
 		{
-			Hashtable hashtable54 = (Hashtable)operationResponse5[249];
-			Hashtable hashtable55 = (Hashtable)operationResponse5[248];
+			VlbsProps hashtable54 = (VlbsProps)operationResponse5[249];
+			VlbsProps hashtable55 = (VlbsProps)operationResponse5[248];
 			Method07319(hashtable55, hashtable54, 0);
 			break;
 		}
@@ -3884,7 +3884,7 @@ internal class Class378 : Class175, IPhotonPeerListener
 
 	private void Method07363(int number3065)
 	{
-		Hashtable hashtable = new Hashtable();
+		VlbsProps hashtable = new VlbsProps();
 		hashtable[arrayOfObject9[0]] = number3065;
 		Method03577(207, hashtable, true, null);
 	}
@@ -3951,7 +3951,7 @@ internal class Class378 : Class175, IPhotonPeerListener
 				return;
 			}
 		}
-		Hashtable hashtable = new Hashtable();
+		VlbsProps hashtable = new VlbsProps();
 		if (value384 is int)
 		{
 			hashtable["s"] = (int)value384;
@@ -4021,19 +4021,19 @@ internal class Class378 : Class175, IPhotonPeerListener
 
 	private void Method07372()
 	{
-		Hashtable hashtable = new Hashtable();
+		VlbsProps hashtable = new VlbsProps();
 		hashtable[arrayOfObject9[0]] = -1;
 		Method03577(207, hashtable, true, null);
 	}
 
 	public bool Method01178(int number3070)
 	{
-		Hashtable hashtable = new Hashtable();
+		VlbsProps hashtable = new VlbsProps();
 		hashtable.Add((byte)248, number3070);
-		Hashtable hashtable56 = hashtable;
-		hashtable = new Hashtable();
+		VlbsProps hashtable56 = hashtable;
+		hashtable = new VlbsProps();
 		hashtable.Add((byte)248, Method07350());
-		Hashtable hashtable57 = hashtable;
+		VlbsProps hashtable57 = hashtable;
 		return Method03579(hashtable56, hashtable57);
 	}
 }

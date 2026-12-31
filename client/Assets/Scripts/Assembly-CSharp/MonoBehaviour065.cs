@@ -521,7 +521,7 @@ public class MonoBehaviour065 : MonoBehaviour
 			Class033.Method01152();
 		}
 		MonoBehaviour003.Method00327(Class214.Method00607(Class243.Method04914("Y/4dMbkMhw==")) + Class243.Method04914("Ab9S"));
-		Hashtable hashtable47 = Class033.Method01084().Method05816(string.Empty, gameMode8, false);
+		VlbsProps hashtable47 = Class033.Method01084().Method05816(string.Empty, gameMode8, false);
 		Class321 class321_10 = new Class321();
 		class321_10.byteValue166 = 1;
 		class321_10.Method00806(false);
@@ -587,7 +587,7 @@ public class MonoBehaviour065 : MonoBehaviour
 			Class033.Method01152();
 		}
 		MonoBehaviour003.Method00328(Class214.Method00607(Class243.Method04914("Item")) + Class243.Method04914("Japan"));
-		Hashtable hashtable48 = Class033.Method01084().Method05816(string.Empty, gameMode9, false);
+		VlbsProps hashtable48 = Class033.Method01084().Method05816(string.Empty, gameMode9, false);
 		Class321 class321_11 = new Class321();
 		class321_11.byteValue166 = 1;
 		class321_11.Method00806(true);
@@ -616,7 +616,7 @@ public class MonoBehaviour065 : MonoBehaviour
 		Class033.Method01085().Method03912();
 		number1480 = ((!(text651 == Class243.Method04914("GqEoJ7ESkw=="))) ? Mathf.Clamp(number1480, 4, 12) : Mathf.Clamp(number1480, 4, 32));
 		text47 = text651;
-		Hashtable hashtable = Class033.Method01084().Method05816(text653, gameMode10, false);
+		VlbsProps hashtable = Class033.Method01084().Method05816(text653, gameMode10, false);
 		if (gameMode10 == GameMode.Only)
 		{
 			hashtable[Class305.text226] = (byte)MonoBehaviour352.Method05813();
@@ -736,7 +736,7 @@ public class MonoBehaviour065 : MonoBehaviour
 		Class033.Method01085().Method05806(CryptoInt2.Method00074(MonoBehaviour047.monoBehaviour047_1.accountData1.ID));
 		Class033.Method01085().Method03912();
 		text47 = text655;
-		Hashtable hashtable = Class033.Method01084().Method05816(Class243.Method04914("QPca"), gameMode11, true);
+		VlbsProps hashtable = Class033.Method01084().Method05816(Class243.Method04914("QPca"), gameMode11, true);
 		hashtable[Class305.text231] = (byte)MonoBehaviour047.Method01572();
 		Class321 class321_13 = new Class321();
 		class321_13.byteValue166 = 12;

@@ -96,9 +96,9 @@ public static class Class370
 		return string.Join(", ", array);
 	}
 
-	public static ExitGames.Client.Photon.Hashtable Method07083(this IDictionary iDictionary11)
+	public static VlbsProps Method07083(this IDictionary iDictionary11)
 	{
-		ExitGames.Client.Photon.Hashtable hashtable = new ExitGames.Client.Photon.Hashtable();
+		VlbsProps hashtable = new VlbsProps();
 		if (iDictionary11 != null)
 		{
 			foreach (object key in iDictionary11.Keys)

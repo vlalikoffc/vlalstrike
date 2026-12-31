@@ -1,4 +1,3 @@
-using ExitGames.Client.Photon;
 
 internal class Class202
 {
@@ -8,7 +7,7 @@ internal class Class202
 
 	public Class173 class173_2;
 
-	public Hashtable hashtable4;
+	public VlbsProps hashtable4;
 
 	public bool flag328 = true;
 

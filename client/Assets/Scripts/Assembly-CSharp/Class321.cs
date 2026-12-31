@@ -1,6 +1,5 @@
 using System;
 using System.Runtime.CompilerServices;
-using ExitGames.Client.Photon;
 
 public class Class321
 {
@@ -16,7 +15,7 @@ public class Class321
 
 	private bool flag503 = Class033.Method01100();
 
-	public Hashtable hashtable5;
+	public VlbsProps hashtable5;
 
 	public string[] arrayOfText16 = new string[0];
 
@@ -149,7 +148,7 @@ public class Class321
 	}
 
 	[Obsolete("Use property with uppercase naming instead.")]
-	public Hashtable HashtableProp5
+	public VlbsProps HashtableProp5
 	{
 		get
 		{
@@ -261,7 +260,7 @@ public class Class321
 		byteValue166 = byteValue251;
 	}
 
-	public Hashtable Method06139()
+	public VlbsProps Method06139()
 	{
 		return hashtable5;
 	}
@@ -282,7 +281,7 @@ public class Class321
 		return flag505;
 	}
 
-	public void Method06143(Hashtable hashtable36)
+	public void Method06143(VlbsProps hashtable36)
 	{
 		hashtable5 = hashtable36;
 	}

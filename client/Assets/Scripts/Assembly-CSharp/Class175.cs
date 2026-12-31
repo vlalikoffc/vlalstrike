@@ -26,7 +26,7 @@ internal class Class175 : PhotonPeer
 		}
 	}
 
-	protected internal bool Method03563(Hashtable hashtable23, Hashtable hashtable24 = null, bool flag932 = false)
+	protected internal bool Method03563(VlbsProps hashtable23, VlbsProps hashtable24 = null, bool flag932 = false)
 	{
 		if ((int)DebugOut >= 2)
 		{
@@ -48,12 +48,12 @@ internal class Class175 : PhotonPeer
 
 	protected internal void Method03564(byte byteValue224, object value250)
 	{
-		Hashtable hashtable = new Hashtable();
+		VlbsProps hashtable = new VlbsProps();
 		hashtable[byteValue224] = value250;
 		Method03579(hashtable);
 	}
 
-	protected internal bool Method03565(int number1919, Hashtable hashtable25, Hashtable hashtable26 = null, bool flag933 = false)
+	protected internal bool Method03565(int number1919, VlbsProps hashtable25, VlbsProps hashtable26 = null, bool flag933 = false)
 	{
 		if ((int)DebugOut >= 3)
 		{
@@ -227,7 +227,7 @@ internal class Class175 : PhotonPeer
 		return OpCustom(218, dictionary56, true);
 	}
 
-	public bool Method03570(int number1920, Hashtable hashtable27)
+	public bool Method03570(int number1920, VlbsProps hashtable27)
 	{
 		return Method03565(number1920, hashtable27.Method07083());
 	}
@@ -351,7 +351,7 @@ internal class Class175 : PhotonPeer
 		{
 			base.Listener.DebugReturn(DebugLevel.INFO, "OpJoinRandomRoom()");
 		}
-		Hashtable hashtable = new Hashtable();
+		VlbsProps hashtable = new VlbsProps();
 		hashtable.Method07082(opJoinRandomRoomParams1.ExpectedCustomRoomProperties);
 		if (opJoinRandomRoomParams1.ExpectedMaxPlayers > 0)
 		{
@@ -433,7 +433,7 @@ internal class Class175 : PhotonPeer
 		return OpCustom(222, dictionary, true);
 	}
 
-	protected internal bool Method03579(Hashtable hashtable28, Hashtable hashtable29 = null, bool flag938 = false)
+	protected internal bool Method03579(VlbsProps hashtable28, VlbsProps hashtable29 = null, bool flag938 = false)
 	{
 		if ((int)DebugOut >= 3)
 		{
@@ -459,7 +459,7 @@ internal class Class175 : PhotonPeer
 		{
 			class321_8 = new Class321();
 		}
-		Hashtable hashtable = new Hashtable();
+		VlbsProps hashtable = new VlbsProps();
 		hashtable[(byte)253] = class321_8.Method00800();
 		hashtable[(byte)254] = class321_8.Method00785();
 		hashtable[(byte)250] = ((class321_8.arrayOfText16 != null) ? class321_8.arrayOfText16 : new string[0]);
@@ -545,7 +545,7 @@ internal class Class175 : PhotonPeer
 		{
 			class321_9 = new Class321();
 		}
-		Hashtable hashtable = new Hashtable();
+		VlbsProps hashtable = new VlbsProps();
 		hashtable[(byte)64] = class321_9.Method00800();
 		hashtable[(byte)25] = class321_9.Method00785();
 		hashtable[(byte)80] = ((class321_9.arrayOfText16 != null) ? class321_9.arrayOfText16 : new string[0]);
@@ -598,7 +598,7 @@ internal class Class175 : PhotonPeer
 		return base.UsedProtocol == ConnectionProtocol.WebSocketSecure;
 	}
 
-	public bool Method03584(Hashtable hashtable30, bool flag939, byte byteValue226)
+	public bool Method03584(VlbsProps hashtable30, bool flag939, byte byteValue226)
 	{
 		return Method03579(hashtable30.Method07083(), null, true);
 	}
@@ -619,12 +619,12 @@ internal class Class175 : PhotonPeer
 		return OpCustom(229, dictionary, true);
 	}
 
-	public bool Method03586(Hashtable hashtable31, bool flag940, byte byteValue227)
+	public bool Method03586(VlbsProps hashtable31, bool flag940, byte byteValue227)
 	{
 		return Method03579(hashtable31.Method07083());
 	}
 
-	public bool Method03587(int number1921, Hashtable hashtable32)
+	public bool Method03587(int number1921, VlbsProps hashtable32)
 	{
 		return Method03565(number1921, hashtable32.Method07083());
 	}

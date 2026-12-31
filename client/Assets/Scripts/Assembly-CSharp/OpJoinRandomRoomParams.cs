@@ -1,8 +1,7 @@
-using ExitGames.Client.Photon;
 
 internal class OpJoinRandomRoomParams
 {
-	public Hashtable ExpectedCustomRoomProperties;
+	public VlbsProps ExpectedCustomRoomProperties;
 
 	public byte ExpectedMaxPlayers;
 

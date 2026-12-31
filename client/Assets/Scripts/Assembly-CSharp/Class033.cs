@@ -15,7 +15,7 @@ public static class Class033
 
 	public delegate void Delegate018(short shortValue12, string text551);
 
-	public delegate void Delegate019(Hashtable hashtable17);
+	public delegate void Delegate019(VlbsProps hashtable17);
 
 	public delegate void Delegate020(string text552);
 
@@ -667,7 +667,6 @@ public static class Class033
 		stopwatch1 = new Stopwatch();
 		stopwatch1.Start();
 		class378_1.LocalMsTimestampDelegate = () => (int)stopwatch1.ElapsedMilliseconds;
-		Class372.Method01561();
 	}
 
 	[MethodImpl(MethodImplOptions.Synchronized)]
@@ -1563,12 +1562,12 @@ public static class Class033
 		return Method01157(null, 0, MatchmakingMode.FillRoom, null, null);
 	}
 
-	public static bool Method01157(Hashtable hashtable18, byte byteValue204)
+	public static bool Method01157(VlbsProps hashtable18, byte byteValue204)
 	{
 		return Method01157(hashtable18, byteValue204, MatchmakingMode.FillRoom, null, null);
 	}
 
-	public static bool Method01157(Hashtable hashtable19, byte byteValue205, MatchmakingMode matchmakingMode1, Class173 class173_9, string text571, string[] arrayOfText47 = null)
+	public static bool Method01157(VlbsProps hashtable19, byte byteValue205, MatchmakingMode matchmakingMode1, Class173 class173_9, string text571, string[] arrayOfText47 = null)
 	{
 		if (Method01096())
 		{
@@ -1701,11 +1700,11 @@ public static class Class033
 		return class378_1.arrayOfClass329_3;
 	}
 
-	public static void Method01165(Hashtable hashtable20)
+	public static void Method01165(VlbsProps hashtable20)
 	{
 		if (hashtable20 == null)
 		{
-			hashtable20 = new Hashtable();
+			hashtable20 = new VlbsProps();
 			foreach (object key in Method01085().Method00608().Keys)
 			{
 				hashtable20[(string)key] = null;
@@ -1725,7 +1724,7 @@ public static class Class033
 	{
 		if (arrayOfText48 == null || arrayOfText48.Length == 0 || Method01085().Method00608() == null)
 		{
-			Method01085().Method00595(new Hashtable());
+			Method01085().Method00595(new VlbsProps());
 			return;
 		}
 		foreach (string key in arrayOfText48)
@@ -1861,7 +1860,7 @@ public static class Class033
 		{
 			array2[i] = Method01168(Method01085().Method00620());
 		}
-		Hashtable hashtable43 = class378_1.Method07309(text576, vector3_214, rotation23, byteValue208, array2, arrayOfObject18, false);
+		VlbsProps hashtable43 = class378_1.Method07309(text576, vector3_214, rotation23, byteValue208, array2, arrayOfObject18, false);
 		return class378_1.Method07330(hashtable43, class378_1.Method07365(), value);
 	}
 
@@ -1903,7 +1902,7 @@ public static class Class033
 			UnityEngine.Debug.LogError("Failed to InstantiateSceneObject prefab: " + text577 + ". No ViewIDs are free to use. Max is: " + number82);
 			return null;
 		}
-		Hashtable hashtable44 = class378_1.Method07309(text577, vector3_215, rotation24, byteValue209, array2, arrayOfObject19, true);
+		VlbsProps hashtable44 = class378_1.Method07309(text577, vector3_215, rotation24, byteValue209, array2, arrayOfObject19, true);
 		return class378_1.Method07330(hashtable44, class378_1.Method07365(), value);
 	}
 
@@ -1964,12 +1963,12 @@ public static class Class033
 		}
 		if (Method01084().Method06320())
 		{
-			Hashtable hashtable = new Hashtable();
+			VlbsProps hashtable = new VlbsProps();
 			hashtable.Add((byte)248, class012_42.Method00620());
-			Hashtable hashtable45 = hashtable;
-			hashtable = new Hashtable();
+			VlbsProps hashtable45 = hashtable;
+			hashtable = new VlbsProps();
 			hashtable.Add((byte)248, class378_1.Method07350());
-			Hashtable hashtable46 = hashtable;
+			VlbsProps hashtable46 = hashtable;
 			return class378_1.Method03579(hashtable45, hashtable46);
 		}
 		if (!Method00622())

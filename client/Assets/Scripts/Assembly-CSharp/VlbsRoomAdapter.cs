@@ -1,4 +1,3 @@
-using ExitGames.Client.Photon;
 using Vlbs.Protocol;
 
 public sealed class VlbsRoomInfo : Class329
@@ -11,9 +10,9 @@ public sealed class VlbsRoomInfo : Class329
         Summary = summary;
     }
 
-    private static Hashtable BuildProps(VlbsRoomSummary summary)
+    private static VlbsProps BuildProps(VlbsRoomSummary summary)
     {
-        Hashtable props = new Hashtable();
+        VlbsProps props = new VlbsProps();
         if (summary == null)
         {
             return props;

@@ -1,167 +1,91 @@
 using System.Collections.Generic;
-using ExitGames.Client.Photon;
 using UnityEngine;
 
 internal static class Class372
 {
-	public static readonly byte[] arrayOfbyteValue21 = new byte[12];
+	public const byte TypeVector2 = 87;
 
-	public static readonly byte[] arrayOfbyteValue22 = new byte[8];
+	public const byte TypeVector3 = 86;
 
-	public static readonly byte[] arrayOfbyteValue23 = new byte[16];
+	public const byte TypeQuaternion = 81;
 
-	public static readonly byte[] arrayOfbyteValue24 = new byte[4];
-
-	internal static void Method01561()
+	public static byte[] WriteVector2(Vector2 value)
 	{
-		PhotonPeer.RegisterType(typeof(Vector2), 87, Method07182, Method07183);
-		PhotonPeer.RegisterType(typeof(Vector3), 86, Method07180, Method07181);
-		PhotonPeer.RegisterType(typeof(Quaternion), 81, Method07184, Method07185);
+		byte[] buffer = new byte[8];
+		int offset = 0;
+		VlbsBinary.WriteFloat(buffer, ref offset, value.x);
+		VlbsBinary.WriteFloat(buffer, ref offset, value.y);
+		return buffer;
 	}
 
-	private static short Method07180(StreamBuffer streamBuffer1, object value358)
+	public static Vector2 ReadVector2(byte[] buffer)
 	{
-		Vector3 vector = (Vector3)value358;
-		int targetOffset = 0;
-		lock (arrayOfbyteValue21)
-		{
-			byte[] arrayOfbyteValue180 = arrayOfbyteValue21;
-			Protocol.Serialize(vector.x, arrayOfbyteValue180, ref targetOffset);
-			Protocol.Serialize(vector.y, arrayOfbyteValue180, ref targetOffset);
-			Protocol.Serialize(vector.z, arrayOfbyteValue180, ref targetOffset);
-			streamBuffer1.Write(arrayOfbyteValue180, 0, 12);
-		}
-		return 12;
+		int offset = 0;
+		return new Vector2(VlbsBinary.ReadFloat(buffer, ref offset), VlbsBinary.ReadFloat(buffer, ref offset));
 	}
 
-	private static object Method07181(StreamBuffer streamBuffer2, short shortValue26)
+	public static byte[] WriteVector3(Vector3 value)
 	{
-		Vector3 vector = default(Vector3);
-		lock (arrayOfbyteValue21)
-		{
-			streamBuffer2.Read(arrayOfbyteValue21, 0, 12);
-			int offset = 0;
-			Protocol.Deserialize(out vector.x, arrayOfbyteValue21, ref offset);
-			Protocol.Deserialize(out vector.y, arrayOfbyteValue21, ref offset);
-			Protocol.Deserialize(out vector.z, arrayOfbyteValue21, ref offset);
-		}
-		return vector;
+		byte[] buffer = new byte[12];
+		int offset = 0;
+		VlbsBinary.WriteFloat(buffer, ref offset, value.x);
+		VlbsBinary.WriteFloat(buffer, ref offset, value.y);
+		VlbsBinary.WriteFloat(buffer, ref offset, value.z);
+		return buffer;
 	}
 
-	private static short Method07182(StreamBuffer streamBuffer3, object value359)
+	public static Vector3 ReadVector3(byte[] buffer)
 	{
-		Vector2 vector = (Vector2)value359;
-		lock (arrayOfbyteValue22)
-		{
-			byte[] arrayOfbyteValue181 = arrayOfbyteValue22;
-			int targetOffset = 0;
-			Protocol.Serialize(vector.x, arrayOfbyteValue181, ref targetOffset);
-			Protocol.Serialize(vector.y, arrayOfbyteValue181, ref targetOffset);
-			streamBuffer3.Write(arrayOfbyteValue181, 0, 8);
-		}
-		return 8;
+		int offset = 0;
+		return new Vector3(VlbsBinary.ReadFloat(buffer, ref offset), VlbsBinary.ReadFloat(buffer, ref offset), VlbsBinary.ReadFloat(buffer, ref offset));
 	}
 
-	private static object Method07183(StreamBuffer streamBuffer4, short shortValue27)
+	public static byte[] WriteQuaternion(Quaternion value)
 	{
-		Vector2 vector = default(Vector2);
-		lock (arrayOfbyteValue22)
-		{
-			streamBuffer4.Read(arrayOfbyteValue22, 0, 8);
-			int offset = 0;
-			Protocol.Deserialize(out vector.x, arrayOfbyteValue22, ref offset);
-			Protocol.Deserialize(out vector.y, arrayOfbyteValue22, ref offset);
-		}
-		return vector;
+		byte[] buffer = new byte[16];
+		int offset = 0;
+		VlbsBinary.WriteFloat(buffer, ref offset, value.w);
+		VlbsBinary.WriteFloat(buffer, ref offset, value.x);
+		VlbsBinary.WriteFloat(buffer, ref offset, value.y);
+		VlbsBinary.WriteFloat(buffer, ref offset, value.z);
+		return buffer;
 	}
 
-	private static short Method07184(StreamBuffer streamBuffer5, object value360)
+	public static Quaternion ReadQuaternion(byte[] buffer)
 	{
-		Quaternion quaternion = (Quaternion)value360;
-		lock (arrayOfbyteValue23)
-		{
-			byte[] arrayOfbyteValue182 = arrayOfbyteValue23;
-			int targetOffset = 0;
-			Protocol.Serialize(quaternion.w, arrayOfbyteValue182, ref targetOffset);
-			Protocol.Serialize(quaternion.x, arrayOfbyteValue182, ref targetOffset);
-			Protocol.Serialize(quaternion.y, arrayOfbyteValue182, ref targetOffset);
-			Protocol.Serialize(quaternion.z, arrayOfbyteValue182, ref targetOffset);
-			streamBuffer5.Write(arrayOfbyteValue182, 0, 16);
-		}
-		return 16;
+		int offset = 0;
+		float w = VlbsBinary.ReadFloat(buffer, ref offset);
+		float x = VlbsBinary.ReadFloat(buffer, ref offset);
+		float y = VlbsBinary.ReadFloat(buffer, ref offset);
+		float z = VlbsBinary.ReadFloat(buffer, ref offset);
+		return new Quaternion(x, y, z, w);
 	}
 
-	private static object Method07185(StreamBuffer streamBuffer6, short shortValue28)
+	public static byte[] WriteVector3List(List<Vector3> list)
 	{
-		Quaternion quaternion = default(Quaternion);
-		lock (arrayOfbyteValue23)
-		{
-			streamBuffer6.Read(arrayOfbyteValue23, 0, 16);
-			int offset = 0;
-			Protocol.Deserialize(out quaternion.w, arrayOfbyteValue23, ref offset);
-			Protocol.Deserialize(out quaternion.x, arrayOfbyteValue23, ref offset);
-			Protocol.Deserialize(out quaternion.y, arrayOfbyteValue23, ref offset);
-			Protocol.Deserialize(out quaternion.z, arrayOfbyteValue23, ref offset);
-		}
-		return quaternion;
-	}
-
-	private static short Method07186(StreamBuffer streamBuffer7, object value361)
-	{
-		int value = ((Class012)value361).Method00620();
-		lock (arrayOfbyteValue24)
-		{
-			byte[] arrayOfbyteValue183 = arrayOfbyteValue24;
-			int targetOffset = 0;
-			Protocol.Serialize(value, arrayOfbyteValue183, ref targetOffset);
-			streamBuffer7.Write(arrayOfbyteValue183, 0, 4);
-			return 4;
-		}
-	}
-
-	private static object Method07187(StreamBuffer streamBuffer8, short shortValue29)
-	{
-		int value;
-		lock (arrayOfbyteValue24)
-		{
-			streamBuffer8.Read(arrayOfbyteValue24, 0, shortValue29);
-			int offset = 0;
-			Protocol.Deserialize(out value, arrayOfbyteValue24, ref offset);
-		}
-		if (Class033.class378_1.dictionary131.ContainsKey(value))
-		{
-			return Class033.class378_1.dictionary131[value];
-		}
-		return null;
-	}
-
-	private static byte[] Method07188(object value362)
-	{
-		List<Vector3> list = (List<Vector3>)value362;
-		byte[] array = new byte[3 * list.Count * 4 + 4];
-		int targetOffset = 0;
-		Protocol.Serialize(list.Count, array, ref targetOffset);
+		byte[] buffer = new byte[4 + list.Count * 12];
+		int offset = 0;
+		VlbsBinary.WriteInt32(buffer, ref offset, list.Count);
 		for (int i = 0; i < list.Count; i++)
 		{
-			Protocol.Serialize(list[i].x, array, ref targetOffset);
-			Protocol.Serialize(list[i].y, array, ref targetOffset);
-			Protocol.Serialize(list[i].z, array, ref targetOffset);
+			VlbsBinary.WriteFloat(buffer, ref offset, list[i].x);
+			VlbsBinary.WriteFloat(buffer, ref offset, list[i].y);
+			VlbsBinary.WriteFloat(buffer, ref offset, list[i].z);
 		}
-		return array;
+		return buffer;
 	}
 
-	private static object Method07189(byte[] arrayOfbyteValue114)
+	public static List<Vector3> ReadVector3List(byte[] buffer)
 	{
-		List<Vector3> result = new List<Vector3>();
 		int offset = 0;
-		int value = 0;
-		Protocol.Deserialize(out value, arrayOfbyteValue114, ref offset);
-		for (int i = 0; i < value; i++)
+		int count = VlbsBinary.ReadInt32(buffer, ref offset);
+		List<Vector3> result = new List<Vector3>(count);
+		for (int i = 0; i < count; i++)
 		{
-			Vector3 vector = default(Vector3);
-			Protocol.Deserialize(out vector.x, arrayOfbyteValue114, ref offset);
-			Protocol.Deserialize(out vector.y, arrayOfbyteValue114, ref offset);
-			Protocol.Deserialize(out vector.z, arrayOfbyteValue114, ref offset);
+			float x = VlbsBinary.ReadFloat(buffer, ref offset);
+			float y = VlbsBinary.ReadFloat(buffer, ref offset);
+			float z = VlbsBinary.ReadFloat(buffer, ref offset);
+			result.Add(new Vector3(x, y, z));
 		}
 		return result;
 	}

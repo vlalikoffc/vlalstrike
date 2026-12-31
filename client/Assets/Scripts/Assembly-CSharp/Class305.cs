@@ -1,4 +1,3 @@
-using ExitGames.Client.Photon;
 
 internal static class Class305
 {
@@ -42,7 +41,7 @@ internal static class Class305
 
 	public static void Method01022(this Class012 class012_152, Enum092 enum092_52)
 	{
-		Hashtable hashtable = new Hashtable();
+		VlbsProps hashtable = new VlbsProps();
 		hashtable[text216] = (byte)enum092_52;
 		class012_152.Method00602(hashtable);
 	}
@@ -59,7 +58,7 @@ internal static class Class305
 
 	public static void Method05804(this Class012 class012_154, int number2515)
 	{
-		Hashtable hashtable = new Hashtable();
+		VlbsProps hashtable = new VlbsProps();
 		hashtable[text217] = (byte)number2515;
 		class012_154.Method00602(hashtable);
 	}
@@ -76,7 +75,7 @@ internal static class Class305
 
 	public static void Method05805(this Class012 class012_156, string text1537)
 	{
-		Hashtable hashtable = new Hashtable();
+		VlbsProps hashtable = new VlbsProps();
 		hashtable[text218] = text1537;
 		class012_156.Method00602(hashtable);
 	}
@@ -93,7 +92,7 @@ internal static class Class305
 
 	public static void Method05806(this Class012 class012_158, int number2516)
 	{
-		Hashtable hashtable = new Hashtable();
+		VlbsProps hashtable = new VlbsProps();
 		hashtable[text223] = number2516;
 		class012_158.Method00602(hashtable);
 	}
@@ -110,7 +109,7 @@ internal static class Class305
 
 	public static void Method05808(this Class012 class012_160, string text1538)
 	{
-		Hashtable hashtable = new Hashtable();
+		VlbsProps hashtable = new VlbsProps();
 		hashtable[text224] = text1538;
 		class012_160.Method00602(hashtable);
 	}
@@ -127,7 +126,7 @@ internal static class Class305
 
 	public static void Method05810(this Class025 class025_3, GameMode gameMode30)
 	{
-		Hashtable hashtable = new Hashtable();
+		VlbsProps hashtable = new VlbsProps();
 		hashtable[text225] = (byte)gameMode30;
 		class025_3.Method00602(hashtable);
 	}
@@ -144,7 +143,7 @@ internal static class Class305
 
 	public static void Method05812(this Class025 class025_5, int number2517)
 	{
-		Hashtable hashtable = new Hashtable();
+		VlbsProps hashtable = new VlbsProps();
 		hashtable[text226] = (byte)number2517;
 		class025_5.Method00602(hashtable);
 	}
@@ -161,7 +160,7 @@ internal static class Class305
 
 	public static void Method05814(this Class025 class025_7, Enum017 enum017_3)
 	{
-		Hashtable hashtable = new Hashtable();
+		VlbsProps hashtable = new VlbsProps();
 		hashtable[text227] = (byte)enum017_3;
 		class025_7.Method00602(hashtable);
 	}
@@ -206,9 +205,9 @@ internal static class Class305
 		return 1;
 	}
 
-	public static Hashtable Method05816(this Class329 class329_24, string text1539, GameMode gameMode31, bool flag1203)
+	public static VlbsProps Method05816(this Class329 class329_24, string text1539, GameMode gameMode31, bool flag1203)
 	{
-		Hashtable hashtable = new Hashtable();
+		VlbsProps hashtable = new VlbsProps();
 		hashtable[text229] = text1539;
 		hashtable[text225] = (byte)gameMode31;
 		hashtable[text230] = flag1203;
@@ -287,7 +286,7 @@ internal static class Class305
 
 	public static void Method05824(this Class025 class025_9, byte byteValue244)
 	{
-		Hashtable hashtable = new Hashtable();
+		VlbsProps hashtable = new VlbsProps();
 		hashtable[text231] = byteValue244;
 		class025_9.Method00602(hashtable);
 	}

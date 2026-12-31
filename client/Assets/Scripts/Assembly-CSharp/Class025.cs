@@ -1,6 +1,5 @@
 using System;
 using System.Runtime.CompilerServices;
-using ExitGames.Client.Photon;
 using UnityEngine;
 
 public class Class025 : Class329
@@ -290,16 +289,16 @@ public class Class025 : Class329
 
 	public void Method00778(string[] arrayOfText39)
 	{
-		Hashtable hashtable = new Hashtable();
+		VlbsProps hashtable = new VlbsProps();
 		hashtable[(byte)247] = arrayOfText39;
-		Hashtable hashtable2 = new Hashtable();
+		VlbsProps hashtable2 = new VlbsProps();
 		hashtable2[(byte)247] = Method00782();
 		Class033.class378_1.Method03579(hashtable, hashtable2);
 	}
 
 	public void Method00779(string[] arrayOfText40)
 	{
-		Hashtable hashtable = new Hashtable();
+		VlbsProps hashtable = new VlbsProps();
 		hashtable[(byte)250] = arrayOfText40;
 		Class033.class378_1.Method03579(hashtable);
 		Method00793(arrayOfText40);
@@ -354,12 +353,12 @@ public class Class025 : Class329
 		Method00793(class321_2.arrayOfText16);
 	}
 
-	public void Method00602(Hashtable hashtable13, Hashtable hashtable14 = null, bool flag712 = false)
+	public void Method00602(VlbsProps hashtable13, VlbsProps hashtable14 = null, bool flag712 = false)
 	{
 		if (hashtable13 != null)
 		{
-			Hashtable hashtable = hashtable13.Method07083();
-			Hashtable hashtable2 = hashtable14.Method07083();
+			VlbsProps hashtable = hashtable13.Method07083();
+			VlbsProps hashtable2 = hashtable14.Method07083();
 			bool flag = hashtable2 == null || hashtable2.Count == 0;
 			if (Class033.Method01096() || flag)
 			{
@@ -466,12 +465,12 @@ public class Class025 : Class329
 		return 0;
 	}
 
-	public void Method00799(Hashtable hashtable15, Hashtable hashtable16 = null, bool flag714 = false)
+	public void Method00799(VlbsProps hashtable15, VlbsProps hashtable16 = null, bool flag714 = false)
 	{
 		if (hashtable15 != null)
 		{
-			Hashtable hashtable = hashtable15.Method07083();
-			Hashtable hashtable2 = hashtable16.Method07083();
+			VlbsProps hashtable = hashtable15.Method07083();
+			VlbsProps hashtable2 = hashtable16.Method07083();
 			bool flag = hashtable2 == null || hashtable2.Count == 0;
 			if (Class033.Method01096() || flag)
 			{
@@ -498,9 +497,9 @@ public class Class025 : Class329
 
 	public void Method00801()
 	{
-		Hashtable hashtable = new Hashtable();
+		VlbsProps hashtable = new VlbsProps();
 		hashtable[(byte)247] = new string[0];
-		Hashtable hashtable2 = new Hashtable();
+		VlbsProps hashtable2 = new VlbsProps();
 		hashtable2[(byte)247] = Method00782();
 		Class033.class378_1.Method03579(hashtable, hashtable2);
 	}
@@ -518,7 +517,7 @@ public class Class025 : Class329
 		}
 		if (number1162 != byteValue171 && !Class033.Method01096())
 		{
-			Class033.class378_1.Method03579(new Hashtable { 
+			Class033.class378_1.Method03579(new VlbsProps {
 			{
 				byte.MaxValue,
 				(byte)number1162
@@ -548,7 +547,7 @@ public class Class025 : Class329
 		}
 		if (flag715 != flag519 && !Class033.Method01096())
 		{
-			Class033.class378_1.Method03579(new Hashtable { 
+			Class033.class378_1.Method03579(new VlbsProps {
 			{
 				(byte)254,
 				flag715
@@ -570,7 +569,7 @@ public class Class025 : Class329
 		}
 		if (flag716 != flag518 && !Class033.Method01096())
 		{
-			Class033.class378_1.Method03579(new Hashtable { 
+			Class033.class378_1.Method03579(new VlbsProps {
 			{
 				(byte)253,
 				flag716
