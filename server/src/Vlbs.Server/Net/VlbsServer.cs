@@ -36,6 +36,7 @@ namespace Vlbs.Server.Net
         private readonly SocialRequestHandler _socialHandler;
         private readonly ChatHandler _chatHandler;
         private readonly RoomRequestHandler _roomHandler;
+        private readonly RelayRequestHandler _relayHandler;
         private readonly RealtimeSyncPolicy _realtimePolicy;
         private readonly Func<DateTimeOffset> _clock;
         private readonly Action<string> _log;
@@ -61,7 +62,8 @@ namespace Vlbs.Server.Net
             SocialRequestHandler socialHandler = null,
             ChatHandler chatHandler = null,
             RoomRequestHandler roomHandler = null,
-            RealtimeSyncPolicy realtimePolicy = null)
+            RealtimeSyncPolicy realtimePolicy = null,
+            RelayRequestHandler relayHandler = null)
         {
             _options = options ?? throw new ArgumentNullException(nameof(options));
             _auth = auth ?? throw new ArgumentNullException(nameof(auth));
@@ -73,6 +75,7 @@ namespace Vlbs.Server.Net
             _socialHandler = socialHandler;
             _chatHandler = chatHandler;
             _roomHandler = roomHandler;
+            _relayHandler = relayHandler;
             _realtimePolicy = realtimePolicy ?? new RealtimeSyncPolicy();
             _log = log ?? (_ => { });
             _serverId = BitConverter.ToUInt64(RandomNumberGenerator.GetBytes(8), 0);
@@ -289,7 +292,7 @@ namespace Vlbs.Server.Net
                     Rooms = _roomHandler == null
                         ? (ushort)0
                         : (ushort)Math.Min(_roomHandler.RoomCount, ushort.MaxValue),
-                    Features = _roomHandler == null ? 0u : VlbsConstants.FeatureRooms,
+                    Features = ResolveFeatures(),
                     Timestamp = _clock().ToUnixTimeSeconds()
                 };
                 byte[] response = VlbsMessageCodec.EncodeDatagram(VlbsPacketType.ServerInfo, info);
@@ -298,6 +301,20 @@ namespace Vlbs.Server.Net
             catch (VlbsProtocolException)
             {
             }
+        }
+
+        private uint ResolveFeatures()
+        {
+            uint features = 0;
+            if (_roomHandler != null)
+            {
+                features |= VlbsConstants.FeatureRooms;
+            }
+            if (_roomHandler != null && _relayHandler != null)
+            {
+                features |= VlbsConstants.FeatureMatch;
+            }
+            return features;
         }
 
         private void HandleDatagram(NetPeer peer, byte[] data)
@@ -368,6 +385,9 @@ namespace Vlbs.Server.Net
                         break;
                     case VlbsPacketType.RoomRequest:
                         HandleRoomRequest(session, VlbsRoomMessages.ParseRequest(packet.Payload));
+                        break;
+                    case VlbsPacketType.RelayRequest:
+                        HandleRelayRequest(session, VlbsMatchMessages.ParseRelayRequest(packet.Payload));
                         break;
                     default:
                         SendError(peer, VlbsErrorCode.BadProtocol, "Unsupported packet");

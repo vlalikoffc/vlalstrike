@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Vlbs.Protocol;
 using Vlbs.Server;
+using Vlbs.Server.Rooms;
 using Xunit;
 
 namespace Vlbs.Tests
@@ -20,7 +21,7 @@ namespace Vlbs.Tests
             Assert.Equal(7UL, response.RequestId);
             Assert.Equal((byte)VlbsRoomAction.List, response.Action);
             Assert.NotEqual(0u, response.AvailableModeMask);
-            Assert.Equal(0u, response.AvailableModeMask & (1u << 20));
+            Assert.NotEqual(0u, response.AvailableModeMask & (1u << 20));
             SocialUdp.Ping(client);
 
             VlbsProfile profile = RoomUdp.Register(client, "player1", "Игрок");
@@ -49,82 +50,59 @@ namespace Vlbs.Tests
         }
 
         [Fact]
-        public void Meeting_IsHiddenFromRegularPlayersAndTheirPushes()
+        public void Meeting_IsAvailableToRegularPlayersAndVisibleInList()
         {
-            using TestServer server = TestServer.Start(withRooms: true, admins: new[] { "boss", "boss2" });
+            using TestServer server = TestServer.Start(withRooms: true, admins: new[] { "boss" });
+            using TestClient creator = RoomUdp.Connect(server.Port);
             using TestClient regular = RoomUdp.Connect(server.Port);
-            using TestClient admin = RoomUdp.Connect(server.Port);
-            using TestClient admin2 = RoomUdp.Connect(server.Port);
+            using TestClient guest = RoomUdp.Connect(server.Port);
+            RoomUdp.Register(creator, "creator", "Создатель");
             RoomUdp.Register(regular, "regular", "Обычный");
-            RoomUdp.Register(admin, "boss", "Админ");
-            RoomUdp.Register(admin2, "boss2", "Админ2");
+            RoomUdp.Register(guest, "guest", "Гость");
 
-            VlbsRoomResponse create = RoomUdp.Send(admin, VlbsRoomAction.Create,
+            VlbsRoomResponse create = RoomUdp.Send(creator, VlbsRoomAction.Create,
                 settings: RoomUdp.Settings("Сходка", 20, "Meeting", 12));
-            Assert.True(create.Ok);
+            Assert.True(create.Ok, "create failed: " + create.ErrorCode);
             int roomId = create.Room.Summary.RoomId;
-            VlbsRoomListPush adminPush = RoomUdp.ExpectListPush(admin2);
-            Assert.Equal((byte)VlbsRoomListChange.Upsert, adminPush.Change);
-            Assert.Equal(20, adminPush.Room.Mode);
-            RoomUdp.ExpectNoPacket(regular, 300);
-            RoomUdp.Drain(admin2);
+            Assert.Equal((byte)20, create.Room.Summary.Mode);
+            Assert.Equal("Meeting", create.Room.Summary.Map);
+            VlbsRoomListPush regularPush = RoomUdp.ExpectListPush(regular);
+            Assert.Equal((byte)VlbsRoomListChange.Upsert, regularPush.Change);
+            Assert.Equal(roomId, regularPush.RoomId);
+            Assert.Equal(20, regularPush.Room.Mode);
+            RoomUdp.Drain(creator);
+            RoomUdp.Drain(regular);
+            RoomUdp.Drain(guest);
 
-            VlbsRoomResponse regularList = RoomUdp.List(regular);
-            Assert.True(regularList.Ok);
-            Assert.Empty(regularList.Rooms);
-            Assert.Equal(0u, regularList.AvailableModeMask & (1u << 20));
-            Assert.True(regularList.AvailableModeMask != 0);
+            VlbsRoomResponse list = RoomUdp.List(regular);
+            Assert.True(list.Ok);
+            Assert.Single(list.Rooms);
+            Assert.Equal(roomId, list.Rooms[0].RoomId);
+            Assert.Equal(RoomRules.AllModeMask, list.AvailableModeMask);
+            Assert.NotEqual(0u, list.AvailableModeMask & (1u << 20));
 
-            VlbsRoomResponse regularFind = RoomUdp.Find(regular);
-            Assert.True(regularFind.Ok);
-            Assert.Empty(regularFind.Rooms);
-            Assert.True(regularFind.SuggestCreate);
+            VlbsRoomResponse filtered = RoomUdp.List(
+                regular, RoomUdp.Filter(modeMask: 1u << 20, map: "Meeting"));
+            Assert.True(filtered.Ok);
+            Assert.Single(filtered.Rooms);
 
-            VlbsRoomResponse meetingFilter = RoomUdp.List(
-                regular, RoomUdp.Filter(modeMask: 1u << 20));
-            Assert.False(meetingFilter.Ok);
-            Assert.Equal(VlbsErrorCode.InvalidRoomFilter, meetingFilter.ErrorCode);
+            VlbsRoomResponse find = RoomUdp.Find(regular, RoomUdp.Filter(map: "Meeting"));
+            Assert.True(find.Ok);
+            Assert.Single(find.Rooms);
 
-            VlbsRoomResponse join = RoomUdp.Join(regular, roomId);
-            Assert.False(join.Ok);
-            Assert.Equal(VlbsErrorCode.NotAdmin, join.ErrorCode);
-
-            VlbsRoomResponse quick = RoomUdp.QuickJoin(regular);
-            Assert.False(quick.Ok);
-            Assert.Equal(VlbsErrorCode.RoomNotFound, quick.ErrorCode);
-            Assert.True(quick.SuggestCreate);
-
-            VlbsRoomResponse adminList = RoomUdp.List(admin2);
-            Assert.NotEqual(0u, adminList.AvailableModeMask & (1u << 20));
-            Assert.Single(adminList.Rooms);
-            Assert.Equal(roomId, adminList.Rooms[0].RoomId);
-
-            VlbsRoomResponse admin2Join = RoomUdp.Join(admin2, roomId);
-            Assert.True(admin2Join.Ok);
-            VlbsRoomSync sync = RoomUdp.ExpectSync(admin);
+            VlbsRoomResponse join = RoomUdp.Join(guest, "Сходка");
+            Assert.True(join.Ok, "join failed: " + join.ErrorCode);
+            Assert.Equal(20, join.Room.Summary.Mode);
+            VlbsRoomSync sync = RoomUdp.ExpectSync(creator);
             Assert.Equal((byte)VlbsRoomSyncEvent.Updated, sync.Event);
             Assert.Equal(2, sync.Room.Summary.PlayerCount);
-            RoomUdp.ExpectListPush(admin);
-            RoomUdp.Drain(admin);
-            RoomUdp.ExpectNoPacket(regular, 300);
-
-            VlbsRoomResponse admin2Leave = RoomUdp.Leave(admin2, roomId);
-            Assert.True(admin2Leave.Ok);
-            RoomUdp.ExpectSync(admin);
-            RoomUdp.ExpectListPush(admin);
-            RoomUdp.Drain(admin);
-
-            VlbsRoomResponse close = RoomUdp.Leave(admin, roomId);
-            Assert.True(close.Ok);
-            VlbsRoomListPush removed = RoomUdp.ExpectListPush(admin2);
-            Assert.Equal((byte)VlbsRoomListChange.Remove, removed.Change);
-            Assert.Equal(roomId, removed.RoomId);
-            RoomUdp.ExpectNoPacket(regular, 300);
-            Assert.Equal(0, server.Rooms.RoomCount);
+            RoomUdp.ExpectListPush(creator);
+            RoomUdp.ExpectListPush(regular);
+            Assert.Equal(1, server.Rooms.RoomCount);
         }
 
         [Fact]
-        public void CustomMapsAndInvalidFilters_ReturnErrorsOverUdp()
+        public void CustomMapsAndFilters_AreAcceptedAndLimitsValidated()
         {
             using TestServer server = TestServer.Start(withRooms: true);
             using TestClient client = RoomUdp.Connect(server.Port);
@@ -132,18 +110,23 @@ namespace Vlbs.Tests
 
             foreach (string map in new[] { "c1", "C2", "c3", "custom", "CustomMap" })
             {
-                VlbsRoomResponse response = RoomUdp.Create(client, "Своя", map: map);
-                Assert.False(response.Ok);
-                Assert.Equal(VlbsErrorCode.CustomMapForbidden, response.ErrorCode);
+                VlbsRoomResponse response = RoomUdp.Create(client, "Своя " + map, map: map);
+                Assert.True(response.Ok, "create failed for " + map + ": " + response.ErrorCode);
+                Assert.Equal(map, response.Room.Summary.Map);
+                Assert.True(RoomUdp.Leave(client, response.Room.Summary.RoomId).Ok);
             }
 
             VlbsRoomResponse filterMap = RoomUdp.List(client, RoomUdp.Filter(map: "c2"));
-            Assert.Equal(VlbsErrorCode.CustomMapForbidden, filterMap.ErrorCode);
+            Assert.True(filterMap.Ok);
+            Assert.Empty(filterMap.Rooms);
             VlbsRoomResponse unknownMap = RoomUdp.List(client, RoomUdp.Filter(map: "Nowhere"));
-            Assert.Equal(VlbsErrorCode.InvalidRoomFilter, unknownMap.ErrorCode);
+            Assert.True(unknownMap.Ok);
             VlbsRoomResponse buildBattle = RoomUdp.List(
                 client, RoomUdp.Filter(modeMask: 1u << 17));
-            Assert.Equal(VlbsErrorCode.InvalidRoomFilter, buildBattle.ErrorCode);
+            Assert.True(buildBattle.Ok);
+            VlbsRoomResponse badMode = RoomUdp.List(
+                client, RoomUdp.Filter(modeMask: 1u << 13));
+            Assert.Equal(VlbsErrorCode.InvalidRoomFilter, badMode.ErrorCode);
             VlbsRoomResponse minMax = RoomUdp.List(
                 client, RoomUdp.Filter(minPlayers: 12, maxPlayers: 4));
             Assert.Equal(VlbsErrorCode.InvalidRoomFilter, minMax.ErrorCode);
@@ -238,7 +221,7 @@ namespace Vlbs.Tests
             Assert.True(list.Ok);
             VlbsRoomDetail created = RoomUdp.CreateRoom(first, "Каналы", channel: 2);
             VlbsRoomResponse join = RoomUdp.Send(
-                second, VlbsRoomAction.Join, roomId: created.Summary.RoomId, channel: 1);
+                second, VlbsRoomAction.Join, roomName: "Каналы", channel: 1);
             Assert.True(join.Ok);
             VlbsRoomResponse open = RoomUdp.Send(
                 first, VlbsRoomAction.SetOpen, roomId: created.Summary.RoomId, open: false, channel: 2);
@@ -325,13 +308,13 @@ namespace Vlbs.Tests
             Assert.False(RoomUdp.ContainsUtf8(pushPacket.Packet.Payload, password));
             RoomUdp.Drain(guest);
 
-            VlbsRoomResponse missing = RoomUdp.Join(guest, roomId);
+            VlbsRoomResponse missing = RoomUdp.Join(guest, "Закрытая");
             Assert.Equal(VlbsErrorCode.RoomPasswordRequired, missing.ErrorCode);
-            VlbsRoomResponse wrong = RoomUdp.Join(guest, roomId, "wrong-pass");
+            VlbsRoomResponse wrong = RoomUdp.Join(guest, "Закрытая", "wrong-pass");
             Assert.Equal(VlbsErrorCode.BadRoomPassword, wrong.ErrorCode);
 
             guest.Send(VlbsPacketType.RoomRequest,
-                RoomUdp.Request(VlbsRoomAction.Join, 101, roomId: roomId, password: password),
+                RoomUdp.Request(VlbsRoomAction.Join, 101, password: password, roomName: "Закрытая"),
                 guest.SessionId);
             ReceivedPacket joinPacket = guest.Expect(VlbsPacketType.RoomResponse);
             VlbsRoomResponse joined = joinPacket.As<VlbsRoomResponse>();

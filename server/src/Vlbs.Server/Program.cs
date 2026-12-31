@@ -8,6 +8,7 @@ using Vlbs.Server.Chat;
 using Vlbs.Server.Menu;
 using Vlbs.Server.Net;
 using Vlbs.Server.Realtime;
+using Vlbs.Server.Relay;
 using Vlbs.Server.Rooms;
 using Vlbs.Server.Security;
 using Vlbs.Server.Social;
@@ -100,6 +101,8 @@ namespace Vlbs.Server
                 TimeSpan.FromSeconds(options.RoomGraceSeconds),
                 realtimePolicy);
             RoomRequestHandler roomHandler = new RoomRequestHandler(roomService, clock, log);
+            RelayService relayService = new RelayService(roomRegistry, new RelayRateLimiter());
+            RelayRequestHandler relayHandler = new RelayRequestHandler(relayService, registry, clock);
 
             IconStore iconStore = IconStore.LoadFromFile(options.IconPath, log);
             using VlbsServer server = new VlbsServer(
@@ -113,7 +116,8 @@ namespace Vlbs.Server
                 socialHandler: socialHandler,
                 chatHandler: chatHandler,
                 roomHandler: roomHandler,
-                realtimePolicy: realtimePolicy);
+                realtimePolicy: realtimePolicy,
+                relayHandler: relayHandler);
 
             using ManualResetEventSlim shutdown = new ManualResetEventSlim(false);
             Console.CancelKeyPress += (sender, eventArgs) =>

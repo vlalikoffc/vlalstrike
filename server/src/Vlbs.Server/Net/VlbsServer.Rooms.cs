@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using LiteNetLib;
 using Vlbs.Protocol;
 using Vlbs.Server.Rooms;
 
@@ -24,6 +25,73 @@ namespace Vlbs.Server.Net
                 request);
             Send(session, VlbsPacketType.RoomResponse, result.Response);
             SendRoomDispatch(result.Dispatch, session.Peer.Id);
+            if (result.Dispatch.ResyncRoomId != 0)
+            {
+                SendMatchSnapshot(session, result.Dispatch.ResyncRoomId);
+            }
+        }
+
+        private void HandleRelayRequest(ClientSession session, VlbsRelayRequest request)
+        {
+            if (_relayHandler == null)
+            {
+                SendError(session.Peer, VlbsErrorCode.NotAvailable, "Match relay is not available");
+                return;
+            }
+            RelayRequestResult result = _relayHandler.Handle(
+                session.Peer.Id, session.AccountId, request);
+            if (result.Error != VlbsErrorCode.None)
+            {
+                SendError(session.Peer, result.Error, "Relay request rejected");
+                return;
+            }
+            SendRelayDeliveries(result.Deliveries);
+        }
+
+        private void SendRelayDeliveries(IReadOnlyList<RelayDelivery> deliveries)
+        {
+            if (deliveries == null)
+            {
+                return;
+            }
+            for (int i = 0; i < deliveries.Count; i++)
+            {
+                RelayDelivery delivery = deliveries[i];
+                ClientSession target = FindSessionById(delivery.PeerId);
+                if (target == null)
+                {
+                    continue;
+                }
+                DeliveryMethod method = delivery.Channel == VlbsRelayRouting.ChannelUnordered
+                    ? DeliveryMethod.Sequenced
+                    : DeliveryMethod.ReliableOrdered;
+                SendOnChannel(
+                    target, VlbsPacketType.RelayEvent, delivery.Event, delivery.Channel, method);
+            }
+        }
+
+        private void SendMatchSnapshot(ClientSession session, int roomId)
+        {
+            if (_relayHandler == null)
+            {
+                SendError(session.Peer, VlbsErrorCode.NotAvailable, "Match relay is not available");
+                return;
+            }
+            RelaySnapshotResult snapshot = _relayHandler.BuildSnapshot(roomId);
+            if (snapshot.Error != VlbsErrorCode.None)
+            {
+                SendError(session.Peer, snapshot.Error, "Snapshot is too large");
+                return;
+            }
+            for (int i = 0; i < snapshot.Chunks.Count; i++)
+            {
+                SendOnChannel(
+                    session,
+                    VlbsPacketType.MatchSnapshot,
+                    snapshot.Chunks[i],
+                    0,
+                    DeliveryMethod.ReliableOrdered);
+            }
         }
 
         private void NotifyRoomsOnline(long accountId, string displayName)
@@ -84,9 +152,27 @@ namespace Vlbs.Server.Net
                 return;
             }
             SendRoomSyncs(dispatch.Syncs);
+            ApplyRelayEffects(dispatch);
             if (dispatch.ListPush != null)
             {
-                SendRoomListPush(dispatch.ListPush, listExceptPeerId, dispatch.AdminOnlyListPush);
+                SendRoomListPush(dispatch.ListPush, listExceptPeerId);
+            }
+        }
+
+        private void ApplyRelayEffects(RoomDispatch dispatch)
+        {
+            if (_relayHandler == null)
+            {
+                return;
+            }
+            if (dispatch.ClosedRoomId != 0)
+            {
+                _relayHandler.RemoveRoom(dispatch.ClosedRoomId);
+            }
+            if (dispatch.MasterChangedRoomId != 0 && dispatch.MasterChangedAccountId != 0)
+            {
+                SendRelayDeliveries(_relayHandler.PublishMasterChanged(
+                    dispatch.MasterChangedRoomId, dispatch.MasterChangedAccountId));
             }
         }
 
@@ -114,18 +200,13 @@ namespace Vlbs.Server.Net
             }
         }
 
-        private void SendRoomListPush(
-            VlbsRoomListPush push, int exceptPeerId, bool adminOnly)
+        private void SendRoomListPush(VlbsRoomListPush push, int exceptPeerId)
         {
             IReadOnlyList<int> peers = _registry.OnlinePeersExcept(exceptPeerId);
             for (int i = 0; i < peers.Count; i++)
             {
                 ClientSession session = FindSessionById(peers[i]);
                 if (session == null)
-                {
-                    continue;
-                }
-                if (adminOnly && !_options.IsAdmin(session.Login))
                 {
                     continue;
                 }

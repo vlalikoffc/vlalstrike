@@ -81,6 +81,20 @@ namespace Vlbs.Server.Rooms
         public bool IsOpen;
         public int OnlyWeaponId;
         public bool Bomb2;
+        public string PreviousMap = string.Empty;
+        public string NextMap = string.Empty;
+        public bool Of;
+        public byte Ml;
+        public int[] C1 = new int[0];
+        public int C2;
+        public string C3 = string.Empty;
+    }
+
+    internal sealed class ParsedMapSettings
+    {
+        public string Map;
+        public string PreviousMap = string.Empty;
+        public string NextMap = string.Empty;
     }
 
     internal sealed class ParsedRoomFilter
@@ -113,18 +127,27 @@ namespace Vlbs.Server.Rooms
         public VlbsRoomResponse Response { get; }
         public IReadOnlyList<RoomSyncTarget> Syncs { get; }
         public VlbsRoomListPush ListPush { get; }
-        public bool AdminOnlyListPush { get; }
+        public int ClosedRoomId { get; }
+        public int MasterChangedRoomId { get; }
+        public long MasterChangedAccountId { get; }
+        public int ResyncRoomId { get; }
 
         public RoomDispatch(
             VlbsRoomResponse response,
             IReadOnlyList<RoomSyncTarget> syncs,
             VlbsRoomListPush listPush,
-            bool adminOnlyListPush = false)
+            int closedRoomId = 0,
+            int masterChangedRoomId = 0,
+            long masterChangedAccountId = 0,
+            int resyncRoomId = 0)
         {
             Response = response;
             Syncs = syncs ?? Array.Empty<RoomSyncTarget>();
             ListPush = listPush;
-            AdminOnlyListPush = adminOnlyListPush;
+            ClosedRoomId = closedRoomId;
+            MasterChangedRoomId = masterChangedRoomId;
+            MasterChangedAccountId = masterChangedAccountId;
+            ResyncRoomId = resyncRoomId;
         }
     }
 }

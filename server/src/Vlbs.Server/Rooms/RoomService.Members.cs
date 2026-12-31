@@ -12,7 +12,6 @@ namespace Vlbs.Server.Rooms
             string displayName,
             int peerId,
             VlbsRoomRequest request,
-            bool isAdmin,
             DateTimeOffset now)
         {
             if (_registry.FindByAccount(accountId) != null)
@@ -20,10 +19,14 @@ namespace Vlbs.Server.Rooms
                 return Fail(VlbsErrorCode.AlreadyInRoom);
             }
             ParsedRoomSettings settings;
-            VlbsErrorCode error = _rules.ValidateSettings(request.Settings, isAdmin, out settings);
+            VlbsErrorCode error = _rules.ValidateSettings(request.Settings, out settings);
             if (error != VlbsErrorCode.None)
             {
                 return Fail(error);
+            }
+            if (_registry.FindByName(settings.Name) != null)
+            {
+                return Fail(VlbsErrorCode.RoomNameTaken);
             }
             if (!_registry.HasCapacity)
             {
@@ -40,6 +43,13 @@ namespace Vlbs.Server.Rooms
                 IsOpen = settings.IsOpen,
                 OnlyWeaponId = settings.OnlyWeaponId,
                 Bomb2 = settings.Bomb2,
+                PreviousMap = settings.PreviousMap,
+                NextMap = settings.NextMap,
+                Of = settings.Of,
+                Ml = settings.Ml,
+                C1 = settings.C1,
+                C2 = settings.C2,
+                C3 = settings.C3,
                 MasterAccountId = accountId,
                 Revision = 1
             };
@@ -59,24 +69,19 @@ namespace Vlbs.Server.Rooms
             string displayName,
             int peerId,
             VlbsRoomRequest request,
-            bool isAdmin,
             DateTimeOffset now)
         {
             if (_registry.FindByAccount(accountId) != null)
             {
                 return Fail(VlbsErrorCode.AlreadyInRoom);
             }
-            if (request.RoomId <= 0)
-            {
-                return Fail(VlbsErrorCode.RoomNotFound);
-            }
-            RoomState room = _registry.Find(request.RoomId);
+            RoomState room = _registry.FindByName(request.RoomName);
             if (room == null)
             {
                 return Fail(VlbsErrorCode.RoomNotFound);
             }
             string name = PlayerName(displayName, login);
-            return JoinExisting(room, accountId, name, peerId, request.Password, isAdmin, now);
+            return JoinExisting(room, accountId, name, peerId, request.Password, now);
         }
 
         private RoomDispatch JoinExisting(
@@ -85,20 +90,11 @@ namespace Vlbs.Server.Rooms
             string playerName,
             int peerId,
             string password,
-            bool isAdmin,
             DateTimeOffset now)
         {
-            if (room.Mode == RoomRules.MeetingMode && !isAdmin)
-            {
-                return Fail(VlbsErrorCode.NotAdmin);
-            }
             if (!room.IsOpen)
             {
                 return Fail(VlbsErrorCode.RoomClosed);
-            }
-            if (room.InMatch)
-            {
-                return Fail(VlbsErrorCode.RoomLocked);
             }
             if (room.IsFull)
             {
@@ -122,9 +118,10 @@ namespace Vlbs.Server.Rooms
                 Online = true
             });
             _registry.IndexMember(accountId, room.RoomId);
-            MaintainMaster(room);
+            long masterChanged = MaintainMaster(room);
             room.Revision++;
-            return Changed(room, peerId, OkResponse(_snapshots.Detail(room)), now);
+            return Changed(
+                room, peerId, OkResponse(_snapshots.Detail(room)), now, null, masterChanged);
         }
 
         private RoomDispatch LeaveRoom(
@@ -144,10 +141,10 @@ namespace Vlbs.Server.Rooms
                 syncs.Add(_pushes.ClosedSync(room.RoomId, room.Revision, accountId, peerId));
                 return Closed(room, OkResponse(null), now, syncs);
             }
-            MaintainMaster(room);
+            long masterChanged = MaintainMaster(room);
             room.Revision++;
             syncs.Add(_pushes.ClosedSync(room.RoomId, room.Revision, accountId, peerId));
-            return Changed(room, peerId, OkResponse(null), now, syncs);
+            return Changed(room, peerId, OkResponse(null), now, syncs, masterChanged);
         }
 
         private RoomDispatch KickMember(
@@ -184,7 +181,7 @@ namespace Vlbs.Server.Rooms
         }
 
         private RoomDispatch SetSettings(
-            long accountId, int peerId, VlbsRoomRequest request, bool isAdmin, DateTimeOffset now)
+            long accountId, int peerId, VlbsRoomRequest request, DateTimeOffset now)
         {
             VlbsErrorCode error;
             RoomState room = OwnedRoom(accountId, request.RoomId, out error);
@@ -197,7 +194,7 @@ namespace Vlbs.Server.Rooms
                 return Fail(VlbsErrorCode.NotRoomMaster);
             }
             ParsedRoomSettings settings;
-            error = _rules.ValidateSettings(request.Settings, isAdmin, out settings);
+            error = _rules.ValidateSettings(request.Settings, out settings);
             if (error != VlbsErrorCode.None)
             {
                 return Fail(error);
@@ -210,13 +207,25 @@ namespace Vlbs.Server.Rooms
             {
                 return Fail(VlbsErrorCode.InvalidRoomSettings);
             }
+            RoomState sameName = _registry.FindByName(settings.Name);
+            if (sameName != null && sameName.RoomId != room.RoomId)
+            {
+                return Fail(VlbsErrorCode.RoomNameTaken);
+            }
             room.Name = settings.Name;
             room.Mode = settings.Mode;
             room.Map = settings.Map;
+            room.PreviousMap = settings.PreviousMap;
+            room.NextMap = settings.NextMap;
             room.MaxPlayers = settings.MaxPlayers;
             room.IsOpen = settings.IsOpen;
             room.OnlyWeaponId = settings.OnlyWeaponId;
             room.Bomb2 = settings.Bomb2;
+            room.Of = settings.Of;
+            room.Ml = settings.Ml;
+            room.C1 = settings.C1;
+            room.C2 = settings.C2;
+            room.C3 = settings.C3;
             if (settings.ClearPassword)
             {
                 room.Password = string.Empty;
@@ -227,6 +236,74 @@ namespace Vlbs.Server.Rooms
             }
             room.Revision++;
             return Changed(room, peerId, OkResponse(_snapshots.Detail(room)), now);
+        }
+
+        private RoomDispatch ResyncRoom(long accountId, VlbsRoomRequest request)
+        {
+            RoomState room = _registry.FindByAccount(accountId);
+            if (room == null || (request.RoomId != 0 && room.RoomId != request.RoomId))
+            {
+                return Fail(VlbsErrorCode.RelayForbidden);
+            }
+            return new RoomDispatch(
+                OkResponse(_snapshots.Detail(room)),
+                Array.Empty<RoomSyncTarget>(),
+                null,
+                resyncRoomId: room.RoomId);
+        }
+
+        private RoomDispatch SetMap(
+            long accountId, int peerId, VlbsRoomRequest request, DateTimeOffset now)
+        {
+            VlbsErrorCode error;
+            RoomState room = OwnedRoom(accountId, request.RoomId, out error);
+            if (room == null)
+            {
+                return Fail(error);
+            }
+            if (room.MasterAccountId != accountId)
+            {
+                return Fail(VlbsErrorCode.NotRoomMaster);
+            }
+            ParsedMapSettings map;
+            error = _rules.ValidateMapSettings(request.Settings, out map);
+            if (error != VlbsErrorCode.None)
+            {
+                return Fail(error);
+            }
+            room.Map = map.Map;
+            room.PreviousMap = map.PreviousMap;
+            room.NextMap = map.NextMap;
+            room.Revision++;
+            return Changed(room, peerId, OkResponse(_snapshots.Detail(room)), now);
+        }
+
+        private RoomDispatch TransferMaster(
+            long accountId, int peerId, VlbsRoomRequest request, DateTimeOffset now)
+        {
+            VlbsErrorCode error;
+            RoomState room = OwnedRoom(accountId, request.RoomId, out error);
+            if (room == null)
+            {
+                return Fail(error);
+            }
+            if (room.MasterAccountId != accountId)
+            {
+                return Fail(VlbsErrorCode.NotRoomMaster);
+            }
+            long targetId = request.TargetAccountId;
+            if (targetId <= 0 || room.FindMember(targetId) == null)
+            {
+                return Fail(VlbsErrorCode.PlayerNotFound);
+            }
+            if (targetId == accountId)
+            {
+                return Fail(VlbsErrorCode.NotAllowed);
+            }
+            room.MasterAccountId = targetId;
+            room.Revision++;
+            return Changed(
+                room, peerId, OkResponse(_snapshots.Detail(room)), now, null, targetId);
         }
 
         private RoomDispatch SetOpen(

@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using Vlbs.Protocol;
 using Vlbs.Server;
 using Vlbs.Server.Rooms;
@@ -84,129 +83,112 @@ namespace Vlbs.Tests
         }
 
         [Fact]
-        public void RoomRules_MapCatalogAndKnownModes()
+        public void RoomRules_AllGameModesKnownWithoutMapCatalog()
         {
-            IReadOnlyList<string> maps = RoomRules.MapCatalog;
-            HashSet<string> unique = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            foreach (string map in maps)
+            Assert.Equal(((1u << 23) - 1) & ~(1u << 13), RoomRules.AllModeMask);
+            Assert.Equal(RoomRules.AllModeMask, RoomRules.AvailableModeMask);
+            int known = 0;
+            for (int mode = 0; mode <= 22; mode++)
             {
-                Assert.True(unique.Add(map), "duplicate map " + map);
+                if (mode == 13)
+                {
+                    Assert.False(RoomRules.IsKnownMode((byte)mode), "mode " + mode);
+                    continue;
+                }
+                Assert.True(RoomRules.IsKnownMode((byte)mode), "mode " + mode);
+                known++;
             }
-            Assert.Equal(68, maps.Count);
-            Assert.Contains("Dust 2", maps);
-            Assert.Contains("Battleforce", maps);
-            Assert.Contains("Football", maps);
-            Assert.Contains("Meeting", maps);
-            Assert.Contains("Hill", maps);
-            Assert.Contains("3000", maps);
-            Assert.DoesNotContain("c1", maps);
-            Assert.True(RoomRules.IsKnownMap("dust 2"));
-            Assert.True(RoomRules.IsKnownMap(" DUST 2 "));
-            Assert.False(RoomRules.IsKnownMap("Custom1"));
-            Assert.False(RoomRules.IsKnownMap(""));
-
-            foreach (byte mode in new byte[] { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 18, 19, 20, 21, 22 })
-            {
-                Assert.True(RoomRules.IsKnownMode(mode), "mode " + mode);
-            }
-            foreach (byte mode in new byte[] { 13, 17, 23, 31, 32, 255 })
+            Assert.Equal(22, known);
+            Assert.True(RoomRules.IsKnownMode(17));
+            Assert.True(RoomRules.IsKnownMode(20));
+            foreach (byte mode in new byte[] { 23, 31, 32, 255 })
             {
                 Assert.False(RoomRules.IsKnownMode(mode), "mode " + mode);
             }
-
-            Assert.True(RoomRules.IsCustomMapName("c1"));
-            Assert.True(RoomRules.IsCustomMapName("C2"));
-            Assert.True(RoomRules.IsCustomMapName(" c3 "));
-            Assert.True(RoomRules.IsCustomMapName("custom"));
-            Assert.True(RoomRules.IsCustomMapName("CustomMap42"));
-            Assert.False(RoomRules.IsCustomMapName("Dust 2"));
-            Assert.False(RoomRules.IsCustomMapName(""));
-            Assert.False(RoomRules.IsCustomMapName(null));
         }
 
         [Fact]
-        public void AvailableModeMask_HidesMeetingAndBuildBattleFromRegularPlayers()
+        public void AvailableModeMask_AllowsAllModesForEveryone()
         {
             RoomService service = NewService(new[] { "Boss" });
-            uint regular = service.AvailableModeMask("player");
-            uint admin = service.AvailableModeMask("boss");
-            Assert.Equal(0u, regular & (1u << 20));
-            Assert.Equal(0u, admin & (1u << 17));
-            Assert.Equal(0u, regular & (1u << 17));
+            uint regular = service.AvailableModeMask;
+            uint admin = service.AvailableModeMask;
+            Assert.Equal(RoomRules.AllModeMask, regular);
+            Assert.Equal(RoomRules.AllModeMask, admin);
+            Assert.NotEqual(0u, regular & (1u << 20));
+            Assert.NotEqual(0u, regular & (1u << 17));
             Assert.NotEqual(0u, admin & (1u << 20));
+            Assert.Equal(0u, regular & (1u << 13));
             Assert.True(service.IsAdmin("BOSS"));
             Assert.False(service.IsAdmin("player"));
         }
 
         [Fact]
-        public void Create_MeetingOnlyAdmin()
+        public void Create_MeetingAndAnyModeAllowedForRegularPlayers()
         {
             RoomService service = NewService(new[] { "Boss" });
-            VlbsRoomResponse regular = Send(service, 1, "player",
+            VlbsRoomResponse meeting = Send(service, 1, "player",
                 RoomRequest(VlbsRoomAction.Create, 1, Settings("Сходка", 20, "Meeting", 12)));
-            Assert.False(regular.Ok);
-            Assert.Equal(VlbsErrorCode.NotAdmin, regular.ErrorCode);
-            Assert.Equal(0, service.RoomCount);
+            Assert.True(meeting.Ok, "create failed: " + meeting.ErrorCode);
+            Assert.Equal(20, meeting.Room.Summary.Mode);
+            Assert.Equal("Meeting", meeting.Room.Summary.Map);
 
-            VlbsRoomResponse regularNormal = Send(service, 1, "player",
-                RoomRequest(VlbsRoomAction.Create, 2, Settings("Обычная", 0, "Dust 2", 12)));
-            Assert.True(regularNormal.Ok);
-            Assert.Equal(1, service.RoomCount);
+            VlbsRoomResponse meetingOtherMap = Send(service, 2, "player2",
+                RoomRequest(VlbsRoomAction.Create, 2, Settings("Сходка 2", 20, "Dust 2", 12)));
+            Assert.True(meetingOtherMap.Ok, "create failed: " + meetingOtherMap.ErrorCode);
+            Assert.Equal("Dust 2", meetingOtherMap.Room.Summary.Map);
 
-            VlbsRoomResponse admin = Send(service, 2, "boss",
-                RoomRequest(VlbsRoomAction.Create, 3, Settings("Сходка", 20, "Meeting", 12)));
-            Assert.True(admin.Ok);
-            Assert.Equal(20, admin.Room.Summary.Mode);
-            Assert.Equal("Meeting", admin.Room.Summary.Map);
-            Assert.Equal(2, service.RoomCount);
+            VlbsRoomResponse buildBattle = Send(service, 3, "player3",
+                RoomRequest(VlbsRoomAction.Create, 3, Settings("BB", 17, "Dust 2", 12)));
+            Assert.True(buildBattle.Ok, "create failed: " + buildBattle.ErrorCode);
+            Assert.Equal(17, buildBattle.Room.Summary.Mode);
+            Assert.Equal(3, service.RoomCount);
 
-            VlbsRoomResponse badMap = Send(service, 3, "boss",
-                RoomRequest(VlbsRoomAction.Create, 4, Settings("Сходка2", 20, "Dust 2", 12)));
-            Assert.Equal(VlbsErrorCode.InvalidRoomSettings, badMap.ErrorCode);
-
-            VlbsRoomResponse buildBattle = Send(service, 3, "boss",
-                RoomRequest(VlbsRoomAction.Create, 5, Settings("BB", 17, "Dust 2", 12)));
-            Assert.Equal(VlbsErrorCode.InvalidRoomSettings, buildBattle.ErrorCode);
+            VlbsRoomResponse unknownMode = Send(service, 4, "player4",
+                RoomRequest(VlbsRoomAction.Create, 4, Settings("Неизвестный", 13, "Dust 2", 12)));
+            Assert.Equal(VlbsErrorCode.InvalidRoomSettings, unknownMode.ErrorCode);
         }
 
         [Fact]
-        public void Create_CustomMapsForbiddenAndLimitsValidated()
+        public void Create_CustomMapsAndLimitsValidated()
         {
             RoomService service = NewService();
-            foreach (string map in new[] { "c1", "C2", "c3", "custom", "CustomMap" })
+            string[] maps = { "c1", "C2", "c3", "custom", "CustomMap", "Nowhere", "My Arena" };
+            for (int i = 0; i < maps.Length; i++)
             {
-                VlbsRoomResponse forbidden = Send(service, 1, "player",
-                    RoomRequest(VlbsRoomAction.Create, 10, Settings("Своя", 0, map, 12)));
-                Assert.False(forbidden.Ok);
-                Assert.Equal(VlbsErrorCode.CustomMapForbidden, forbidden.ErrorCode);
+                VlbsRoomResponse allowed = Send(service, 10 + i, "player" + i,
+                    RoomRequest(VlbsRoomAction.Create, (ulong)(10 + i),
+                        Settings("Своя " + i, 0, maps[i], 12)));
+                Assert.True(allowed.Ok, "create failed for " + maps[i] + ": " + allowed.ErrorCode);
+                Assert.Equal(maps[i], allowed.Room.Summary.Map);
             }
+            VlbsRoomResponse football = Send(service, 30, "player30",
+                RoomRequest(VlbsRoomAction.Create, 30, Settings("Футбол", 0, "Football", 12)));
+            Assert.True(football.Ok);
+            Assert.Equal("Football", football.Room.Summary.Map);
 
-            VlbsRoomResponse unknownMap = Send(service, 1, "player",
-                RoomRequest(VlbsRoomAction.Create, 11, Settings("Неизвестная", 0, "Nowhere", 12)));
-            Assert.Equal(VlbsErrorCode.InvalidRoomSettings, unknownMap.ErrorCode);
+            VlbsRoomResponse emptyMap = Send(service, 31, "player31",
+                RoomRequest(VlbsRoomAction.Create, 31, Settings("Пустая", 0, "   ", 12)));
+            Assert.Equal(VlbsErrorCode.InvalidRoomSettings, emptyMap.ErrorCode);
+            VlbsRoomResponse controlMap = Send(service, 32, "player32",
+                RoomRequest(VlbsRoomAction.Create, 32, Settings("Контроль", 0, "Dust\n2", 12)));
+            Assert.Equal(VlbsErrorCode.InvalidRoomSettings, controlMap.ErrorCode);
 
-            VlbsRoomResponse wrongModeMap = Send(service, 1, "player",
-                RoomRequest(VlbsRoomAction.Create, 12, Settings("Футбол", 0, "Football", 12)));
-            Assert.Equal(VlbsErrorCode.InvalidRoomSettings, wrongModeMap.ErrorCode);
-
-            VlbsRoomResponse tooSmall = Send(service, 1, "player",
-                RoomRequest(VlbsRoomAction.Create, 13, Settings("Малая", 0, "Dust 2", 3)));
+            VlbsRoomResponse tooSmall = Send(service, 33, "player33",
+                RoomRequest(VlbsRoomAction.Create, 33, Settings("Малая", 0, "Dust 2", 3)));
             Assert.Equal(VlbsErrorCode.InvalidRoomSettings, tooSmall.ErrorCode);
-
-            VlbsRoomResponse tooBig = Send(service, 1, "player",
-                RoomRequest(VlbsRoomAction.Create, 14, Settings("Большая", 0, "Dust 2", 13)));
+            VlbsRoomResponse tooBig = Send(service, 34, "player34",
+                RoomRequest(VlbsRoomAction.Create, 34, Settings("Большая", 0, "Dust 2", 13)));
             Assert.Equal(VlbsErrorCode.InvalidRoomSettings, tooBig.ErrorCode);
-
-            VlbsRoomResponse onlyTooBig = Send(service, 1, "player",
-                RoomRequest(VlbsRoomAction.Create, 15, Settings("Only", 12, "Dust 2", 33)));
+            VlbsRoomResponse onlyTooBig = Send(service, 35, "player35",
+                RoomRequest(VlbsRoomAction.Create, 35, Settings("Only", 12, "Dust 2", 33)));
             Assert.Equal(VlbsErrorCode.InvalidRoomSettings, onlyTooBig.ErrorCode);
 
-            VlbsRoomResponse standard = Send(service, 1, "player",
-                RoomRequest(VlbsRoomAction.Create, 16, Settings("Стандарт", 0, "Dust 2", 4)));
+            VlbsRoomResponse standard = Send(service, 36, "player36",
+                RoomRequest(VlbsRoomAction.Create, 36, Settings("Стандарт", 0, "Dust 2", 4)));
             Assert.True(standard.Ok);
-
-            VlbsRoomResponse only = Send(service, 2, "player2",
-                RoomRequest(VlbsRoomAction.Create, 17, Settings("Only32", 12, "Dust 2", 32)));
+            VlbsRoomResponse only = Send(service, 37, "player37",
+                RoomRequest(VlbsRoomAction.Create, 37, Settings("Only32", 12, "Dust 2", 32)));
             Assert.True(only.Ok);
             Assert.Equal(32, only.Room.Summary.MaxPlayers);
         }
@@ -241,6 +223,27 @@ namespace Vlbs.Tests
             Assert.Equal(VlbsErrorCode.InvalidRoomSettings,
                 Send(service, 1, "player", nullSettings).ErrorCode);
 
+            VlbsRoomRequest badPrevious = RoomRequest(VlbsRoomAction.Create, 25,
+                Settings("ok", 0, "Dust 2", 12));
+            badPrevious.Settings.PreviousMap = new string('m', 65);
+            Assert.Equal(VlbsErrorCode.InvalidRoomSettings,
+                Send(service, 1, "player", badPrevious).ErrorCode);
+            VlbsRoomRequest badNext = RoomRequest(VlbsRoomAction.Create, 26,
+                Settings("ok", 0, "Dust 2", 12));
+            badNext.Settings.NextMap = "Mi\nrage";
+            Assert.Equal(VlbsErrorCode.InvalidRoomSettings,
+                Send(service, 1, "player", badNext).ErrorCode);
+            VlbsRoomRequest badCustomModes = RoomRequest(VlbsRoomAction.Create, 27,
+                Settings("ok", 0, "Dust 2", 12));
+            badCustomModes.Settings.C1 = new int[33];
+            Assert.Equal(VlbsErrorCode.InvalidRoomSettings,
+                Send(service, 1, "player", badCustomModes).ErrorCode);
+            VlbsRoomRequest badBundle = RoomRequest(VlbsRoomAction.Create, 28,
+                Settings("ok", 0, "Dust 2", 12));
+            badBundle.Settings.C3 = new string('u', VlbsConstants.MaxStringBytes + 1);
+            Assert.Equal(VlbsErrorCode.InvalidRoomSettings,
+                Send(service, 1, "player", badBundle).ErrorCode);
+
             VlbsRoomResponse unicode = CreateWith(service,
                 Settings(new string('Я', 32), 0, "Dust 2", 12));
             Assert.True(unicode.Ok);
@@ -250,6 +253,11 @@ namespace Vlbs.Tests
                 new VlbsRoomRequest { RequestId = 23, Action = 200 });
             Assert.False(unknown.Ok);
             Assert.Equal(VlbsErrorCode.UnknownAction, unknown.ErrorCode);
+
+            VlbsRoomResponse startMatch = Send(service, 2, "player2",
+                new VlbsRoomRequest { RequestId = 24, Action = 10 });
+            Assert.False(startMatch.Ok);
+            Assert.Equal(VlbsErrorCode.UnknownAction, startMatch.ErrorCode);
         }
 
         [Fact]

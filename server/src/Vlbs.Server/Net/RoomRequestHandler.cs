@@ -42,7 +42,7 @@ namespace Vlbs.Server.Net
         {
             if (accountId == 0)
             {
-                return Reject(request, VlbsErrorCode.NotAuthenticated, login);
+                return Reject(request, VlbsErrorCode.NotAuthenticated);
             }
             RoomDispatch dispatch;
             try
@@ -54,7 +54,7 @@ namespace Vlbs.Server.Net
             {
                 _log("room request failed (account " + accountId + ", action " + request.Action + "): "
                     + exception.GetType().Name);
-                return Reject(request, VlbsErrorCode.Internal, login);
+                return Reject(request, VlbsErrorCode.Internal);
             }
             return new RoomDispatchResult(dispatch);
         }
@@ -75,7 +75,7 @@ namespace Vlbs.Server.Net
             return _service.Tick(now);
         }
 
-        private RoomDispatchResult Reject(VlbsRoomRequest request, VlbsErrorCode error, string login)
+        private RoomDispatchResult Reject(VlbsRoomRequest request, VlbsErrorCode error)
         {
             VlbsRoomResponse response = new VlbsRoomResponse
             {
@@ -84,7 +84,7 @@ namespace Vlbs.Server.Net
                 Ok = false,
                 ErrorCode = error,
                 Rooms = Array.Empty<VlbsRoomSummary>(),
-                AvailableModeMask = _service.AvailableModeMask(login)
+                AvailableModeMask = _service.AvailableModeMask
             };
             return new RoomDispatchResult(
                 new RoomDispatch(response, Array.Empty<RoomSyncTarget>(), null));

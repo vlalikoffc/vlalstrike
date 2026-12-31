@@ -66,10 +66,7 @@ namespace Vlbs.Server.Rooms
             return _rules.IsAdmin(login);
         }
 
-        public uint AvailableModeMask(string login)
-        {
-            return _rules.AvailableModeMask(_rules.IsAdmin(login));
-        }
+        public uint AvailableModeMask => RoomRules.AvailableModeMask;
 
         public RoomDispatch Handle(
             long accountId,
@@ -83,20 +80,23 @@ namespace Vlbs.Server.Rooms
             {
                 throw new ArgumentNullException(nameof(request));
             }
-            bool isAdmin = _rules.IsAdmin(login);
-            VlbsRoomResponse cached = FindCached(accountId, request.RequestId);
+            bool cacheable = (VlbsRoomAction)request.Action != VlbsRoomAction.Resync;
+            VlbsRoomResponse cached = cacheable ? FindCached(accountId, request.RequestId) : null;
             if (cached != null)
             {
                 return new RoomDispatch(cached, Array.Empty<RoomSyncTarget>(), null);
             }
             if (!_limiter.Allow(accountId, now))
             {
-                return Single(ErrorResponse(VlbsErrorCode.RateLimited), request, isAdmin);
+                return Single(ErrorResponse(VlbsErrorCode.RateLimited), request);
             }
             RoomDispatch dispatch = Execute(
-                accountId, login, displayName, peerId, request, now, isAdmin);
-            ApplyEnvelope(dispatch.Response, request, isAdmin);
-            Remember(accountId, request.RequestId, dispatch.Response);
+                accountId, login, displayName, peerId, request, now);
+            ApplyEnvelope(dispatch.Response, request);
+            if (cacheable)
+            {
+                Remember(accountId, request.RequestId, dispatch.Response);
+            }
             return dispatch;
         }
 
@@ -106,29 +106,34 @@ namespace Vlbs.Server.Rooms
             string displayName,
             int peerId,
             VlbsRoomRequest request,
-            DateTimeOffset now,
-            bool isAdmin)
+            DateTimeOffset now)
         {
             switch ((VlbsRoomAction)request.Action)
             {
                 case VlbsRoomAction.List:
-                    return QueryRooms(accountId, request, isAdmin, false);
+                    return QueryRooms(accountId, request, false);
                 case VlbsRoomAction.Find:
-                    return QueryRooms(accountId, request, isAdmin, true);
+                    return QueryRooms(accountId, request, true);
                 case VlbsRoomAction.Create:
-                    return CreateRoom(accountId, login, displayName, peerId, request, isAdmin, now);
+                    return CreateRoom(accountId, login, displayName, peerId, request, now);
                 case VlbsRoomAction.Join:
-                    return JoinRoom(accountId, login, displayName, peerId, request, isAdmin, now);
+                    return JoinRoom(accountId, login, displayName, peerId, request, now);
                 case VlbsRoomAction.QuickJoin:
-                    return QuickJoinRoom(accountId, login, displayName, peerId, request, isAdmin, now);
+                    return QuickJoinRoom(accountId, login, displayName, peerId, request, now);
                 case VlbsRoomAction.Leave:
                     return LeaveRoom(accountId, peerId, request, now);
                 case VlbsRoomAction.Kick:
                     return KickMember(accountId, peerId, request, now);
                 case VlbsRoomAction.SetSettings:
-                    return SetSettings(accountId, peerId, request, isAdmin, now);
+                    return SetSettings(accountId, peerId, request, now);
                 case VlbsRoomAction.SetOpen:
                     return SetOpen(accountId, peerId, request, now);
+                case VlbsRoomAction.Resync:
+                    return ResyncRoom(accountId, request);
+                case VlbsRoomAction.SetMap:
+                    return SetMap(accountId, peerId, request, now);
+                case VlbsRoomAction.TransferMaster:
+                    return TransferMaster(accountId, peerId, request, now);
                 default:
                     return Fail(VlbsErrorCode.UnknownAction);
             }
@@ -163,18 +168,18 @@ namespace Vlbs.Server.Rooms
         }
 
         private RoomDispatch Single(
-            VlbsRoomResponse response, VlbsRoomRequest request, bool isAdmin)
+            VlbsRoomResponse response, VlbsRoomRequest request)
         {
-            ApplyEnvelope(response, request, isAdmin);
+            ApplyEnvelope(response, request);
             return new RoomDispatch(response, Array.Empty<RoomSyncTarget>(), null);
         }
 
         private void ApplyEnvelope(
-            VlbsRoomResponse response, VlbsRoomRequest request, bool isAdmin)
+            VlbsRoomResponse response, VlbsRoomRequest request)
         {
             response.RequestId = request.RequestId;
             response.Action = request.Action;
-            response.AvailableModeMask = _rules.AvailableModeMask(isAdmin);
+            response.AvailableModeMask = RoomRules.AvailableModeMask;
             if (response.Rooms == null)
             {
                 response.Rooms = Array.Empty<VlbsRoomSummary>();
@@ -186,7 +191,8 @@ namespace Vlbs.Server.Rooms
             int exceptPeerId,
             VlbsRoomResponse response,
             DateTimeOffset now,
-            IReadOnlyList<RoomSyncTarget> extraSyncs = null)
+            IReadOnlyList<RoomSyncTarget> extraSyncs = null,
+            long masterChangedAccountId = 0)
         {
             room.LastSyncAt = now;
             ResetListSync(now);
@@ -206,7 +212,11 @@ namespace Vlbs.Server.Rooms
             }
             VlbsRoomListPush push = _pushes.Upsert(listRevision, _snapshots.Summary(room));
             return new RoomDispatch(
-                response, syncs, push, room.Mode == RoomRules.MeetingMode);
+                response,
+                syncs,
+                push,
+                masterChangedRoomId: masterChangedAccountId == 0 ? 0 : room.RoomId,
+                masterChangedAccountId: masterChangedAccountId);
         }
 
         private RoomDispatch Closed(
@@ -224,7 +234,7 @@ namespace Vlbs.Server.Rooms
                 response,
                 extraSyncs ?? Array.Empty<RoomSyncTarget>(),
                 push,
-                room.Mode == RoomRules.MeetingMode);
+                closedRoomId: roomId);
         }
 
         private VlbsRoomResponse FindCached(long accountId, ulong requestId)
@@ -297,11 +307,11 @@ namespace Vlbs.Server.Rooms
             return true;
         }
 
-        private bool MaintainMaster(RoomState room)
+        private long MaintainMaster(RoomState room)
         {
             if (room.Members.Count == 0)
             {
-                return false;
+                return 0;
             }
             RoomMember current = room.FindMember(room.MasterAccountId);
             RoomMember firstOnline = null;
@@ -315,15 +325,15 @@ namespace Vlbs.Server.Rooms
             }
             if (current != null && (current.Online || firstOnline == null))
             {
-                return false;
+                return 0;
             }
             RoomMember chosen = firstOnline ?? room.Members[0];
             if (chosen.AccountId == room.MasterAccountId)
             {
-                return false;
+                return 0;
             }
             room.MasterAccountId = chosen.AccountId;
-            return true;
+            return chosen.AccountId;
         }
 
         private RoomState OwnedRoom(long accountId, int roomId, out VlbsErrorCode error)

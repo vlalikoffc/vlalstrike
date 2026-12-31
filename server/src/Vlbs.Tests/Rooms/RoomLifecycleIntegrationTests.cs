@@ -20,22 +20,24 @@ namespace Vlbs.Tests
             int roomId = room.Summary.RoomId;
             RoomUdp.ExpectListPush(second);
             RoomUdp.Drain(second);
-            Assert.True(RoomUdp.Join(second, roomId).Ok);
+            Assert.True(RoomUdp.Join(second, "Мастер").Ok);
             ExpectUpdated(first, 2, 2, firstProfile.AccountId);
 
             VlbsRoomResponse left = RoomUdp.Leave(first, roomId);
             Assert.True(left.Ok);
-            VlbsRoomSync promoted = ExpectUpdated(second, 1, 1, secondProfile.AccountId);
+            VlbsRoomSync promoted = ExpectUpdatedWithMasterEvent(
+                second, 1, 1, secondProfile.AccountId);
             Assert.True(promoted.Room.Players[0].IsMaster);
             Assert.Equal(secondProfile.AccountId, promoted.Room.Players[0].AccountId);
 
             using TestClient third = RoomUdp.Connect(server.Port);
             VlbsProfile thirdProfile = RoomUdp.Register(third, "third", "Третий");
-            Assert.True(RoomUdp.Join(third, roomId).Ok);
+            Assert.True(RoomUdp.Join(third, "Мастер").Ok);
             ExpectUpdated(second, 2, 2, secondProfile.AccountId);
 
             second.Dispose();
-            VlbsRoomSync migrated = ExpectUpdated(third, 2, 1, thirdProfile.AccountId);
+            VlbsRoomSync migrated = ExpectUpdatedWithMasterEvent(
+                third, 2, 1, thirdProfile.AccountId);
             VlbsRoomPlayer promotedThird = Array.Find(
                 migrated.Room.Players, player => player.AccountId == thirdProfile.AccountId);
             VlbsRoomPlayer offlineSecond = Array.Find(
@@ -61,7 +63,7 @@ namespace Vlbs.Tests
             int roomId = room.Summary.RoomId;
             RoomUdp.ExpectListPush(guest);
             RoomUdp.Drain(guest);
-            Assert.True(RoomUdp.Join(guest, roomId).Ok);
+            Assert.True(RoomUdp.Join(guest, "Grace").Ok);
             ExpectUpdated(owner, 2, 2, ownerProfile.AccountId);
 
             guest.Dispose();
@@ -107,7 +109,7 @@ namespace Vlbs.Tests
             int roomId = room.Summary.RoomId;
             RoomUdp.ExpectListPush(guest);
             RoomUdp.Drain(guest);
-            Assert.True(RoomUdp.Join(guest, roomId).Ok);
+            Assert.True(RoomUdp.Join(guest, "Истечение").Ok);
             ExpectUpdated(owner, 2, 2, ownerProfile.AccountId);
 
             using TestClient observer = RoomUdp.Connect(server.Port);
@@ -160,7 +162,7 @@ namespace Vlbs.Tests
             int roomId = room.Summary.RoomId;
             RoomUdp.ExpectListPush(guest);
             RoomUdp.Drain(guest);
-            Assert.True(RoomUdp.Join(guest, roomId).Ok);
+            Assert.True(RoomUdp.Join(guest, "Без grace").Ok);
             ExpectUpdated(owner, 2, 2, ownerProfile.AccountId);
 
             using TestClient observer = RoomUdp.Connect(server.Port);
@@ -203,7 +205,7 @@ namespace Vlbs.Tests
             VlbsRoomResponse list = RoomUdp.List(resumed);
             Assert.True(list.Ok);
             Assert.Empty(list.Rooms);
-            VlbsRoomResponse join = RoomUdp.Join(resumed, oldRoomId);
+            VlbsRoomResponse join = RoomUdp.Join(resumed, "Временная");
             Assert.False(join.Ok);
             Assert.Equal(VlbsErrorCode.RoomNotFound, join.ErrorCode);
             VlbsRoomResponse quick = RoomUdp.QuickJoin(resumed);
@@ -212,6 +214,25 @@ namespace Vlbs.Tests
             VlbsRoomResponse created = RoomUdp.Create(resumed, "Новая");
             Assert.True(created.Ok);
             Assert.Equal(1, second.Rooms.RoomCount);
+        }
+
+        private static VlbsRoomSync ExpectUpdatedWithMasterEvent(
+            TestClient client, int playerCount, int onlineCount, long masterAccountId)
+        {
+            VlbsRoomSync sync = RoomUdp.ExpectSync(client);
+            Assert.Equal((byte)VlbsRoomSyncEvent.Updated, sync.Event);
+            Assert.Equal(playerCount, sync.Room.Summary.PlayerCount);
+            Assert.Equal(onlineCount, sync.Room.Summary.OnlineCount);
+            Assert.Equal(masterAccountId, sync.Room.Summary.MasterAccountId);
+            VlbsRelayEvent relayEvent = RoomUdp.ExpectRelayEvent(client);
+            Assert.Equal(208, relayEvent.EventCode);
+            Assert.Equal(0, relayEvent.SenderActor);
+            Assert.Equal((int)masterAccountId, BitConverter.ToInt32(relayEvent.Payload, 0));
+            VlbsRoomListPush push = RoomUdp.ExpectListPush(client);
+            Assert.Equal((byte)VlbsRoomListChange.Upsert, push.Change);
+            Assert.Equal(playerCount, push.Room.PlayerCount);
+            Assert.Equal(onlineCount, push.Room.OnlineCount);
+            return sync;
         }
 
         private static VlbsRoomSync ExpectUpdated(

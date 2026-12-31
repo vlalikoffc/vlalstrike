@@ -34,7 +34,7 @@ namespace Vlbs.Tests
             RoomUdp.Drain(second);
             RoomUdp.Drain(third);
 
-            VlbsRoomResponse joined = RoomUdp.Join(second, roomId);
+            VlbsRoomResponse joined = RoomUdp.Join(second, "Лобби");
             Assert.True(joined.Ok);
             Assert.Equal(2, joined.Room.Summary.PlayerCount);
             Assert.Equal(firstProfile.AccountId, joined.Room.Summary.MasterAccountId);
@@ -42,7 +42,7 @@ namespace Vlbs.Tests
             AssertUpsert(RoomUdp.ExpectListPush(third), roomId, 2);
             RoomUdp.Drain(third);
 
-            VlbsRoomResponse joinedThird = RoomUdp.Join(third, roomId);
+            VlbsRoomResponse joinedThird = RoomUdp.Join(third, "Лобби");
             Assert.True(joinedThird.Ok);
             Assert.Equal(3, joinedThird.Room.Summary.PlayerCount);
             ExpectMemberUpdate(first, 3);
@@ -97,7 +97,7 @@ namespace Vlbs.Tests
             RoomUdp.Drain(second);
             RoomUdp.Drain(third);
 
-            Assert.True(RoomUdp.Join(second, roomId).Ok);
+            Assert.True(RoomUdp.Join(second, "Проверка").Ok);
             ExpectMemberUpdate(first, 2);
             RoomUdp.ExpectListPush(third);
             RoomUdp.Drain(third);
@@ -133,16 +133,16 @@ namespace Vlbs.Tests
             Assert.Equal(VlbsErrorCode.NotInRoom,
                 RoomUdp.SetOpen(third, roomId, false).ErrorCode);
             Assert.Equal(VlbsErrorCode.RoomNotFound,
-                RoomUdp.Join(third, 999).ErrorCode);
+                RoomUdp.Join(third, "Нет такой").ErrorCode);
             Assert.Equal(VlbsErrorCode.RoomNotFound,
-                RoomUdp.Join(third, 0).ErrorCode);
+                RoomUdp.Join(third, string.Empty).ErrorCode);
 
             Assert.Equal(VlbsErrorCode.AlreadyInRoom,
                 RoomUdp.Create(first, "Дубль").ErrorCode);
             Assert.Equal(VlbsErrorCode.AlreadyInRoom,
-                RoomUdp.Join(first, roomId).ErrorCode);
+                RoomUdp.Join(first, "Проверка").ErrorCode);
             Assert.Equal(VlbsErrorCode.AlreadyInRoom,
-                RoomUdp.Join(first, 999).ErrorCode);
+                RoomUdp.Join(first, "Нет такой").ErrorCode);
 
             Assert.True(RoomUdp.Leave(second, 0).Ok);
             ExpectMemberUpdate(first, 1);
@@ -153,7 +153,7 @@ namespace Vlbs.Tests
             Assert.Equal(VlbsErrorCode.AlreadyInRoom,
                 RoomUdp.Create(third, "Ещё").ErrorCode);
             Assert.Equal(VlbsErrorCode.AlreadyInRoom,
-                RoomUdp.Join(third, other.Summary.RoomId).ErrorCode);
+                RoomUdp.Join(third, other.Summary.Name).ErrorCode);
             RoomUdp.ExpectListPush(first);
             RoomUdp.ExpectListPush(second);
             RoomUdp.Drain(first);
@@ -188,7 +188,7 @@ namespace Vlbs.Tests
             RoomUdp.ExpectListPush(observer);
             RoomUdp.Drain(member);
             RoomUdp.Drain(observer);
-            Assert.True(RoomUdp.Join(member, roomId).Ok);
+            Assert.True(RoomUdp.Join(member, "Настройки").Ok);
             ExpectMemberUpdate(master, 2);
             RoomUdp.ExpectListPush(observer);
             RoomUdp.Drain(observer);
@@ -221,11 +221,11 @@ namespace Vlbs.Tests
                 RoomUdp.Settings("Плохое\nимя", 12, "Dust 2", 16));
             Assert.Equal(VlbsErrorCode.InvalidRoomSettings, invalid.ErrorCode);
             invalid = RoomUdp.SetSettings(master, roomId,
-                RoomUdp.Settings("Карта", 12, "c1", 16));
-            Assert.Equal(VlbsErrorCode.CustomMapForbidden, invalid.ErrorCode);
+                RoomUdp.Settings("Карта", 12, string.Empty, 16));
+            Assert.Equal(VlbsErrorCode.InvalidRoomSettings, invalid.ErrorCode);
             invalid = RoomUdp.SetSettings(master, roomId,
                 RoomUdp.Settings("Сходка", 20, "Meeting", 16));
-            Assert.Equal(VlbsErrorCode.NotAdmin, invalid.ErrorCode);
+            Assert.Equal(VlbsErrorCode.InvalidRoomSettings, invalid.ErrorCode);
             invalid = RoomUdp.SetSettings(master, roomId,
                 RoomUdp.Settings("Сброс", 12, "Dust 2", 16, "pass1234", false, true));
             Assert.Equal(VlbsErrorCode.InvalidRoomSettings, invalid.ErrorCode);
@@ -262,10 +262,10 @@ namespace Vlbs.Tests
             RoomUdp.Drain(guest);
 
             Assert.Equal(VlbsErrorCode.RoomPasswordRequired,
-                RoomUdp.Join(guest, roomId).ErrorCode);
+                RoomUdp.Join(guest, "Секретная").ErrorCode);
             Assert.Equal(VlbsErrorCode.BadRoomPassword,
-                RoomUdp.Join(guest, roomId, "wrong-pass").ErrorCode);
-            Assert.True(RoomUdp.Join(guest, roomId, "pass1234").Ok);
+                RoomUdp.Join(guest, "Секретная", "wrong-pass").ErrorCode);
+            Assert.True(RoomUdp.Join(guest, "Секретная", "pass1234").Ok);
             ExpectMemberUpdate(master, 2);
 
             VlbsRoomResponse rename = RoomUdp.SetSettings(master, roomId,
@@ -279,11 +279,11 @@ namespace Vlbs.Tests
             using TestClient late = RoomUdp.Connect(server.Port);
             RoomUdp.Register(late, "late", "Поздний");
             Assert.Equal(VlbsErrorCode.RoomClosed,
-                RoomUdp.Join(late, roomId, "pass1234").ErrorCode);
+                RoomUdp.Join(late, "Секретная", "pass1234").ErrorCode);
             Assert.True(RoomUdp.SetOpen(master, roomId, true).Ok);
             ExpectMemberUpdate(guest, 2);
             Assert.Equal(VlbsErrorCode.RoomPasswordRequired,
-                RoomUdp.Join(late, roomId).ErrorCode);
+                RoomUdp.Join(late, "Секретная").ErrorCode);
 
             Assert.Equal(VlbsErrorCode.InvalidRoomSettings,
                 RoomUdp.SetSettings(master, roomId,
@@ -294,7 +294,7 @@ namespace Vlbs.Tests
             Assert.True(cleared.Ok);
             Assert.False(cleared.Room.Summary.HasPassword);
             ExpectMemberUpdate(guest, 2);
-            Assert.True(RoomUdp.Join(late, roomId).Ok);
+            Assert.True(RoomUdp.Join(late, "Секретная").Ok);
             ExpectMemberUpdate(master, 3);
             ExpectMemberUpdate(guest, 3);
         }

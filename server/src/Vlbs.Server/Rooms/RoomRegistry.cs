@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace Vlbs.Server.Rooms
@@ -36,6 +37,23 @@ namespace Vlbs.Server.Rooms
         {
             RoomState room;
             return _rooms.TryGetValue(roomId, out room) ? room : null;
+        }
+
+        internal RoomState FindByName(string name)
+        {
+            string value = (name ?? string.Empty).Trim();
+            if (value.Length == 0)
+            {
+                return null;
+            }
+            foreach (RoomState room in _rooms.Values)
+            {
+                if (string.Equals(room.Name, value, StringComparison.Ordinal))
+                {
+                    return room;
+                }
+            }
+            return null;
         }
 
         internal RoomState FindByAccount(long accountId)

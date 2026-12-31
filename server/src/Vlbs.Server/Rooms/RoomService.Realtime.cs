@@ -51,7 +51,7 @@ namespace Vlbs.Server.Rooms
                 RoomState room = rooms[i];
                 VlbsRoomListPush push = _pushes.Upsert(listRevision, _snapshots.Summary(room));
                 effects.Add(new RoomDispatch(
-                    null, Array.Empty<RoomSyncTarget>(), push, room.Mode == RoomRules.MeetingMode));
+                    null, Array.Empty<RoomSyncTarget>(), push));
             }
         }
     }

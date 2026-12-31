@@ -121,6 +121,16 @@ namespace Vlbs.Server.Net
 
             private void Send(ClientSession session, VlbsPacketType type, object message)
             {
+                SendOnChannel(session, type, message, 0, DeliveryMethod.ReliableOrdered);
+            }
+
+            private void SendOnChannel(
+                ClientSession session,
+                VlbsPacketType type,
+                object message,
+                byte channel,
+                DeliveryMethod deliveryMethod)
+            {
                 byte[] payload = VlbsMessageCodec.EncodePayload(type, message);
                 VlbsPacket packet = new VlbsPacket
                 {
@@ -130,7 +140,7 @@ namespace Vlbs.Server.Net
                     Payload = payload
                 };
                 byte[] datagram = VlbsPacketCodec.Encode(packet);
-                session.Peer.Send(datagram, 0, DeliveryMethod.ReliableOrdered);
+                session.Peer.Send(datagram, channel, deliveryMethod);
             }
 
             private ClientSession FindSession(NetPeer peer)

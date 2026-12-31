@@ -80,7 +80,7 @@ namespace Vlbs.Tests
             int roomId = room.Summary.RoomId;
             RoomUdp.Drain(observer);
 
-            Assert.True(RoomUdp.Join(guest, roomId).Ok);
+            Assert.True(RoomUdp.Join(guest, "Состав").Ok);
             ExpectUpdatedSync(owner, 2);
             RoomUdp.ExpectListPush(owner);
             RoomUdp.ExpectListPush(observer);
@@ -132,7 +132,7 @@ namespace Vlbs.Tests
 
             VlbsRoomDetail roomA = RoomUdp.CreateRoom(hostA, "Первая");
             VlbsRoomDetail roomB = RoomUdp.CreateRoom(hostB, "Вторая");
-            Assert.True(RoomUdp.Join(guest, roomB.Summary.RoomId).Ok);
+            Assert.True(RoomUdp.Join(guest, "Вторая").Ok);
             int firstRoomId = roomA.Summary.RoomId;
             int secondRoomId = roomB.Summary.RoomId;
             DrainObserverPushes(observer, firstRoomId, secondRoomId);
@@ -195,7 +195,7 @@ namespace Vlbs.Tests
         }
 
         [Fact]
-        public void PeriodicListPush_DoesNotLeakMeetingRoomToRegularSubscribers()
+        public void PeriodicListPush_SendsMeetingRoomToAllSubscribers()
         {
             using TestServer server = TestServer.Start(withRooms: true, admins: new[] { "boss" });
             using TestClient admin = RoomUdp.Connect(server.Port);
@@ -207,16 +207,22 @@ namespace Vlbs.Tests
                 settings: RoomUdp.Settings("Сходка", 20, "Meeting", 12));
             Assert.True(create.Ok);
             int roomId = create.Room.Summary.RoomId;
-            RoomUdp.ExpectNoPacket(regular, 100);
+            VlbsRoomListPush regularCreatePush = RoomUdp.ExpectListPush(regular);
+            Assert.Equal(roomId, regularCreatePush.RoomId);
+            Assert.Equal(20, regularCreatePush.Room.Mode);
+            RoomUdp.Drain(admin);
+            RoomUdp.Drain(regular);
 
             server.Clock.Advance(TimeSpan.FromMilliseconds(VlbsConstants.RealtimeSyncIntervalMs));
             VlbsRoomSync sync = RoomUdp.ExpectSync(admin);
             Assert.Equal(roomId, sync.RoomId);
             Assert.Equal(20, sync.Room.Summary.Mode);
-            VlbsRoomListPush push = RoomUdp.ExpectListPush(admin);
-            Assert.Equal(roomId, push.RoomId);
-            Assert.Equal(20, push.Room.Mode);
-            RoomUdp.ExpectNoPacket(regular, 300);
+            VlbsRoomListPush adminPush = RoomUdp.ExpectListPush(admin);
+            Assert.Equal(roomId, adminPush.RoomId);
+            Assert.Equal(20, adminPush.Room.Mode);
+            VlbsRoomListPush regularPush = RoomUdp.ExpectListPush(regular);
+            Assert.Equal(roomId, regularPush.RoomId);
+            Assert.Equal(20, regularPush.Room.Mode);
         }
 
         private static void ExpectUpdatedSync(TestClient client, int playerCount)

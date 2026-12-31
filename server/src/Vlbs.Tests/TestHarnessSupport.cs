@@ -54,10 +54,12 @@ namespace Vlbs.Tests
     public sealed class ReceivedPacket
     {
         public VlbsPacket Packet { get; }
+        public byte Channel { get; }
 
-        public ReceivedPacket(VlbsPacket packet)
+        public ReceivedPacket(VlbsPacket packet, byte channel = 0)
         {
             Packet = packet;
+            Channel = channel;
         }
 
         public T As<T>()

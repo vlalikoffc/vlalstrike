@@ -25,7 +25,14 @@ namespace Vlbs.Tests
             bool closed = false,
             bool clearPassword = false,
             int onlyWeaponId = 0,
-            bool bomb2 = false)
+            bool bomb2 = false,
+            string previousMap = "",
+            string nextMap = "",
+            bool of = false,
+            byte ml = 0,
+            int[] c1 = null,
+            int c2 = 0,
+            string c3 = "")
         {
             return new VlbsRoomSettings
             {
@@ -37,7 +44,14 @@ namespace Vlbs.Tests
                 ClearPassword = clearPassword,
                 Closed = closed,
                 OnlyWeaponId = onlyWeaponId,
-                Bomb2 = bomb2
+                Bomb2 = bomb2,
+                PreviousMap = previousMap,
+                NextMap = nextMap,
+                Of = of,
+                Ml = ml,
+                C1 = c1 ?? new int[0],
+                C2 = c2,
+                C3 = c3
             };
         }
 
@@ -70,13 +84,15 @@ namespace Vlbs.Tests
             bool open = false,
             string password = "",
             VlbsRoomFilter filter = null,
-            VlbsRoomSettings settings = null)
+            VlbsRoomSettings settings = null,
+            string roomName = "")
         {
             return new VlbsRoomRequest
             {
                 RequestId = requestId,
                 Action = (byte)action,
                 RoomId = roomId,
+                RoomName = roomName,
                 TargetAccountId = targetAccountId,
                 Open = open,
                 Password = password,
@@ -140,6 +156,7 @@ namespace Vlbs.Tests
             string password = "",
             VlbsRoomFilter filter = null,
             VlbsRoomSettings settings = null,
+            string roomName = "",
             byte channel = 0)
         {
             if (requestId == 0)
@@ -147,7 +164,8 @@ namespace Vlbs.Tests
                 requestId = NextRequestId();
             }
             return Send(client, Request(
-                action, requestId, roomId, targetAccountId, open, password, filter, settings), channel);
+                action, requestId, roomId, targetAccountId, open, password, filter, settings,
+                roomName), channel);
         }
 
         public static VlbsRoomResponse List(TestClient client, VlbsRoomFilter filter = null)
@@ -184,9 +202,10 @@ namespace Vlbs.Tests
         }
 
         public static VlbsRoomResponse Join(
-            TestClient client, int roomId, string password = "", ulong requestId = 0)
+            TestClient client, string roomName, string password = "", ulong requestId = 0)
         {
-            return Send(client, VlbsRoomAction.Join, requestId, roomId: roomId, password: password);
+            return Send(
+                client, VlbsRoomAction.Join, requestId, password: password, roomName: roomName);
         }
 
         public static VlbsRoomResponse Leave(TestClient client, int roomId = 0, ulong requestId = 0)
@@ -213,6 +232,84 @@ namespace Vlbs.Tests
             return Send(client, VlbsRoomAction.SetOpen, requestId, roomId: roomId, open: open);
         }
 
+        public static VlbsRoomResponse SetMap(
+            TestClient client,
+            int roomId,
+            string map,
+            string previousMap = "",
+            string nextMap = "",
+            ulong requestId = 0)
+        {
+            VlbsRoomSettings settings = new VlbsRoomSettings
+            {
+                Map = map,
+                PreviousMap = previousMap,
+                NextMap = nextMap
+            };
+            return Send(
+                client, VlbsRoomAction.SetMap, requestId, roomId: roomId, settings: settings);
+        }
+
+        public static VlbsRoomResponse TransferMaster(
+            TestClient client, int roomId, long targetAccountId, ulong requestId = 0)
+        {
+            return Send(
+                client,
+                VlbsRoomAction.TransferMaster,
+                requestId,
+                roomId: roomId,
+                targetAccountId: (int)targetAccountId);
+        }
+
+        public static VlbsRoomResponse Resync(
+            TestClient client, int roomId = 0, ulong requestId = 0)
+        {
+            return Send(client, VlbsRoomAction.Resync, requestId, roomId: roomId);
+        }
+
+        public static void SendRelay(
+            TestClient client,
+            int roomId,
+            byte eventCode,
+            byte[] payload = null,
+            int targetActor = 0,
+            byte flags = 0,
+            byte? channel = null)
+        {
+            VlbsRelayRequest request = new VlbsRelayRequest
+            {
+                RoomId = roomId,
+                EventCode = eventCode,
+                Flags = flags,
+                TargetActor = targetActor,
+                Payload = payload ?? new byte[0]
+            };
+            byte sendChannel = channel ?? VlbsRelayRouting.ChannelFor(eventCode);
+            if (sendChannel == 0)
+            {
+                client.Send(VlbsPacketType.RelayRequest, request, client.SessionId);
+            }
+            else
+            {
+                client.SendOnChannel(VlbsPacketType.RelayRequest, request, sendChannel, client.SessionId);
+            }
+        }
+
+        public static VlbsRelayEvent ExpectRelayEvent(TestClient client, int timeoutMs = 3000)
+        {
+            return client.Expect(VlbsPacketType.RelayEvent, timeoutMs).As<VlbsRelayEvent>();
+        }
+
+        public static VlbsMatchSnapshot ExpectSnapshot(TestClient client, int timeoutMs = 3000)
+        {
+            return client.Expect(VlbsPacketType.MatchSnapshot, timeoutMs).As<VlbsMatchSnapshot>();
+        }
+
+        public static VlbsError ExpectError(TestClient client, int timeoutMs = 3000)
+        {
+            return client.Expect(VlbsPacketType.Error, timeoutMs).As<VlbsError>();
+        }
+
         public static VlbsRoomDetail CreateRoom(
             TestClient client,
             string name,
@@ -230,10 +327,10 @@ namespace Vlbs.Tests
         }
 
         public static VlbsRoomDetail JoinRoom(
-            TestClient client, int roomId, string password = "", byte channel = 0)
+            TestClient client, string roomName, string password = "", byte channel = 0)
         {
             VlbsRoomResponse response = Send(
-                client, VlbsRoomAction.Join, roomId: roomId, password: password, channel: channel);
+                client, VlbsRoomAction.Join, password: password, roomName: roomName, channel: channel);
             Assert.True(response.Ok, "join failed: " + response.ErrorCode);
             Assert.NotNull(response.Room);
             return response.Room;

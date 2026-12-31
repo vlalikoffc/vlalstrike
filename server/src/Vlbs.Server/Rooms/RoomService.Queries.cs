@@ -7,10 +7,10 @@ namespace Vlbs.Server.Rooms
     public sealed partial class RoomService
     {
         private RoomDispatch QueryRooms(
-            long accountId, VlbsRoomRequest request, bool isAdmin, bool find)
+            long accountId, VlbsRoomRequest request, bool find)
         {
             ParsedRoomFilter filter;
-            VlbsErrorCode error = _rules.ValidateFilter(request.Filter, isAdmin, out filter);
+            VlbsErrorCode error = _rules.ValidateFilter(request.Filter, out filter);
             if (error != VlbsErrorCode.None)
             {
                 return Fail(error);
@@ -20,7 +20,7 @@ namespace Vlbs.Server.Rooms
             for (int i = 0; i < rooms.Count; i++)
             {
                 RoomState room = rooms[i];
-                if (!_rules.Matches(room, filter, isAdmin))
+                if (!_rules.Matches(room, filter))
                 {
                     continue;
                 }
@@ -31,10 +31,6 @@ namespace Vlbs.Server.Rooms
                 summaries.Add(_snapshots.Summary(room));
             }
             RoomState own = _registry.FindByAccount(accountId);
-            if (own != null && own.Mode == RoomRules.MeetingMode && !isAdmin)
-            {
-                own = null;
-            }
             VlbsRoomResponse response = new VlbsRoomResponse
             {
                 Ok = true,
@@ -52,7 +48,6 @@ namespace Vlbs.Server.Rooms
             string displayName,
             int peerId,
             VlbsRoomRequest request,
-            bool isAdmin,
             DateTimeOffset now)
         {
             if (_registry.FindByAccount(accountId) != null)
@@ -60,7 +55,7 @@ namespace Vlbs.Server.Rooms
                 return Fail(VlbsErrorCode.AlreadyInRoom);
             }
             ParsedRoomFilter filter;
-            VlbsErrorCode error = _rules.ValidateFilter(request.Filter, isAdmin, out filter);
+            VlbsErrorCode error = _rules.ValidateFilter(request.Filter, out filter);
             if (error != VlbsErrorCode.None)
             {
                 return Fail(error);
@@ -71,7 +66,7 @@ namespace Vlbs.Server.Rooms
             for (int i = 0; i < rooms.Count; i++)
             {
                 RoomState room = rooms[i];
-                if (!_rules.IsQuickJoinCandidate(room, filter, isAdmin))
+                if (!_rules.IsQuickJoinCandidate(room, filter))
                 {
                     continue;
                 }
@@ -88,7 +83,7 @@ namespace Vlbs.Server.Rooms
                 return Fail(VlbsErrorCode.RoomNotFound, true);
             }
             string name = PlayerName(displayName, login);
-            return JoinExisting(best, accountId, name, peerId, string.Empty, isAdmin, now);
+            return JoinExisting(best, accountId, name, peerId, string.Empty, now);
         }
     }
 }

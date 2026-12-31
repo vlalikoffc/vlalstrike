@@ -20,7 +20,7 @@ namespace Vlbs.Tests
             VlbsRoomResponse all = RoomUdp.List(query);
             Assert.True(all.Ok);
             Assert.Equal(5, all.Rooms.Length);
-            Assert.Equal(0u, all.AvailableModeMask & (1u << 20));
+            Assert.NotEqual(0u, all.AvailableModeMask & (1u << 20));
             for (int i = 1; i < all.Rooms.Length; i++)
             {
                 Assert.True(all.Rooms[i - 1].RoomId < all.Rooms[i].RoomId);
@@ -90,7 +90,7 @@ namespace Vlbs.Tests
             using TestClient roomB = CreateHost(server, "hostb", "Комната B", 0, "Dust 2", 4, out int roomBId);
             using TestClient member1 = RoomUdp.Connect(server.Port);
             RoomUdp.Register(member1, "member1", "Игрок1");
-            Assert.True(RoomUdp.Join(member1, roomBId).Ok);
+            Assert.True(RoomUdp.Join(member1, "Комната B").Ok);
 
             using TestClient closed = CreateHost(server, "hostc", "Закрытая", 0, "Dust 2", 8, out _, closed: true);
             using TestClient locked = CreateHost(server, "hostd", "Пароль", 0, "Dust 2", 8, out _, password: "pass1234");
@@ -99,7 +99,7 @@ namespace Vlbs.Tests
             {
                 using TestClient filler = RoomUdp.Connect(server.Port);
                 RoomUdp.Register(filler, "filler" + i, "Фильтр" + i);
-                Assert.True(RoomUdp.Join(filler, fullId).Ok);
+                Assert.True(RoomUdp.Join(filler, "Полная").Ok);
             }
             using TestClient query = RoomUdp.Connect(server.Port);
             RoomUdp.Register(query, "query", "Запрос");
@@ -133,7 +133,7 @@ namespace Vlbs.Tests
             Assert.Equal(VlbsErrorCode.RoomNotFound, noMatch.ErrorCode);
             Assert.True(noMatch.SuggestCreate);
 
-            VlbsRoomResponse full = RoomUdp.Join(query4, roomBId);
+            VlbsRoomResponse full = RoomUdp.Join(query4, "Комната B");
             Assert.False(full.Ok);
             Assert.Equal(VlbsErrorCode.RoomFull, full.ErrorCode);
 

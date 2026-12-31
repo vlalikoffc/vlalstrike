@@ -14,6 +14,7 @@ using Vlbs.Server.Chat;
 using Vlbs.Server.Menu;
 using Vlbs.Server.Net;
 using Vlbs.Server.Realtime;
+using Vlbs.Server.Relay;
 using Vlbs.Server.Rooms;
 using Vlbs.Server.Security;
 using Vlbs.Server.Social;
@@ -63,6 +64,7 @@ namespace Vlbs.Tests
             bool withRooms = false,
             int roomGraceSeconds = 30,
             int roomRateLimit = 1000,
+            int relayRateLimit = RelayRateLimiter.DefaultLimit,
             int maxRooms = VlbsConstants.MaxRooms,
             string[] admins = null,
             Action<string> log = null)
@@ -126,6 +128,7 @@ namespace Vlbs.Tests
             RealtimeSyncPolicy realtimePolicy = new RealtimeSyncPolicy();
             RoomService roomService = null;
             RoomRequestHandler roomHandler = null;
+            RelayRequestHandler relayHandler = null;
             if (withRooms)
             {
                 RoomRegistry roomRegistry = new RoomRegistry(maxRooms);
@@ -139,10 +142,14 @@ namespace Vlbs.Tests
                     TimeSpan.FromSeconds(roomGraceSeconds),
                     realtimePolicy);
                 roomHandler = new RoomRequestHandler(roomService, clock.Now, log);
+                RelayService relayService = new RelayService(
+                    roomRegistry,
+                    new RelayRateLimiter(relayRateLimit, TimeSpan.FromSeconds(10)));
+                relayHandler = new RelayRequestHandler(relayService, registry, clock.Now);
             }
             VlbsServer server = new VlbsServer(
                 options, auth, clock.Now, limiter, log, registry, menuHandler, iconStore,
-                socialHandler, chatHandler, roomHandler, realtimePolicy);
+                socialHandler, chatHandler, roomHandler, realtimePolicy, relayHandler);
             server.Start();
             return new TestServer(
                 db, store, server, port, clock, registry, catalog, ownsDatabase, roomService);
@@ -363,7 +370,7 @@ namespace Vlbs.Tests
             }
             try
             {
-                _incoming.Add(new ReceivedPacket(VlbsPacketCodec.Decode(data)));
+                _incoming.Add(new ReceivedPacket(VlbsPacketCodec.Decode(data), channel));
             }
             catch (VlbsProtocolException)
             {

@@ -59,9 +59,9 @@ namespace Vlbs.Server.Rooms
                 member.HasOfflineDeadline = true;
                 member.OfflineDeadline = now + _roomGrace;
             }
-            MaintainMaster(room);
+            long masterChanged = MaintainMaster(room);
             room.Revision++;
-            RoomDispatch dispatch = Changed(room, -1, null, now);
+            RoomDispatch dispatch = Changed(room, -1, null, now, null, masterChanged);
             return new[] { dispatch };
         }
 
@@ -95,9 +95,9 @@ namespace Vlbs.Server.Rooms
                     effects.Add(Closed(room, null, now));
                     continue;
                 }
-                MaintainMaster(room);
+                long masterChanged = MaintainMaster(room);
                 room.Revision++;
-                effects.Add(Changed(room, -1, null, now));
+                effects.Add(Changed(room, -1, null, now, null, masterChanged));
             }
             return effects;
         }
