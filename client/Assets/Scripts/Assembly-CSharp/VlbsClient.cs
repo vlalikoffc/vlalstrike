@@ -61,6 +61,10 @@ public sealed partial class VlbsClient : MonoBehaviour
         get { return _serverName; }
     }
 
+    public long AccountId { get; private set; }
+
+    public string DisplayName { get; private set; } = string.Empty;
+
     public bool IsConnected
     {
         get { return _state == ClientState.Ready && _peer != null; }
@@ -347,6 +351,7 @@ public sealed partial class VlbsClient : MonoBehaviour
         if (result.Ok)
         {
             _revision = result.Profile != null ? result.Profile.Revision : 0;
+            ApplyIdentity(result.Profile);
             SafeInvoke(pending.Callback, VlbsAuthOutcome.Success(result));
             return;
         }
@@ -367,7 +372,7 @@ public sealed partial class VlbsClient : MonoBehaviour
         }
         else if (pending == null)
         {
-            if (error.Code == VlbsErrorCode.RelayForbidden || error.Code == VlbsErrorCode.SnapshotTooLarge)
+            if (IsMatchErrorCode(error.Code))
             {
                 HandleMatchError(error.Code);
             }
@@ -380,6 +385,15 @@ public sealed partial class VlbsClient : MonoBehaviour
         {
             SafeInvoke(pending.Callback, VlbsAuthOutcome.Fail(VlbsAuthOutcome.FromServerCode(error.Code)));
         }
+    }
+
+    private static bool IsMatchErrorCode(VlbsErrorCode code)
+    {
+        return code == VlbsErrorCode.RelayForbidden
+            || code == VlbsErrorCode.SnapshotTooLarge
+            || code == VlbsErrorCode.RateLimited
+            || code == VlbsErrorCode.Internal
+            || code == VlbsErrorCode.InvalidRoomSettings;
     }
 
     private void FailPending(VlbsClientError error)

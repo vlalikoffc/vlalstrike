@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using ExitGames.Client.Photon;
 
 public class Class313
 {
@@ -106,7 +105,7 @@ public class Class313
 
 	public string Method00612()
 	{
-		return string.Format("{0}={2}: {1} \"{3}\"", Method00771(), SupportClass.DictionaryToString(Method05988()), Method05978(), Method05985());
+		return string.Format("{0}={2}: {1} \"{3}\"", Method00771(), VlbsSupport.DictionaryToString(Method05988()), Method05978(), Method05985());
 	}
 
 	[SpecialName]
@@ -115,7 +114,7 @@ public class Class313
 		return number727;
 	}
 
-	public Class313(OperationResponse operationResponse3)
+	public Class313(VlbsOperationResponse operationResponse3)
 	{
 		object value;
 		operationResponse3.Parameters.TryGetValue(209, out value);

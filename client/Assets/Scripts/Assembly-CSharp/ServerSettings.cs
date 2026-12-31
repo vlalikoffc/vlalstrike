@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using ExitGames.Client.Photon;
 using UnityEngine;
 
 [Serializable]
@@ -28,7 +27,7 @@ public class ServerSettings : ScriptableObject
 
 	public CloudRegionFlag EnabledRegions = (CloudRegionFlag)(-1);
 
-	public ConnectionProtocol Protocol;
+	public VlbsConnectionProtocol Protocol;
 
 	public string ServerAddress = string.Empty;
 
@@ -42,7 +41,7 @@ public class ServerSettings : ScriptableObject
 
 	public PhotonLogLevel PunLogging;
 
-	public DebugLevel NetworkLogging = DebugLevel.ERROR;
+	public VlbsDebugLevel NetworkLogging = VlbsDebugLevel.ERROR;
 
 	public bool RunInBackground = true;
 

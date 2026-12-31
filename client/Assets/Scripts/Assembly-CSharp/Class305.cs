@@ -39,6 +39,10 @@ internal static class Class305
 
 	public static string text234 = "c3";
 
+	public const string text235 = "pm";
+
+	public const string text236 = "ns";
+
 	public static void Method01022(this Class012 class012_152, Enum092 enum092_52)
 	{
 		VlbsProps hashtable = new VlbsProps();

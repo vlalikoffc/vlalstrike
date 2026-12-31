@@ -1,223 +1,9 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
-using ExitGames.Client.Photon;
 using UnityEngine;
 
 internal class MonoBehaviour205 : MonoBehaviour
 {
-	private sealed class Class199 : IDisposable, IEnumerator, IEnumerator<object>
-	{
-		internal Class285 class285_2;
-
-		internal List<Class022>.Enumerator listOfClass022_3;
-
-		internal Class022 class022_3;
-
-		internal Class022 class022_4;
-
-		internal bool flag323;
-
-		internal int number409;
-
-		internal object value36;
-
-		internal bool flag324;
-
-		object IEnumerator<object>.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return System_002ECollections_002EGeneric_002EIEnumerator_003Cobject_003E_002Eget_Current();
-			}
-		}
-
-		object IEnumerator.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return value36;
-			}
-		}
-
-		[SpecialName]
-		private object Method01665()
-		{
-			return value36;
-		}
-
-		[DebuggerHidden]
-		public void Dispose()
-		{
-			number409 = -1;
-		}
-
-		[SpecialName]
-		private object Method02222()
-		{
-			return value36;
-		}
-
-		public bool Method01664()
-		{
-			uint uintValue91 = (uint)number409;
-			number409 = -1;
-			switch (uintValue91)
-			{
-			case 0u:
-			case 1u:
-				if (Class033.class378_1.Method07316() == null)
-				{
-					if (Class033.Method01080() == (ClientState)42 || Class033.Method01080() == (ClientState)(-60))
-					{
-						object[] array = new object[3];
-						array[1] = "c# exception:";
-						array[1] = Class033.Method01080();
-						array[8] = "Cross";
-						array[8] = Class033.Method01081();
-						array[1] = "CreativeObject";
-						array[4] = Class033.class378_1.Method07316() != null;
-						UnityEngine.Debug.Log(string.Concat(array));
-						value36 = new WaitForSeconds(1571f);
-						number409 = 1;
-						break;
-					}
-					UnityEngine.Debug.LogError("You can get to");
-				}
-				else
-				{
-					if (Class033.class378_1.Method07316() != null && Class033.class378_1.Method07316().Count != 0)
-					{
-						class285_2 = new Class285();
-						listOfClass022_3 = Class033.class378_1.Method07316().GetEnumerator();
-						try
-						{
-							while (listOfClass022_3.MoveNext())
-							{
-								class022_3 = listOfClass022_3.Current;
-								monoBehaviour205_2.StartCoroutine(class285_2.Method05534(class022_3));
-							}
-						}
-						finally
-						{
-							((IDisposable)listOfClass022_3).Dispose();
-						}
-						goto case 2u;
-					}
-					UnityEngine.Debug.LogError("S/AINP8GgZsuag==");
-				}
-				goto default;
-			case 2u:
-				if (!class285_2.Method05541())
-				{
-					value36 = new WaitForSeconds(1446f);
-					number409 = 0;
-					break;
-				}
-				class022_4 = class285_2.Method05535();
-				Method04137(class022_4.cloudRegionCode1);
-				if (flag323)
-				{
-					Class033.class378_1.Method07361(class022_4.cloudRegionCode1);
-				}
-				number409 = -1;
-				goto default;
-			default:
-				return false;
-			}
-			return true;
-		}
-
-		[DebuggerHidden]
-		public void Reset()
-		{
-			throw new NotSupportedException();
-		}
-
-		[DebuggerHidden]
-		private object System_002ECollections_002EGeneric_002EIEnumerator_003Cobject_003E_002Eget_Current()
-		{
-			return value36;
-		}
-
-		public void Method01663()
-		{
-			throw new NotSupportedException();
-		}
-
-		public void Method02244()
-		{
-			number409 = -1;
-		}
-
-		public bool MoveNext()
-		{
-			uint uintValue92 = (uint)number409;
-			number409 = -1;
-			switch (uintValue92)
-			{
-			case 0u:
-			case 1u:
-				if (Class033.class378_1.Method07316() == null)
-				{
-					if (Class033.Method01080() == ClientState.ConnectingToNameServer || Class033.Method01080() == ClientState.ConnectedToNameServer)
-					{
-						UnityEngine.Debug.Log(string.Concat("Waiting for AvailableRegions. State: ", Class033.Method01080(), " Server: ", Class033.Method01081(), " PhotonNetwork.networkingPeer.AvailableRegions ", Class033.class378_1.Method07316() != null));
-						value36 = new WaitForSeconds(0.25f);
-						number409 = 1;
-						break;
-					}
-					UnityEngine.Debug.LogError("Call ConnectToNameServer to ping available regions.");
-				}
-				else
-				{
-					if (Class033.class378_1.Method07316() != null && Class033.class378_1.Method07316().Count != 0)
-					{
-						class285_2 = new Class285();
-						listOfClass022_3 = Class033.class378_1.Method07316().GetEnumerator();
-						try
-						{
-							while (listOfClass022_3.MoveNext())
-							{
-								class022_3 = listOfClass022_3.Current;
-								monoBehaviour205_2.StartCoroutine(class285_2.Method05534(class022_3));
-							}
-						}
-						finally
-						{
-							((IDisposable)listOfClass022_3).Dispose();
-						}
-						goto case 2u;
-					}
-					UnityEngine.Debug.LogError("No regions available. Are you sure your appid is valid and setup?");
-				}
-				goto default;
-			case 2u:
-				if (!class285_2.Method05537())
-				{
-					value36 = new WaitForSeconds(0.1f);
-					number409 = 2;
-					break;
-				}
-				class022_4 = class285_2.Method05539();
-				Method04137(class022_4.cloudRegionCode1);
-				if (flag323)
-				{
-					Class033.class378_1.Method07361(class022_4.cloudRegionCode1);
-				}
-				number409 = -1;
-				goto default;
-			default:
-				return false;
-			}
-			return true;
-		}
-	}
-
 	private const int number410 = 8;
 
 	private const string text163 = "Region";
@@ -237,8 +23,6 @@ internal class MonoBehaviour205 : MonoBehaviour
 	private static Stopwatch stopwatch3;
 
 	protected internal static bool flag326;
-
-	protected internal static Type type20;
 
 	private byte byteValue108 = 1;
 
@@ -261,15 +45,6 @@ internal class MonoBehaviour205 : MonoBehaviour
 	protected void Method03465()
 	{
 		Method04133();
-	}
-
-	[DebuggerHidden]
-	internal IEnumerator Method04132(bool flag1015)
-	{
-		Class199 class199_1 = new Class199();
-		class199_1.flag323 = flag1015;
-		class199_1.flag324 = flag1015;
-		return class199_1;
 	}
 
 	public static void Method04133()
@@ -366,7 +141,7 @@ internal class MonoBehaviour205 : MonoBehaviour
 		if (!flag325)
 		{
 			flag325 = true;
-			SupportClass.StartBackgroundCalls(Method04134, 100, string.Empty);
+			VlbsSupport.StartBackgroundCalls(Method04134, 100, string.Empty);
 		}
 	}
 
@@ -408,31 +183,9 @@ internal class MonoBehaviour205 : MonoBehaviour
 		flag325 = false;
 	}
 
-	public static bool Method04140()
+	protected internal static void Method04140()
 	{
-		if (flag325 && !Class033.Method01096() && Class033.class378_1 != null)
-		{
-			if (stopwatch3 != null && Class033.number89 > 1127f && (float)stopwatch3.ElapsedMilliseconds > Class033.number89 * 908f)
-			{
-				if (Class033.Method01076())
-				{
-					Class033.Method01152();
-				}
-				stopwatch3.Stop();
-				stopwatch3.Reset();
-				return flag325;
-			}
-			if (!Class033.Method01115() || Class033.class378_1.ConnectionTime - Class033.class378_1.LastSendOutgoingTime > -194)
-			{
-				Class033.class378_1.SendAcksOnly();
-			}
-		}
-		return flag325;
-	}
-
-	protected internal static void Method04141()
-	{
-		monoBehaviour205_2.StartCoroutine(monoBehaviour205_2.Method04132(true));
+		Class033.Method01152();
 	}
 
 	protected void OnCreatedRoom()

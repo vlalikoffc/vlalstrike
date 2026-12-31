@@ -84,6 +84,17 @@ public sealed partial class VlbsClient
             return;
         }
         _revision = profile.Revision;
+        ApplyIdentity(profile);
         VlbsAccountMapper.Apply(profile);
+    }
+
+    private void ApplyIdentity(VlbsProfile profile)
+    {
+        if (profile == null)
+        {
+            return;
+        }
+        AccountId = profile.AccountId;
+        DisplayName = profile.DisplayName ?? string.Empty;
     }
 }

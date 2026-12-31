@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
-using ExitGames.Client.Photon;
 using UnityEngine;
 
 public static class Class370
@@ -78,7 +77,7 @@ public static class Class370
 
 	public static string Method00612(this IDictionary iDictionary10)
 	{
-		return SupportClass.DictionaryToString(iDictionary10, false);
+		return VlbsSupport.DictionaryToString(iDictionary10, false);
 	}
 
 	public static string Method00612(this object[] arrayOfObject49)

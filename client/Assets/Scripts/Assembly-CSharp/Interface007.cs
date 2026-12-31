@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using ExitGames.Client.Photon;
 
 public interface Interface007
 {
@@ -51,7 +50,7 @@ public interface Interface007
 
 	void OnCustomAuthenticationResponse(Dictionary<string, object> dictionary140);
 
-	void OnWebRpcResponse(OperationResponse operationResponse2);
+	void OnWebRpcResponse(VlbsOperationResponse operationResponse2);
 
 	void OnOwnershipRequest(object[] arrayOfObject34);
 

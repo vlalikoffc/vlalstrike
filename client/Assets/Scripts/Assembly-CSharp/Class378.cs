@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;
-using ExitGames.Client.Photon;
 using UnityEngine;
+using Vlbs.Protocol;
 
-internal class Class378 : Class175, IPhotonPeerListener
+internal class Class378 : Class175, IVlbsPeerListener
 {
 	private sealed class Class379
 	{
@@ -47,10 +47,6 @@ internal class Class378 : Class175, IPhotonPeerListener
 		}
 	}
 
-	public const string text285 = "ns.exitgames.com";
-
-	public const string text286 = "http://ns.exitgamescloud.com:80/photon/n";
-
 	protected internal const string text287 = "s";
 
 	protected internal const string text288 = "curScnLa";
@@ -63,8 +59,6 @@ internal class Class378 : Class175, IPhotonPeerListener
 
 	public const int number931 = 3;
 
-	public static string text289 = "NDI2NDIwODAwLCJodHRwOi8vdG9wdGFsLmNvbS9qd3RfY2xhaW1zL2lzX2Fk";
-
 	protected internal string text290;
 
 	private string text291;
@@ -72,26 +66,6 @@ internal class Class378 : Class175, IPhotonPeerListener
 	public AuthModeOption authModeOption1;
 
 	public EncryptionMode encryptionMode1;
-
-	private static readonly Dictionary<ConnectionProtocol, int> dictionary129 = new Dictionary<ConnectionProtocol, int>
-	{
-		{
-			ConnectionProtocol.Udp,
-			5058
-		},
-		{
-			ConnectionProtocol.Tcp,
-			4533
-		},
-		{
-			ConnectionProtocol.WebSocket,
-			9093
-		},
-		{
-			ConnectionProtocol.WebSocketSecure,
-			19093
-		}
-	};
 
 	public bool flag621;
 
@@ -553,37 +527,13 @@ internal class Class378 : Class175, IPhotonPeerListener
 
 	public bool Method01842(string text1796, ServerConnection serverConnection3)
 	{
-		if (MonoBehaviour205.flag326)
+		if (!VlbsClient.Instance.IsReady)
 		{
-			Debug.LogWarning("Ignoring Connect() because app gets closed. If this is an error, check PhotonHandler.AppQuits.");
-			return false;
-		}
-		if (Method07342() == ClientState.Disconnecting)
-		{
-			Debug.LogError("Connect() failed. Can't connect while disconnecting (still). Current state: " + Class033.Method01080());
 			return false;
 		}
 		serverConnection1 = serverConnection3;
-		text294 = text1796;
-		text295 = string.Empty;
-		Method07290(serverConnection3);
-		bool flag = base.Connect(text1796, string.Empty, Method07371());
-		if (flag)
-		{
-			switch (serverConnection3)
-			{
-			case ServerConnection.NameServer:
-				Method07337(ClientState.ConnectingToNameServer);
-				break;
-			case ServerConnection.MasterServer:
-				Method07337(ClientState.ConnectingToMasterserver);
-				break;
-			case ServerConnection.GameServer:
-				Method07337(ClientState.ConnectingToGameserver);
-				break;
-			}
-		}
-		return flag;
+		VlbsOnClientReady();
+		return true;
 	}
 
 	private void Method07282(int number3038, Class012 class012_180)
@@ -675,7 +625,7 @@ internal class Class378 : Class175, IPhotonPeerListener
 		{
 			return false;
 		}
-		List<MethodInfo> methods = SupportClass.GetMethods(monoBehaviour4.GetType(), null);
+		List<MethodInfo> methods = VlbsSupport.GetMethods(monoBehaviour4.GetType(), null);
 		for (int i = 0; i < methods.Count; i++)
 		{
 			MethodInfo methodInfo = methods[i];
@@ -742,49 +692,6 @@ internal class Class378 : Class175, IPhotonPeerListener
 
 	protected internal void Method07290(ServerConnection serverConnection4)
 	{
-		ConnectionProtocol connectionProtocol = base.TransportProtocol;
-		if (authModeOption1 == AuthModeOption.AuthOnceWss)
-		{
-			if (serverConnection4 != ServerConnection.NameServer)
-			{
-				if (Class033.photonLogLevel1 >= PhotonLogLevel.ErrorsOnly)
-				{
-					Debug.LogWarning("Using PhotonServerSettings.Protocol when leaving the NameServer (AuthMode is AuthOnceWss): " + Class033.serverSettings1.Protocol);
-				}
-				connectionProtocol = Class033.serverSettings1.Protocol;
-			}
-			else
-			{
-				if (Class033.photonLogLevel1 >= PhotonLogLevel.ErrorsOnly)
-				{
-					Debug.LogWarning("Using WebSocket to connect NameServer (AuthMode is AuthOnceWss).");
-				}
-				connectionProtocol = ConnectionProtocol.WebSocketSecure;
-			}
-		}
-		Type type = null;
-		type = Type.GetType("ExitGames.Client.Photon.SocketWebTcp, Assembly-CSharp", false);
-		if (type == null)
-		{
-			type = Type.GetType("ExitGames.Client.Photon.SocketWebTcp, Assembly-CSharp-firstpass", false);
-		}
-		if (type != null)
-		{
-			SocketImplementationConfig[ConnectionProtocol.WebSocket] = type;
-			SocketImplementationConfig[ConnectionProtocol.WebSocketSecure] = type;
-		}
-		if (MonoBehaviour205.type20 == null)
-		{
-			MonoBehaviour205.type20 = typeof(PingMono);
-		}
-		if (base.TransportProtocol != connectionProtocol)
-		{
-			if (Class033.photonLogLevel1 >= PhotonLogLevel.ErrorsOnly)
-			{
-				Debug.LogWarning(string.Concat("Protocol switch from: ", base.TransportProtocol, " to: ", connectionProtocol, "."));
-			}
-			base.TransportProtocol = connectionProtocol;
-		}
 	}
 
 	private void Method07291(Class025 class025_10)
@@ -794,17 +701,16 @@ internal class Class378 : Class175, IPhotonPeerListener
 
 	public override void Disconnect()
 	{
-		if (base.PeerState == PeerStateValue.Disconnected)
+		bool wasActive = Method07342() != ClientState.PeerCreated && Method07342() != ClientState.Disconnected;
+		flag621 = false;
+		flag624 = false;
+		flag625 = false;
+		PeerState = VlbsPeerStateValue.Disconnected;
+		Method07344();
+		Method07337(ClientState.PeerCreated);
+		if (wasActive)
 		{
-			if (!MonoBehaviour205.flag326)
-			{
-				Debug.LogWarning(string.Format("Can't execute Disconnect() while not connected. Nothing changed. State: {0}", Method07342()));
-			}
-		}
-		else
-		{
-			Method07337(ClientState.Disconnecting);
-			base.Disconnect();
+			Method07326(PhotonNetworkingMessage.OnDisconnectedFromPhoton);
 		}
 	}
 
@@ -924,224 +830,53 @@ internal class Class378 : Class175, IPhotonPeerListener
 		return class120_1;
 	}
 
-	public void OnStatusChanged(StatusCode statusCode1)
+	public void OnStatusChanged(VlbsStatusCode statusCode1)
 	{
-		if (Class033.photonLogLevel1 >= PhotonLogLevel.Informational)
-		{
-			Debug.Log(string.Format("OnStatusChanged: {0} current State: {1}", statusCode1.ToString(), Method07342()));
-		}
 		switch (statusCode1)
 		{
-		case StatusCode.Connect:
-			if (Method07342() == ClientState.ConnectingToNameServer)
-			{
-				if (Class033.photonLogLevel1 >= PhotonLogLevel.Full)
-				{
-					Debug.Log("Connected to NameServer.");
-				}
-				Method07347(ServerConnection.NameServer);
-				if (Method01082() != null)
-				{
-					Method01082().Method02504(null);
-				}
-			}
-			if (Method07342() == ClientState.ConnectingToGameserver)
-			{
-				if (Class033.photonLogLevel1 >= PhotonLogLevel.Full)
-				{
-					Debug.Log("Connected to gameserver.");
-				}
-				Method07347(ServerConnection.GameServer);
-				Method07337(ClientState.ConnectedToGameserver);
-			}
-			if (Method07342() == ClientState.ConnectingToMasterserver)
-			{
-				if (Class033.photonLogLevel1 >= PhotonLogLevel.Full)
-				{
-					Debug.Log("Connected to masterserver.");
-				}
-				Method07347(ServerConnection.MasterServer);
-				Method07337(ClientState.Authenticating);
-				if (flag621)
-				{
-					flag621 = false;
-					Method07326(PhotonNetworkingMessage.OnConnectedToPhoton);
-				}
-			}
-			if (base.TransportProtocol != ConnectionProtocol.WebSocketSecure)
-			{
-				if ((Method01081() == ServerConnection.NameServer || authModeOption1 == AuthModeOption.Auth) && !Class033.Method01096())
-				{
-					EstablishEncryption();
-				}
-				break;
-			}
-			if (DebugOut == DebugLevel.INFO)
-			{
-				Debug.Log("Skipping EstablishEncryption. Protocol is secure.");
-			}
-			goto case StatusCode.EncryptionEstablished;
-		case StatusCode.EncryptionEstablished:
-			flag629 = false;
-			if (Method01081() == ServerConnection.NameServer)
-			{
-				Method07337(ClientState.ConnectedToNameServer);
-				if (!flag624 && Method01075() == CloudRegionCode.none)
-				{
-					Method03572(text290);
-				}
-			}
-			if (Method01081() != ServerConnection.NameServer && (authModeOption1 == AuthModeOption.AuthOnce || authModeOption1 == AuthModeOption.AuthOnceWss))
-			{
-				Debug.Log("didAuthenticate " + flag624 + " AuthMode " + authModeOption1);
-			}
-			else if (!flag624 && (!Method07277() || Method01075() != CloudRegionCode.none))
-			{
-				flag624 = Method07353();
-				if (flag624)
-				{
-					Method07337(ClientState.Authenticating);
-				}
-			}
+		case VlbsStatusCode.Connect:
+			VlbsOnClientReady();
 			break;
-		case StatusCode.EncryptionFailedToEstablish:
-		{
-			Debug.LogError(string.Concat("Encryption wasn't established: ", statusCode1, ". Going to authenticate anyways."));
-			Class120 class120_7 = Method01082();
-			if (class120_7 == null)
-			{
-				Class120 iIJJJJJIIJJIIIJIJJJIIJIIIJJIJJJIIJIJJJJIJJIIJJI2 = new Class120();
-				iIJJJJJIIJJIIIJIJJJIIJIIIJJIJJJIIJIJJJJIJJIIJJI2.Method00605(Method07311());
-				class120_7 = iIJJJJJIIJJIIIJIJJJIIJIIIJJIJJJIIJIJJJJIJJIIJJI2;
-			}
-			Class120 class120_8 = class120_7;
-			Method03574(text290, Method07299(), class120_8, Method01075().ToString(), Method07306());
-			break;
-		}
-		case StatusCode.Disconnect:
+		case VlbsStatusCode.Disconnect:
+		case VlbsStatusCode.DisconnectByServer:
+		case VlbsStatusCode.DisconnectByServerLogic:
+		case VlbsStatusCode.DisconnectByServerUserLimit:
+			flag621 = false;
 			flag624 = false;
 			flag625 = false;
-			if (Method01081() == ServerConnection.GameServer)
+			PeerState = VlbsPeerStateValue.Disconnected;
+			if (Method07329() != null)
 			{
 				Method07344();
 			}
-			if (Method01081() == ServerConnection.MasterServer)
-			{
-				Method07325();
-			}
-			if (Method07342() == ClientState.DisconnectingFromMasterserver)
-			{
-				if (Method01842(Method07333(), ServerConnection.GameServer))
-				{
-					Method07337(ClientState.ConnectingToGameserver);
-				}
-			}
-			else if (Method07342() == ClientState.DisconnectingFromGameserver || Method07342() == ClientState.DisconnectingFromNameServer)
-			{
-				Method07290(ServerConnection.MasterServer);
-				if (Method01842(Method07308(), ServerConnection.MasterServer))
-				{
-					Method07337(ClientState.ConnectingToMasterserver);
-				}
-			}
-			else if (!flag629)
-			{
-				if (Method01082() != null)
-				{
-					Method01082().Method02504(null);
-				}
-				flag621 = false;
-				Method07337(ClientState.PeerCreated);
-				Method07326(PhotonNetworkingMessage.OnDisconnectedFromPhoton);
-			}
-			break;
-		case StatusCode.SecurityExceptionOnConnect:
-		case StatusCode.ExceptionOnConnect:
-		{
-			flag621 = false;
 			Method07337(ClientState.PeerCreated);
-			if (Method01082() != null)
+			Method07326(PhotonNetworkingMessage.OnDisconnectedFromPhoton);
+			break;
+		case VlbsStatusCode.Exception:
+		case VlbsStatusCode.ExceptionOnConnect:
+		case VlbsStatusCode.SecurityExceptionOnConnect:
+		case VlbsStatusCode.TimeoutDisconnect:
+		case VlbsStatusCode.ExceptionOnReceive:
+		{
+			bool connecting = flag621;
+			flag621 = false;
+			PeerState = VlbsPeerStateValue.Disconnected;
+			if (Method07329() != null)
 			{
-				Method01082().Method02504(null);
+				Method07344();
 			}
-			DisconnectCause disconnectCause = (DisconnectCause)statusCode1;
-			Method07326(PhotonNetworkingMessage.OnFailedToConnectToPhoton, disconnectCause);
+			Method07337(ClientState.PeerCreated);
+			DisconnectCause cause = (DisconnectCause)statusCode1;
+			if (connecting)
+			{
+				Method07326(PhotonNetworkingMessage.OnFailedToConnectToPhoton, cause);
+			}
+			else
+			{
+				Method07326(PhotonNetworkingMessage.OnConnectionFail, cause);
+			}
 			break;
 		}
-		case StatusCode.Exception:
-			if (flag621)
-			{
-				Debug.LogError("Exception while connecting to: " + base.ServerAddress + ". Check if the server is available.");
-				if (base.ServerAddress == null || base.ServerAddress.StartsWith("127.0.0.1"))
-				{
-					Debug.LogWarning("The server address is 127.0.0.1 (localhost): Make sure the server is running on this machine. Android and iOS emulators have their own localhost.");
-					if (base.ServerAddress == Method07333())
-					{
-						Debug.LogWarning("This might be a misconfiguration in the game server config. You need to edit it to a (public) address.");
-					}
-				}
-				Method07337(ClientState.PeerCreated);
-				DisconnectCause disconnectCause = (DisconnectCause)statusCode1;
-				flag621 = false;
-				Method07326(PhotonNetworkingMessage.OnFailedToConnectToPhoton, disconnectCause);
-			}
-			else
-			{
-				Method07337(ClientState.PeerCreated);
-				DisconnectCause disconnectCause = (DisconnectCause)statusCode1;
-				Method07326(PhotonNetworkingMessage.OnConnectionFail, disconnectCause);
-			}
-			Disconnect();
-			break;
-		case StatusCode.TimeoutDisconnect:
-			if (flag621)
-			{
-				if (!flag629)
-				{
-					Debug.LogWarning(string.Concat(statusCode1, " while connecting to: ", base.ServerAddress, ". Check if the server is available."));
-					flag621 = false;
-					DisconnectCause disconnectCause = (DisconnectCause)statusCode1;
-					Method07326(PhotonNetworkingMessage.OnFailedToConnectToPhoton, disconnectCause);
-				}
-			}
-			else
-			{
-				DisconnectCause disconnectCause = (DisconnectCause)statusCode1;
-				Method07326(PhotonNetworkingMessage.OnConnectionFail, disconnectCause);
-			}
-			if (Method01082() != null)
-			{
-				Method01082().Method02504(null);
-			}
-			Disconnect();
-			break;
-		case StatusCode.ExceptionOnReceive:
-		case StatusCode.DisconnectByServer:
-		case StatusCode.DisconnectByServerUserLimit:
-		case StatusCode.DisconnectByServerLogic:
-			if (flag621)
-			{
-				Debug.LogWarning(string.Concat(statusCode1, " while connecting to: ", base.ServerAddress, ". Check if the server is available."));
-				flag621 = false;
-				DisconnectCause disconnectCause = (DisconnectCause)statusCode1;
-				Method07326(PhotonNetworkingMessage.OnFailedToConnectToPhoton, disconnectCause);
-			}
-			else
-			{
-				DisconnectCause disconnectCause = (DisconnectCause)statusCode1;
-				Method07326(PhotonNetworkingMessage.OnConnectionFail, disconnectCause);
-			}
-			if (Method01082() != null)
-			{
-				Method01082().Method02504(null);
-			}
-			Disconnect();
-			break;
-		case StatusCode.SendError:
-			break;
-		default:
-			Debug.LogError("Received unknown status code: " + statusCode1);
-			break;
 		}
 	}
 
@@ -1194,17 +929,16 @@ internal class Class378 : Class175, IPhotonPeerListener
 		{
 			return false;
 		}
-		if (flag1426 && !Method03577(208, new VlbsProps {
-		{
-			arrayOfObject9[1],
-			number3044
-		} }, true, null))
-		{
-			return false;
-		}
 		flag626 = true;
-		Method07329().Method00786(number3044);
-		Method07326(PhotonNetworkingMessage.OnMasterClientSwitched, Method07293(number3044));
+		if (Method07329() != null)
+		{
+			Method07329().Method00786(number3044);
+		}
+		Class012 switched = Method07293(number3044);
+		if (switched != null)
+		{
+			Method07326(PhotonNetworkingMessage.OnMasterClientSwitched, switched);
+		}
 		return true;
 	}
 
@@ -1487,17 +1221,17 @@ internal class Class378 : Class175, IPhotonPeerListener
 		return hashtable;
 	}
 
-	public void DebugReturn(DebugLevel debugLevel1, string text1802)
+	public void DebugReturn(VlbsDebugLevel debugLevel1, string text1802)
 	{
 		switch (debugLevel1)
 		{
-		case DebugLevel.ERROR:
+		case VlbsDebugLevel.ERROR:
 			Debug.LogError(text1802);
 			return;
-		case DebugLevel.WARNING:
+		case VlbsDebugLevel.WARNING:
 			Debug.LogWarning(text1802);
 			return;
-		case DebugLevel.INFO:
+		case VlbsDebugLevel.INFO:
 			if (Class033.photonLogLevel1 >= PhotonLogLevel.Informational)
 			{
 				Debug.Log(text1802);
@@ -1505,7 +1239,7 @@ internal class Class378 : Class175, IPhotonPeerListener
 			}
 			break;
 		}
-		if (debugLevel1 == DebugLevel.ALL && Class033.photonLogLevel1 == PhotonLogLevel.Full)
+		if (debugLevel1 == VlbsDebugLevel.ALL && Class033.photonLogLevel1 == PhotonLogLevel.Full)
 		{
 			Debug.Log(text1802);
 		}
@@ -1607,7 +1341,7 @@ internal class Class378 : Class175, IPhotonPeerListener
 		return cloudRegionCode3;
 	}
 
-	public void OnEvent(EventData eventData1)
+	public void OnEvent(VlbsEventData eventData1)
 	{
 		Class078.Method01810("NetworkingPeer.OnEvent");
 		Class078.Method01810("1");
@@ -2024,7 +1758,6 @@ internal class Class378 : Class175, IPhotonPeerListener
 					}
 					iIIIIJJJJIJIJJJIJJIJIJIIIJJJIJJIJIJJJJIJJIIJJII2.Method00600(hashtable2);
 					Method07326(PhotonNetworkingMessage.OnPhotonPlayerPropertiesChanged, iIIIIJJJJIJIJJJIJJIJIJIIIJJJIJJIJIJJJJIJJIIJJII2, hashtable2);
-					hashtable2.Add("AppToken", text289);
 				}
 			}
 		}
@@ -2113,100 +1846,13 @@ internal class Class378 : Class175, IPhotonPeerListener
 		text298 = text1803;
 	}
 
-	private void Method07323(OperationResponse operationResponse4)
+	private void Method07323(VlbsOperationResponse operationResponse4)
 	{
-		if (operationResponse4.ReturnCode != 0)
-		{
-			switch (operationResponse4.OperationCode)
-			{
-			case 227:
-				if (Class033.photonLogLevel1 >= PhotonLogLevel.Informational)
-				{
-					Debug.Log("Create failed on GameServer. Changing back to MasterServer. Msg: " + operationResponse4.DebugMessage);
-				}
-				Method07326(PhotonNetworkingMessage.OnPhotonCreateRoomFailed, operationResponse4.ReturnCode, operationResponse4.DebugMessage);
-				break;
-			case 226:
-				if (Class033.photonLogLevel1 >= PhotonLogLevel.Informational)
-				{
-					Debug.Log("Join failed on GameServer. Changing back to MasterServer. Msg: " + operationResponse4.DebugMessage);
-					if (operationResponse4.ReturnCode == 32758)
-					{
-						Debug.Log("Most likely the game became empty during the switch to GameServer.");
-					}
-				}
-				Method07326(PhotonNetworkingMessage.OnPhotonJoinRoomFailed, operationResponse4.ReturnCode, operationResponse4.DebugMessage);
-				break;
-			case 225:
-				if (Class033.photonLogLevel1 >= PhotonLogLevel.Informational)
-				{
-					Debug.Log("Join failed on GameServer. Changing back to MasterServer. Msg: " + operationResponse4.DebugMessage);
-					if (operationResponse4.ReturnCode == 32758)
-					{
-						Debug.Log("Most likely the game became empty during the switch to GameServer.");
-					}
-				}
-				Method07326(PhotonNetworkingMessage.OnPhotonRandomJoinFailed, operationResponse4.ReturnCode, operationResponse4.DebugMessage);
-				break;
-			}
-			Method07331();
-		}
-		else
-		{
-			Class025 class025_11 = new Class025(class202_1.text164, class202_1.class321_1);
-			class025_11.Method06330(true);
-			Method07291(class025_11);
-			Method07337(ClientState.Joined);
-			if (operationResponse4.Parameters.ContainsKey(252))
-			{
-				int[] arrayOfNumber60 = (int[])operationResponse4.Parameters[252];
-				Method07288(arrayOfNumber60);
-			}
-			int number3610 = (int)operationResponse4[254];
-			Method07287(number3610);
-			VlbsProps hashtable52 = (VlbsProps)operationResponse4[249];
-			VlbsProps hashtable53 = (VlbsProps)operationResponse4[248];
-			Method07319(hashtable53, hashtable52, 0);
-			if (!Method07329().Method06320())
-			{
-				Method07302(-1);
-			}
-			if (flag623)
-			{
-				Method07310();
-			}
-			switch (operationResponse4.OperationCode)
-			{
-			case 227:
-				Method07326(PhotonNetworkingMessage.OnCreatedRoom);
-				break;
-			case 225:
-			case 226:
-				break;
-			}
-		}
 	}
 
 	private string Method07324()
 	{
-		ConnectionProtocol transportProtocol = base.TransportProtocol;
-		int value = 0;
-		dictionary129.TryGetValue(transportProtocol, out value);
-		string arg = string.Empty;
-		switch (transportProtocol)
-		{
-		case ConnectionProtocol.WebSocket:
-			arg = "ws://";
-			break;
-		case ConnectionProtocol.WebSocketSecure:
-			arg = "wss://";
-			break;
-		}
-		if (Class033.Method01137() && base.TransportProtocol == ConnectionProtocol.Udp)
-		{
-			value = 27000;
-		}
-		return string.Format("{0}{1}:{2}", arg, "ns.exitgames.com", value);
+		return string.Empty;
 	}
 
 	private void Method07325()
@@ -3227,27 +2873,11 @@ internal class Class378 : Class175, IPhotonPeerListener
 
 	private bool Method07353()
 	{
-		Class120 class120_9 = Method01082();
-		if (class120_9 == null)
-		{
-			Class120 iIJJJJJIIJJIIIJIJJJIIJIIIJJIJJJIIJIJJJJIJJIIJJI2 = new Class120();
-			iIJJJJJIIJJIIIJIJJJIIJIIIJJIJJJIIJIJJJJIJJIIJJI2.Method00605(Method07311());
-			class120_9 = iIJJJJJIIJJIIIJIJJJIIJIIIJJIJJJIIJIJJJJIJJIIJJI2;
-		}
-		Class120 class120_10 = class120_9;
-		if (authModeOption1 == AuthModeOption.Auth)
-		{
-			return Method03574(text290, Method07299(), class120_10, Method01075().ToString(), Method07306());
-		}
-		return Method03566(text290, Method07299(), class120_10, Method01075().ToString(), encryptionMode1, Class033.serverSettings1.Protocol);
+		return false;
 	}
 
 	private VlbsProps Method07354()
 	{
-		if (Class033.Method01085() != null)
-		{
-			return Class033.Method01085().Method00616();
-		}
 		VlbsProps hashtable = new VlbsProps();
 		hashtable[byte.MaxValue] = Method07311();
 		return hashtable;
@@ -3263,36 +2893,9 @@ internal class Class378 : Class175, IPhotonPeerListener
 
 	private void Method07355(Dictionary<byte, object> dictionary167)
 	{
-		if (authModeOption1 == AuthModeOption.Auth && DebugOut == DebugLevel.ERROR)
-		{
-			Debug.LogWarning("SetupEncryption() called but ignored. Not XB1 compiled. EncryptionData: " + dictionary167.Method00612());
-			return;
-		}
-		if (DebugOut == DebugLevel.INFO)
-		{
-			Debug.Log("SetupEncryption() got called. " + dictionary167.Method00612());
-		}
-		switch ((EncryptionMode)(byte)dictionary167[0])
-		{
-		case EncryptionMode.PayloadEncryption:
-		{
-			byte[] secret = (byte[])dictionary167[1];
-			InitPayloadEncryption(secret);
-			break;
-		}
-		case EncryptionMode.DatagramEncryption:
-		{
-			byte[] encryptionSecret = (byte[])dictionary167[1];
-			byte[] hmacSecret = (byte[])dictionary167[2];
-			InitDatagramEncryption(encryptionSecret, hmacSecret);
-			break;
-		}
-		default:
-			throw new ArgumentOutOfRangeException();
-		}
 	}
 
-	private void Method07356(int number3061, EventData eventData2)
+	private void Method07356(int number3061, VlbsEventData eventData2)
 	{
 		if (Class033.photonLogLevel1 >= PhotonLogLevel.Informational)
 		{
@@ -3414,7 +3017,7 @@ internal class Class378 : Class175, IPhotonPeerListener
 		return base.Method03589(class202_6);
 	}
 
-	public Class378(string text1809, ConnectionProtocol connectionProtocol6)
+	public Class378(string text1809, VlbsConnectionProtocol connectionProtocol6)
 		: base(connectionProtocol6)
 	{
 		base.Listener = this;
@@ -3436,405 +3039,22 @@ internal class Class378 : Class175, IPhotonPeerListener
 		return number939;
 	}
 
-	public void OnOperationResponse(OperationResponse operationResponse5)
+	public void OnOperationResponse(VlbsOperationResponse operationResponse5)
 	{
-		if (Class033.class378_1.Method07342() == ClientState.Disconnecting)
+		if (operationResponse5 == null || operationResponse5.ReturnCode == 0)
 		{
-			if (Class033.photonLogLevel1 >= PhotonLogLevel.Informational)
-			{
-				Debug.Log("OperationResponse ignored while disconnecting. Code: " + operationResponse5.OperationCode);
-			}
 			return;
-		}
-		if (operationResponse5.ReturnCode == 0)
-		{
-			if (Class033.photonLogLevel1 >= PhotonLogLevel.Informational)
-			{
-				Debug.Log(operationResponse5.ToString());
-			}
-		}
-		else if (operationResponse5.ReturnCode == -3)
-		{
-			Debug.LogError("Operation " + operationResponse5.OperationCode + " could not be executed (yet). Wait for state JoinedLobby or ConnectedToMaster and their callbacks before calling operations. WebRPCs need a server-side configuration. Enum OperationCode helps identify the operation.");
-		}
-		else if (operationResponse5.ReturnCode == 32752)
-		{
-			Debug.LogError("Operation " + operationResponse5.OperationCode + " failed in a server-side plugin. Check the configuration in the Dashboard. Message from server-plugin: " + operationResponse5.DebugMessage);
-		}
-		else if (operationResponse5.ReturnCode == 32760)
-		{
-			Debug.LogWarning("Operation failed: " + operationResponse5.ToStringFull());
-		}
-		if (operationResponse5.Parameters.ContainsKey(221))
-		{
-			if (Method01082() == null)
-			{
-				Method01083(new Class120());
-			}
-			Method01082().Method02504(operationResponse5[221] as string);
-			text291 = Method01082().Method02508();
 		}
 		switch (operationResponse5.OperationCode)
 		{
-		case 230:
-		case 231:
-			if (operationResponse5.ReturnCode != 0)
-			{
-				if (operationResponse5.ReturnCode == -2)
-				{
-					Debug.LogError(string.Format("If you host Photon yourself, make sure to start the 'Instance LoadBalancing' " + base.ServerAddress));
-				}
-				else if (operationResponse5.ReturnCode == short.MaxValue)
-				{
-					Debug.LogError(string.Format("The appId this client sent is unknown on the server (Cloud). Check settings. If using the Cloud, check account."));
-					Method07326(PhotonNetworkingMessage.OnFailedToConnectToPhoton, DisconnectCause.InvalidAuthentication);
-				}
-				else if (operationResponse5.ReturnCode == 32755)
-				{
-					Method07326(PhotonNetworkingMessage.OnCustomAuthenticationFailed, operationResponse5.DebugMessage);
-				}
-				else
-				{
-					Debug.LogError(string.Format("Authentication failed: '{0}' Code: {1}", operationResponse5.DebugMessage, operationResponse5.ReturnCode));
-				}
-				Method07337(ClientState.Disconnecting);
-				Disconnect();
-				if (operationResponse5.ReturnCode == 32757)
-				{
-					if (Class033.photonLogLevel1 >= PhotonLogLevel.Informational)
-					{
-						Debug.LogWarning(string.Format("Currently, the limit of users is reached for this title. Try again later. Disconnecting"));
-					}
-					Method07326(PhotonNetworkingMessage.OnPhotonMaxCccuReached);
-					Method07326(PhotonNetworkingMessage.OnConnectionFail, DisconnectCause.MaxCcuReached);
-				}
-				else if (operationResponse5.ReturnCode == 32756)
-				{
-					if (Class033.photonLogLevel1 >= PhotonLogLevel.Informational)
-					{
-						Debug.LogError(string.Format("The used master server address is not available with the subscription currently used. Got to Photon Cloud Dashboard or change URL. Disconnecting."));
-					}
-					Method07326(PhotonNetworkingMessage.OnConnectionFail, DisconnectCause.InvalidRegion);
-				}
-				else if (operationResponse5.ReturnCode == 32753)
-				{
-					if (Class033.photonLogLevel1 >= PhotonLogLevel.Informational)
-					{
-						Debug.LogError(string.Format("The authentication ticket expired. You need to connect (and authenticate) again. Disconnecting."));
-					}
-					Method07326(PhotonNetworkingMessage.OnConnectionFail, DisconnectCause.AuthenticationTicketExpired);
-				}
-				break;
-			}
-			if (Method01081() == ServerConnection.NameServer || Method01081() == ServerConnection.MasterServer)
-			{
-				if (operationResponse5.Parameters.ContainsKey(225))
-				{
-					string text4 = (string)operationResponse5.Parameters[225];
-					if (!string.IsNullOrEmpty(text4))
-					{
-						if (Method01082() == null)
-						{
-							Method01083(new Class120());
-						}
-						Method01082().Method00605(text4);
-						Class033.Method01085().Method00605(text4);
-						if (Class033.photonLogLevel1 >= PhotonLogLevel.Informational)
-						{
-							DebugReturn(DebugLevel.INFO, string.Format("Received your UserID from server. Updating local value to: {0}", text4));
-						}
-					}
-				}
-				if (operationResponse5.Parameters.ContainsKey(202))
-				{
-					Method07359((string)operationResponse5.Parameters[202]);
-					if (Class033.photonLogLevel1 >= PhotonLogLevel.Informational)
-					{
-						DebugReturn(DebugLevel.INFO, string.Format("Received your NickName from server. Updating local value to: {0}", text292));
-					}
-				}
-				if (operationResponse5.Parameters.ContainsKey(192))
-				{
-					Method07355((Dictionary<byte, object>)operationResponse5.Parameters[192]);
-				}
-			}
-			if (Method01081() == ServerConnection.NameServer)
-			{
-				Method07357(operationResponse5[230] as string);
-				if (Class033.Method01137() && base.TransportProtocol == ConnectionProtocol.Udp)
-				{
-					Method07357(Method07308().Replace("5058", "27000").Replace("5055", "27001").Replace("5056", "27002"));
-				}
-				Method07331();
-			}
-			else if (Method01081() == ServerConnection.MasterServer)
-			{
-				if (authModeOption1 != AuthModeOption.Auth)
-				{
-					Method03569(Method07306());
-				}
-				if (Class033.Method01102())
-				{
-					Method07337(ClientState.Authenticated);
-					Method03585(Method01109());
-				}
-				else
-				{
-					Method07337(ClientState.ConnectedToMaster);
-					Method07326(PhotonNetworkingMessage.OnConnectedToMaster);
-				}
-			}
-			else if (Method01081() == ServerConnection.GameServer)
-			{
-				Method07337(ClientState.Joining);
-				class202_1.hashtable4 = Method07354();
-				class202_1.flag328 = true;
-				if (joinType1 == JoinType.JoinRoom || joinType1 == JoinType.JoinRandomRoom || joinType1 == JoinType.JoinOrCreateRoom)
-				{
-					Method03589(class202_1);
-				}
-				else if (joinType1 == JoinType.CreateRoom)
-				{
-					Method07289(class202_1);
-				}
-			}
-			if (operationResponse5.Parameters.ContainsKey(245))
-			{
-				Dictionary<string, object> dictionary = (Dictionary<string, object>)operationResponse5.Parameters[245];
-				if (dictionary != null)
-				{
-					Method07326(PhotonNetworkingMessage.OnCustomAuthenticationResponse, dictionary);
-				}
-			}
-			break;
-		case 220:
-		{
-			if (operationResponse5.ReturnCode == short.MaxValue)
-			{
-				Debug.LogError(string.Format("The appId this client sent is unknown on the server (Cloud). Check settings. If using the Cloud, check account."));
-				Method07326(PhotonNetworkingMessage.OnFailedToConnectToPhoton, DisconnectCause.InvalidAuthentication);
-				Method07337(ClientState.Disconnecting);
-				Disconnect();
-				break;
-			}
-			if (operationResponse5.ReturnCode != 0)
-			{
-				Debug.LogError("GetRegions failed. Can't provide regions list. Error: " + operationResponse5.ReturnCode + ": " + operationResponse5.DebugMessage);
-				break;
-			}
-			string[] array3 = operationResponse5[210] as string[];
-			string[] array4 = operationResponse5[230] as string[];
-			if (array3 == null || array4 == null || array3.Length != array4.Length)
-			{
-				Debug.LogError("The region arrays from Name Server are not ok. Must be non-null and same length. " + (array3 == null) + " " + (array4 == null) + "\n" + operationResponse5.ToStringFull());
-				break;
-			}
-			Method07336(new List<Class022>(array3.Length));
-			for (int j = 0; j < array3.Length; j++)
-			{
-				string text2 = array3[j];
-				if (string.IsNullOrEmpty(text2))
-				{
-					continue;
-				}
-				text2 = text2.ToLower();
-				CloudRegionCode cloudRegionCode = Class022.Method00729(text2);
-				bool flag = true;
-				if (Class033.serverSettings1.HostType == ServerSettings.Enum108.BestRegion && Class033.serverSettings1.EnabledRegions != 0)
-				{
-					CloudRegionFlag cloudRegionFlag = Class022.Method00733(cloudRegionCode);
-					flag = (Class033.serverSettings1.EnabledRegions & cloudRegionFlag) != 0;
-					if (!flag && Class033.photonLogLevel1 >= PhotonLogLevel.Informational)
-					{
-						Debug.Log("Skipping region because it's not in PhotonServerSettings.EnabledRegions: " + cloudRegionCode);
-					}
-				}
-				if (flag)
-				{
-					Method07316().Add(new Class022(cloudRegionCode, text2, array4[j]));
-				}
-			}
-			if (Class033.serverSettings1.HostType != ServerSettings.Enum108.BestRegion)
-			{
-				break;
-			}
-			Class379 class379_1 = new Class379();
-			class379_1.cloudRegionCode2 = MonoBehaviour205.Method04142();
-			if (class379_1.cloudRegionCode2 != CloudRegionCode.none && Method07316().Exists(class379_1.Method07269))
-			{
-				Debug.Log("Best region found in PlayerPrefs. Connecting to: " + class379_1.cloudRegionCode2);
-				if (!Method07361(class379_1.cloudRegionCode2))
-				{
-					MonoBehaviour205.Method04141();
-				}
-			}
-			else
-			{
-				MonoBehaviour205.Method04141();
-			}
-			break;
-		}
 		case 227:
-		{
-			if (Method01081() == ServerConnection.GameServer)
-			{
-				Method07323(operationResponse5);
-				break;
-			}
-			if (operationResponse5.ReturnCode != 0)
-			{
-				if (Class033.photonLogLevel1 >= PhotonLogLevel.Informational)
-				{
-					Debug.LogWarning(string.Format("CreateRoom failed, client stays on masterserver: {0}.", operationResponse5.ToStringFull()));
-				}
-				Method07337((!flag622) ? ClientState.ConnectedToMaster : ClientState.JoinedLobby);
-				Method07326(PhotonNetworkingMessage.OnPhotonCreateRoomFailed, operationResponse5.ReturnCode, operationResponse5.DebugMessage);
-				break;
-			}
-			string text3 = (string)operationResponse5[byte.MaxValue];
-			if (!string.IsNullOrEmpty(text3))
-			{
-				class202_1.text164 = text3;
-			}
-			Method07322((string)operationResponse5[230]);
-			if (Class033.Method01137() && base.TransportProtocol == ConnectionProtocol.Udp)
-			{
-				Method07322(Method07333().Replace("5058", "27000").Replace("5055", "27001").Replace("5056", "27002"));
-			}
-			Method07331();
+			Method07326(PhotonNetworkingMessage.OnPhotonCreateRoomFailed, operationResponse5.ReturnCode, operationResponse5.DebugMessage);
 			break;
-		}
 		case 226:
-			if (Method01081() != ServerConnection.GameServer)
-			{
-				if (operationResponse5.ReturnCode != 0)
-				{
-					if (Class033.photonLogLevel1 >= PhotonLogLevel.Informational)
-					{
-						Debug.Log(string.Format("JoinRoom failed (room maybe closed by now). Client stays on masterserver: {0}. State: {1}", operationResponse5.ToStringFull(), Method07342()));
-					}
-					Method07326(PhotonNetworkingMessage.OnPhotonJoinRoomFailed, operationResponse5.ReturnCode, operationResponse5.DebugMessage);
-				}
-				else
-				{
-					Method07322((string)operationResponse5[230]);
-					if (Class033.Method01137() && base.TransportProtocol == ConnectionProtocol.Udp)
-					{
-						Method07322(Method07333().Replace("5058", "27000").Replace("5055", "27001").Replace("5056", "27002"));
-					}
-					Method07331();
-				}
-			}
-			else
-			{
-				Method07323(operationResponse5);
-			}
+			Method07326(PhotonNetworkingMessage.OnPhotonJoinRoomFailed, operationResponse5.ReturnCode, operationResponse5.DebugMessage);
 			break;
 		case 225:
-			if (operationResponse5.ReturnCode != 0)
-			{
-				if (operationResponse5.ReturnCode == 32760)
-				{
-					if (Class033.photonLogLevel1 >= PhotonLogLevel.Full)
-					{
-						Debug.Log("JoinRandom failed: No open game. Calling: OnPhotonRandomJoinFailed() and staying on master server.");
-					}
-				}
-				else if (Class033.photonLogLevel1 >= PhotonLogLevel.Informational)
-				{
-					Debug.LogWarning(string.Format("JoinRandom failed: {0}.", operationResponse5.ToStringFull()));
-				}
-				Method07326(PhotonNetworkingMessage.OnPhotonRandomJoinFailed, operationResponse5.ReturnCode, operationResponse5.DebugMessage);
-			}
-			else
-			{
-				string text2068 = (string)operationResponse5[byte.MaxValue];
-				class202_1.text164 = text2068;
-				Method07322((string)operationResponse5[230]);
-				if (Class033.Method01137() && base.TransportProtocol == ConnectionProtocol.Udp)
-				{
-					Method07322(Method07333().Replace("5058", "27000").Replace("5055", "27001").Replace("5056", "27002"));
-				}
-				Method07331();
-			}
-			break;
-		case 217:
-		{
-			if (operationResponse5.ReturnCode != 0)
-			{
-				DebugReturn(DebugLevel.ERROR, "GetGameList failed: " + operationResponse5.ToStringFull());
-				break;
-			}
-			dictionary130 = new Dictionary<string, Class329>();
-			VlbsProps hashtable = (VlbsProps)operationResponse5[222];
-			foreach (object key in hashtable.Keys)
-			{
-				string text = (string)key;
-				dictionary130[text] = new Class329(text, (VlbsProps)hashtable[key]);
-			}
-			arrayOfClass329_3 = new Class329[dictionary130.Count];
-			dictionary130.Values.CopyTo(arrayOfClass329_3, 0);
-			Method07326(PhotonNetworkingMessage.OnReceivedRoomListUpdate);
-			break;
-		}
-		case 229:
-			Method07337(ClientState.JoinedLobby);
-			flag622 = true;
-			Method07326(PhotonNetworkingMessage.OnJoinedLobby);
-			break;
-		case 228:
-			Method07337(ClientState.Authenticated);
-			Method07325();
-			break;
-		case 254:
-			Method07331();
-			break;
-		case 251:
-		{
-			VlbsProps hashtable54 = (VlbsProps)operationResponse5[249];
-			VlbsProps hashtable55 = (VlbsProps)operationResponse5[248];
-			Method07319(hashtable55, hashtable54, 0);
-			break;
-		}
-		case 252:
-		case 253:
-			break;
-		case 222:
-		{
-			bool[] array = operationResponse5[1] as bool[];
-			string[] array2 = operationResponse5[2] as string[];
-			if (array != null && array2 != null && arrayOfText24 != null && array.Length == arrayOfText24.Length)
-			{
-				List<Class032> list = new List<Class032>(arrayOfText24.Length);
-				for (int i = 0; i < arrayOfText24.Length; i++)
-				{
-					Class032 class032_3 = new Class032();
-					class032_3.Method00605(arrayOfText24[i]);
-					class032_3.Method01065(array2[i]);
-					class032_3.Method01063(array[i]);
-					list.Insert(i, class032_3);
-				}
-				Class033.Method01092(list);
-			}
-			else
-			{
-				Debug.LogError("FindFriends failed to apply the result, as a required value wasn't provided or the friend list length differed from result.");
-			}
-			arrayOfText24 = null;
-			flag625 = false;
-			number932 = Environment.TickCount;
-			if (number932 == 0)
-			{
-				number932 = 1;
-			}
-			Method07326(PhotonNetworkingMessage.OnUpdatedFriendList);
-			break;
-		}
-		case 219:
-			Method07326(PhotonNetworkingMessage.OnWebRpcResponse, operationResponse5);
-			break;
-		default:
-			Debug.LogWarning(string.Format("OperationResponse unhandled: {0}", operationResponse5.ToString()));
+			Method07326(PhotonNetworkingMessage.OnPhotonRandomJoinFailed, operationResponse5.ReturnCode, operationResponse5.DebugMessage);
 			break;
 		}
 	}
@@ -4028,12 +3248,182 @@ internal class Class378 : Class175, IPhotonPeerListener
 
 	public bool Method01178(int number3070)
 	{
-		VlbsProps hashtable = new VlbsProps();
-		hashtable.Add((byte)248, number3070);
-		VlbsProps hashtable56 = hashtable;
-		hashtable = new VlbsProps();
-		hashtable.Add((byte)248, Method07350());
-		VlbsProps hashtable57 = hashtable;
-		return Method03579(hashtable56, hashtable57);
+		if (Method07350() == number3070 || !dictionary131.ContainsKey(number3070))
+		{
+			return false;
+		}
+		roomState.TransferMaster(Method07293(number3070));
+		return true;
+	}
+	private bool vlbsAttached;
+
+	internal void VlbsOnClientReady()
+	{
+		if (!vlbsAttached)
+		{
+			vlbsAttached = true;
+			transport.Attach(this, roomState);
+			roomState.Attach();
+		}
+		flag621 = false;
+		flag624 = false;
+		flag622 = true;
+		PeerState = VlbsPeerStateValue.Connected;
+		if (Method07342() != ClientState.ConnectedToMaster)
+		{
+			Method07337(ClientState.ConnectedToMaster);
+			Method07326(PhotonNetworkingMessage.OnConnectedToMaster);
+		}
+	}
+
+	internal void VlbsHandleLeftRoom()
+	{
+		flag621 = false;
+		flag624 = false;
+		flag625 = false;
+		PeerState = VlbsPeerStateValue.Disconnected;
+		if (Method07329() != null)
+		{
+			Method07344();
+		}
+		Method07337(ClientState.PeerCreated);
+	}
+
+	internal void VlbsApplyJoin(VlbsRoomDetail detail, VlbsProps roomProps, int localActorId, int masterActorId, Dictionary<int, long> actorAccounts)
+	{
+		Class025 room = new Class025(detail.Summary.Name, null);
+		room.Method06330(true);
+		Method07291(room);
+		Method07337(ClientState.Joined);
+		dictionary131 = new Dictionary<int, Class012>();
+		string localName = VlbsClient.Instance.DisplayName ?? string.Empty;
+		Class012 local = new Class012(true, localActorId, localName);
+		Method07286(local);
+		local.Method00592(localActorId);
+		dictionary131[localActorId] = local;
+		for (int i = 0; i < detail.Players.Length; i++)
+		{
+			VlbsRoomPlayer player = detail.Players[i];
+			int actorId = VlbsRoomState.ActorFromAccount(player.AccountId);
+			if (dictionary131.ContainsKey(actorId))
+			{
+				continue;
+			}
+			string name = actorId == localActorId ? localName : (player.Name ?? string.Empty);
+			dictionary131[actorId] = new Class012(actorId == localActorId, actorId, name);
+		}
+		Method07305();
+		room.Method00786(masterActorId);
+		flag626 = false;
+		if (actorAccounts != null)
+		{
+			foreach (KeyValuePair<int, long> pair in actorAccounts)
+			{
+				if (!dictionary131.ContainsKey(pair.Key) && pair.Key != localActorId)
+				{
+					dictionary131[pair.Key] = new Class012(false, pair.Key, string.Empty);
+				}
+			}
+			Method07305();
+		}
+		if (roomProps != null)
+		{
+			Method07319(roomProps, null, 0);
+		}
+		if (masterActorId == localActorId && dictionary131.Count == 1)
+		{
+			Method07326(PhotonNetworkingMessage.OnCreatedRoom);
+		}
+		Method07326(PhotonNetworkingMessage.OnJoinedRoom);
+	}
+
+	internal void VlbsApplyMaster(int actorId)
+	{
+		if (actorId <= 0 || Method07350() == actorId || !dictionary131.ContainsKey(actorId))
+		{
+			return;
+		}
+		flag626 = true;
+		if (Method07329() != null)
+		{
+			Method07329().Method00786(actorId);
+		}
+		Class012 switched = Method07293(actorId);
+		if (switched != null)
+		{
+			Method07326(PhotonNetworkingMessage.OnMasterClientSwitched, switched);
+		}
+	}
+
+	internal void VlbsPlayerJoined(int actorId, string name)
+	{
+		if (dictionary131.ContainsKey(actorId))
+		{
+			return;
+		}
+		Class012 actor = new Class012(false, actorId, name ?? string.Empty);
+		Method07297(actorId, actor);
+		Method07326(PhotonNetworkingMessage.OnPhotonPlayerConnected, actor);
+	}
+
+	internal void VlbsPlayerLeft(int actorId)
+	{
+		Class012 actor = Method07293(actorId);
+		if (actor == null)
+		{
+			return;
+		}
+		Method07282(actorId, actor);
+		Method07326(PhotonNetworkingMessage.OnPhotonPlayerDisconnected, actor);
+	}
+
+	internal void VlbsApplyRoomProps(VlbsProps props)
+	{
+		if (props != null)
+		{
+			Method07319(props, null, 0);
+		}
+	}
+
+	internal void VlbsApplyActorProps(int actorId, VlbsProps props)
+	{
+		if (props != null)
+		{
+			Method07319(null, props, actorId);
+		}
+	}
+	internal bool VlbsCreateRoom(Class202 request)
+	{
+		return roomState.Create(request);
+	}
+
+	internal bool VlbsJoinRoom(Class202 request)
+	{
+		return roomState.Join(request);
+	}
+
+	internal bool VlbsJoinOrCreateRoom(Class202 request)
+	{
+		return roomState.JoinOrCreate(request);
+	}
+
+	internal bool VlbsJoinRandomRoom(VlbsProps expectedProps, byte expectedMaxPlayers)
+	{
+		return roomState.JoinRandom(expectedProps, expectedMaxPlayers);
+	}
+
+	internal bool VlbsLeaveRoom(bool becomeInactive)
+	{
+		return roomState.Leave(becomeInactive);
+	}
+
+	internal bool VlbsTransferMaster(int actorId)
+	{
+		if (actorId <= 0 || !dictionary131.ContainsKey(actorId))
+		{
+			return false;
+		}
+		roomState.TransferMaster(Method07293(actorId));
+		return true;
 	}
 }

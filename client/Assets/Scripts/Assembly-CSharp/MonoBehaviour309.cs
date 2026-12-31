@@ -11,6 +11,46 @@ public class MonoBehaviour309 : MonoBehaviour109
 	{
 		internal GameMode gameMode4;
 
+		internal static string GetRoomProp(string key)
+		{
+			Class025 room = Class033.Method01084();
+			if (room == null)
+			{
+				return string.Empty;
+			}
+			VlbsProps props = room.Method00608();
+			if (props == null)
+			{
+				return string.Empty;
+			}
+			object value;
+			if (props.TryGetValue(key, out value) && value is string)
+			{
+				return (string)value;
+			}
+			return string.Empty;
+		}
+
+		internal static string SelectNextMap(GameMode mode)
+		{
+			string currentMap = Class280.Method05497();
+			string previousMap = GetRoomProp(Class305.text235);
+			string nextMap = Class280.Method05499(mode, currentMap, previousMap);
+			if (string.IsNullOrEmpty(nextMap))
+			{
+				nextMap = currentMap;
+			}
+			Class025 room = Class033.Method01084();
+			if (room != null)
+			{
+				VlbsProps props = new VlbsProps();
+				props[Class305.text235] = currentMap;
+				props[Class305.text236] = nextMap;
+				room.Method00602(props);
+			}
+			return nextMap;
+		}
+
 		internal void Method05555()
 		{
 			if (Class280.flag418)
@@ -19,8 +59,14 @@ public class MonoBehaviour309 : MonoBehaviour109
 			}
 			else if (Class033.Method00622())
 			{
+				string nextMap = GetRoomProp(Class305.text236);
+				if (string.IsNullOrEmpty(nextMap))
+				{
+					nextMap = SelectNextMap(gameMode4);
+				}
 				Class315 class315_179 = monoBehaviour309_1.Method02695().Method03553();
 				class315_179.Method05060((byte)gameMode4);
+				class315_179.Method05060(nextMap);
 				Class183.Method01184("PhotonLoadNextLevel", PhotonTargets.All, class315_179);
 			}
 		}
@@ -271,7 +317,20 @@ public class MonoBehaviour309 : MonoBehaviour109
 			flag430 = true;
 			if (!Class280.flag418)
 			{
-				MonoBehaviour256.Method00212(Class214.Method00607("Next map") + ": " + Class280.Method05492(class288_1.gameMode4), true);
+				string nextMap;
+				if (Class033.Method00622())
+				{
+					nextMap = Class288.SelectNextMap(gameMode29);
+				}
+				else
+				{
+					nextMap = Class288.GetRoomProp(Class305.text236);
+					if (string.IsNullOrEmpty(nextMap))
+					{
+						nextMap = Class280.Method05492(class288_1.gameMode4);
+					}
+				}
+				MonoBehaviour256.Method00212(Class214.Method00607("Next map") + ": " + nextMap, true);
 			}
 			TimerManager.In(MonoBehaviour403.int4, class288_1.Method05555);
 			TimerManager.In(MonoBehaviour403.float15, () =>
@@ -437,9 +496,17 @@ public class MonoBehaviour309 : MonoBehaviour109
 	private void Method05574(Class067 class067_167)
 	{
 		byte byteValue316 = class067_167.Method01686();
+		string nextMap = class067_167.Method01676();
 		Class033.Method01182(Class033.Method01085());
 		Class033.Method01180(Class033.Method01085());
-		Class033.Method01192(Class280.Method05492((GameMode)byteValue316));
+		if (string.IsNullOrEmpty(nextMap))
+		{
+			nextMap = Class280.Method05492((GameMode)byteValue316);
+		}
+		if (!string.IsNullOrEmpty(nextMap))
+		{
+			Class033.Method01192(nextMap);
+		}
 	}
 
 	private void OnPhotonPlayerConnected(Class012 class012_144)

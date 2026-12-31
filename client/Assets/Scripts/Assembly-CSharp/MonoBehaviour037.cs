@@ -1,4 +1,3 @@
-using ExitGames.Client.Photon;
 using UnityEngine;
 
 public class MonoBehaviour037 : MonoBehaviour
@@ -32,7 +31,7 @@ public class MonoBehaviour037 : MonoBehaviour
 	public void Method01041(int number1252)
 	{
 		bool flag = true;
-		TrafficStatsGameLevel trafficStatsGameLevel = Class033.class378_1.TrafficStatsGameLevel;
+		VlbsTrafficStatsGameLevel trafficStatsGameLevel = Class033.class378_1.TrafficStatsGameLevel;
 		long num = Class033.class378_1.TrafficStatsElapsedMs / -175;
 		if (num == 0L)
 		{
@@ -136,7 +135,7 @@ public class MonoBehaviour037 : MonoBehaviour
 	public void Method01043(int number1253)
 	{
 		bool flag = false;
-		TrafficStatsGameLevel trafficStatsGameLevel = Class033.class378_1.TrafficStatsGameLevel;
+		VlbsTrafficStatsGameLevel trafficStatsGameLevel = Class033.class378_1.TrafficStatsGameLevel;
 		long num = Class033.class378_1.TrafficStatsElapsedMs / 1000;
 		if (num == 0L)
 		{

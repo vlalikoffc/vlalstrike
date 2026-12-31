@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
-using ExitGames.Client.Photon;
 using UnityEngine;
 
 public static class Class033
@@ -151,7 +150,7 @@ public static class Class033
 	private static bool flag108;
 
 	[CompilerGenerated]
-	private static SupportClass.IntegerMillisecondsDelegate integerMillisecondsDelegate1;
+	private static VlbsSupport.IntegerMillisecondsDelegate integerMillisecondsDelegate1;
 
 	public static string TextProp14
 	{
@@ -630,7 +629,7 @@ public static class Class033
 	static Class033()
 	{
 		number82 = 100;
-		serverSettings1 = (ServerSettings)Resources.Load("PhotonServerSettings", typeof(ServerSettings));
+		serverSettings1 = VlbsServerDefaults.CreateSettings();
 		flag99 = true;
 		photonLogLevel1 = PhotonLogLevel.ErrorsOnly;
 		number83 = 9.9E-05f;
@@ -660,7 +659,7 @@ public static class Class033
 		monoBehaviour205_1 = gameObject.AddComponent<MonoBehaviour205>();
 		gameObject.name = "PhotonMono";
 		gameObject.hideFlags = HideFlags.HideInHierarchy;
-		ConnectionProtocol protocol = serverSettings1.Protocol;
+		VlbsConnectionProtocol protocol = serverSettings1.Protocol;
 		class378_1 = new Class378(string.Empty, protocol);
 		class378_1.QuickResendAttempts = 2;
 		class378_1.SentCountAllowance = 7;
@@ -757,15 +756,15 @@ public static class Class033
 		}
 		switch (class378_1.PeerState)
 		{
-		case PeerStateValue.Disconnected:
+		case VlbsPeerStateValue.Disconnected:
 			return ConnectionState.Disconnected;
-		case PeerStateValue.Connecting:
+		case VlbsPeerStateValue.Connecting:
 			return ConnectionState.Connecting;
-		case PeerStateValue.Connected:
+		case VlbsPeerStateValue.Connected:
 			return ConnectionState.Connected;
-		case PeerStateValue.Disconnecting:
+		case VlbsPeerStateValue.Disconnecting:
 			return ConnectionState.Disconnecting;
-		case PeerStateValue.InitializingApplication:
+		case VlbsPeerStateValue.InitializingApplication:
 			return ConnectionState.InitializingApplication;
 		default:
 			return ConnectionState.Disconnected;
@@ -903,7 +902,7 @@ public static class Class033
 			UnityEngine.Debug.LogError("Can't start OFFLINE mode while connected!");
 			return;
 		}
-		if (class378_1.PeerState != PeerStateValue.Disconnected)
+		if (class378_1.PeerState != VlbsPeerStateValue.Disconnected)
 		{
 			class378_1.Disconnect();
 		}
@@ -1196,38 +1195,18 @@ public static class Class033
 		flag108 = flag743;
 	}
 
-	public static void Method01139(ConnectionProtocol connectionProtocol1)
+	public static void Method01139(VlbsConnectionProtocol connectionProtocol1)
 	{
 		class378_1.TransportProtocol = connectionProtocol1;
 	}
 
 	public static bool Method01140(string text555)
 	{
-		if (class378_1.PeerState != PeerStateValue.Disconnected)
-		{
-			UnityEngine.Debug.LogWarning("ConnectUsingSettings() failed. Can only connect while in state 'Disconnected'. Current state: " + class378_1.PeerState);
-			return false;
-		}
 		if (serverSettings1 == null)
 		{
-			UnityEngine.Debug.LogError("Can't connect: Loading settings failed. ServerSettings asset must be in any 'Resources' folder as: PhotonServerSettings");
+			UnityEngine.Debug.LogError("Can't connect: server settings are missing");
 			return false;
 		}
-		if (serverSettings1.HostType == ServerSettings.Enum108.NotSet)
-		{
-			UnityEngine.Debug.LogError("You did not select a Hosting Type in your PhotonServerSettings. Please set it up or don't use ConnectUsingSettings().");
-			return false;
-		}
-		if (photonLogLevel1 == PhotonLogLevel.ErrorsOnly)
-		{
-			photonLogLevel1 = serverSettings1.PunLogging;
-		}
-		if (class378_1.DebugOut == DebugLevel.ERROR)
-		{
-			class378_1.DebugOut = serverSettings1.NetworkLogging;
-		}
-		Method01139(serverSettings1.Protocol);
-		class378_1.Method07360(serverSettings1.AppID, text555);
 		if (serverSettings1.HostType == ServerSettings.Enum108.OfflineMode)
 		{
 			Method01097(true);
@@ -1235,105 +1214,48 @@ public static class Class033
 		}
 		if (Method01096())
 		{
-			UnityEngine.Debug.LogWarning("ConnectUsingSettings() disabled the offline mode. No longer offline.");
+			Method01097(false);
 		}
-		Method01097(false);
+		if (serverSettings1.HostType == ServerSettings.Enum108.NotSet)
+		{
+			UnityEngine.Debug.LogError("You did not select a Hosting Type in your settings.");
+			return false;
+		}
+		Method01139(serverSettings1.Protocol);
+		class378_1.DebugOut = serverSettings1.NetworkLogging;
+		class378_1.Method07360(serverSettings1.AppID, text555);
+		return VlbsConnectReady();
+	}
+
+	private static bool VlbsConnectReady()
+	{
+		if (!VlbsClient.Instance.IsConnected)
+		{
+			return false;
+		}
 		Method01116(true);
-		class378_1.flag621 = true;
-		if (serverSettings1.HostType == ServerSettings.Enum108.SelfHosted)
-		{
-			class378_1.Method07279(false);
-			class378_1.Method07357((serverSettings1.ServerPort != 0) ? (serverSettings1.ServerAddress + ":" + serverSettings1.ServerPort) : serverSettings1.ServerAddress);
-			return class378_1.Method01842(class378_1.Method07308(), ServerConnection.MasterServer);
-		}
-		if (serverSettings1.HostType == ServerSettings.Enum108.BestRegion)
-		{
-			return Method01144(text555);
-		}
-		return class378_1.Method07361(serverSettings1.PreferredRegion);
+		class378_1.VlbsOnClientReady();
+		VlbsRoomGateway.Preload();
+		return true;
 	}
 
 	public static bool Method01141(string text557, int number1261, string text556, string text558)
 	{
-		if (class378_1.PeerState != PeerStateValue.Disconnected)
-		{
-			UnityEngine.Debug.LogWarning("ConnectToMaster() failed. Can only connect while in state 'Disconnected'. Current state: " + class378_1.PeerState);
-			return false;
-		}
 		if (Method01096())
 		{
 			Method01097(false);
-			UnityEngine.Debug.LogWarning("ConnectToMaster() disabled the offline mode. No longer offline.");
 		}
-		if (!Method01115())
-		{
-			Method01116(true);
-			UnityEngine.Debug.LogWarning("ConnectToMaster() enabled isMessageQueueRunning. Needs to be able to dispatch incoming messages.");
-		}
-		class378_1.Method07360(text556, text558);
-		class378_1.Method07279(false);
-		class378_1.flag621 = true;
-		class378_1.Method07357((number1261 != 0) ? (text557 + ":" + number1261) : text557);
-		return class378_1.Method01842(class378_1.Method07308(), ServerConnection.MasterServer);
+		return VlbsConnectReady();
 	}
 
 	public static bool Method01142()
 	{
-		if (string.IsNullOrEmpty(class378_1.Method07308()))
-		{
-			UnityEngine.Debug.LogWarning("Reconnect() failed. It seems the client wasn't connected before?! Current state: " + class378_1.PeerState);
-			return false;
-		}
-		if (class378_1.PeerState != PeerStateValue.Disconnected)
-		{
-			UnityEngine.Debug.LogWarning("Reconnect() failed. Can only connect while in state 'Disconnected'. Current state: " + class378_1.PeerState);
-			return false;
-		}
-		if (Method01096())
-		{
-			Method01097(false);
-			UnityEngine.Debug.LogWarning("Reconnect() disabled the offline mode. No longer offline.");
-		}
-		if (!Method01115())
-		{
-			Method01116(true);
-			UnityEngine.Debug.LogWarning("Reconnect() enabled isMessageQueueRunning. Needs to be able to dispatch incoming messages.");
-		}
-		class378_1.Method07279(false);
-		class378_1.flag621 = false;
-		return class378_1.Method07312();
+		return false;
 	}
 
 	public static bool Method01143()
 	{
-		if (class378_1.PeerState != PeerStateValue.Disconnected)
-		{
-			UnityEngine.Debug.LogWarning("ReconnectAndRejoin() failed. Can only connect while in state 'Disconnected'. Current state: " + class378_1.PeerState);
-			return false;
-		}
-		if (Method01096())
-		{
-			Method01097(false);
-			UnityEngine.Debug.LogWarning("ReconnectAndRejoin() disabled the offline mode. No longer offline.");
-		}
-		if (string.IsNullOrEmpty(class378_1.Method07333()))
-		{
-			UnityEngine.Debug.LogWarning("ReconnectAndRejoin() failed. It seems the client wasn't connected to a game server before (no address).");
-			return false;
-		}
-		if (class378_1.class202_1 == null)
-		{
-			UnityEngine.Debug.LogWarning("ReconnectAndRejoin() failed. It seems the client doesn't have any previous room to re-join.");
-			return false;
-		}
-		if (!Method01115())
-		{
-			Method01116(true);
-			UnityEngine.Debug.LogWarning("ReconnectAndRejoin() enabled isMessageQueueRunning. Needs to be able to dispatch incoming messages.");
-		}
-		class378_1.Method07279(false);
-		class378_1.flag621 = false;
-		return class378_1.Method01143();
+		return false;
 	}
 
 	public static bool Method01144(string text559)
@@ -1343,48 +1265,34 @@ public static class Class033
 
 	public static bool Method01144(string text561, string text560)
 	{
-		if (class378_1.PeerState != PeerStateValue.Disconnected)
-		{
-			UnityEngine.Debug.LogWarning("ConnectToBestCloudServer() failed. Can only connect while in state 'Disconnected'. Current state: " + class378_1.PeerState);
-			return false;
-		}
 		if (serverSettings1 == null)
 		{
-			UnityEngine.Debug.LogError("Can't connect: Loading settings failed. ServerSettings asset must be in any 'Resources' folder as: PhotonServerSettings");
 			return false;
 		}
 		if (serverSettings1.HostType == ServerSettings.Enum108.OfflineMode)
 		{
 			return Method01140(text561);
 		}
-		class378_1.flag621 = true;
 		class378_1.Method07360(text560, text561);
-		return class378_1.Method07315();
+		return VlbsConnectReady();
 	}
 
 	public static bool Method01145(CloudRegionCode cloudRegionCode9, string text563, string text562)
 	{
-		if (class378_1.PeerState != PeerStateValue.Disconnected)
-		{
-			UnityEngine.Debug.LogWarning("ConnectToRegion() failed. Can only connect while in state 'Disconnected'. Current state: " + class378_1.PeerState);
-			return false;
-		}
 		if (serverSettings1 == null)
 		{
-			UnityEngine.Debug.LogError("Can't connect: ServerSettings asset must be in any 'Resources' folder as: PhotonServerSettings");
 			return false;
 		}
 		if (serverSettings1.HostType == ServerSettings.Enum108.OfflineMode)
 		{
 			return Method01140(text563);
 		}
-		class378_1.flag621 = true;
 		class378_1.Method07360(text562, text563);
-		if (cloudRegionCode9 != CloudRegionCode.none)
+		if (cloudRegionCode9 == CloudRegionCode.none)
 		{
-			return class378_1.Method07361(cloudRegionCode9);
+			return false;
 		}
-		return false;
+		return VlbsConnectReady();
 	}
 
 	public static void Method01146(CloudRegionCode cloudRegionCode10)
@@ -1433,7 +1341,7 @@ public static class Class033
 			Method01097(false);
 			class025_1 = null;
 			class378_1.Method07337(ClientState.Disconnecting);
-			class378_1.OnStatusChanged(StatusCode.Disconnect);
+			class378_1.OnStatusChanged(VlbsStatusCode.Disconnect);
 		}
 		else if (class378_1 != null)
 		{
@@ -1472,18 +1380,12 @@ public static class Class033
 			Method01159(text566, class321_4, true);
 			return true;
 		}
-		if (class378_1.Method01081() != ServerConnection.MasterServer || !Method01078())
-		{
-			UnityEngine.Debug.LogError("CreateRoom failed. Client is not on Master Server or not yet ready to call operations. Wait for callback: OnJoinedLobby or OnConnectedToMaster.");
-			return false;
-		}
-		class173_6 = class173_6 ?? ((!class378_1.flag622) ? null : class378_1.Method01109());
 		Class202 class202_7 = new Class202();
 		class202_7.text164 = text566;
 		class202_7.class321_1 = class321_4;
 		class202_7.class173_2 = class173_6;
 		class202_7.arrayOfText13 = arrayOfText44;
-		return class378_1.Method07289(class202_7);
+		return class378_1.VlbsCreateRoom(class202_7);
 	}
 
 	public static bool Method01155(string text567)
@@ -1503,20 +1405,15 @@ public static class Class033
 			Method01159(text568, null, true);
 			return true;
 		}
-		if (class378_1.Method01081() != ServerConnection.MasterServer || !Method01078())
-		{
-			UnityEngine.Debug.LogError("JoinRoom failed. Client is not on Master Server or not yet ready to call operations. Wait for callback: OnJoinedLobby or OnConnectedToMaster.");
-			return false;
-		}
 		if (string.IsNullOrEmpty(text568))
 		{
-			UnityEngine.Debug.LogError("JoinRoom failed. A roomname is required. If you don't know one, how will you join?");
+			UnityEngine.Debug.LogError("JoinRoom failed. A roomname is required.");
 			return false;
 		}
 		Class202 class202_8 = new Class202();
 		class202_8.text164 = text568;
 		class202_8.arrayOfText13 = arrayOfText45;
-		return class378_1.Method03589(class202_8);
+		return class378_1.VlbsJoinRoom(class202_8);
 	}
 
 	public static bool Method01156(string text569, Class321 class321_5, Class173 class173_7)
@@ -1536,25 +1433,18 @@ public static class Class033
 			Method01159(text570, class321_6, true);
 			return true;
 		}
-		if (class378_1.Method01081() != ServerConnection.MasterServer || !Method01078())
-		{
-			UnityEngine.Debug.LogError("JoinOrCreateRoom failed. Client is not on Master Server or not yet ready to call operations. Wait for callback: OnJoinedLobby or OnConnectedToMaster.");
-			return false;
-		}
 		if (string.IsNullOrEmpty(text570))
 		{
-			UnityEngine.Debug.LogError("JoinOrCreateRoom failed. A roomname is required. If you don't know one, how will you join?");
+			UnityEngine.Debug.LogError("JoinOrCreateRoom failed. A roomname is required.");
 			return false;
 		}
-		class173_8 = class173_8 ?? ((!class378_1.flag622) ? null : class378_1.Method01109());
 		Class202 class202_9 = new Class202();
 		class202_9.text164 = text570;
 		class202_9.class321_1 = class321_6;
 		class202_9.class173_2 = class173_8;
 		class202_9.flag329 = true;
-		class202_9.hashtable4 = Method01085().Method00608();
 		class202_9.arrayOfText13 = arrayOfText46;
-		return class378_1.Method03589(class202_9);
+		return class378_1.VlbsJoinOrCreateRoom(class202_9);
 	}
 
 	public static bool Method01157()
@@ -1579,20 +1469,7 @@ public static class Class033
 			Method01159("offline room", null, true);
 			return true;
 		}
-		if (class378_1.Method01081() != ServerConnection.MasterServer || !Method01078())
-		{
-			UnityEngine.Debug.LogError("JoinRandomRoom failed. Client is not on Master Server or not yet ready to call operations. Wait for callback: OnJoinedLobby or OnConnectedToMaster.");
-			return false;
-		}
-		class173_9 = class173_9 ?? ((!class378_1.flag622) ? null : class378_1.Method01109());
-		OpJoinRandomRoomParams opJoinRandomRoomParams = new OpJoinRandomRoomParams();
-		opJoinRandomRoomParams.ExpectedCustomRoomProperties = hashtable19;
-		opJoinRandomRoomParams.ExpectedMaxPlayers = byteValue205;
-		opJoinRandomRoomParams.MatchingType = matchmakingMode1;
-		opJoinRandomRoomParams.TypedLobby = class173_9;
-		opJoinRandomRoomParams.SqlLobbyFilter = text571;
-		opJoinRandomRoomParams.ExpectedUsers = arrayOfText47;
-		return class378_1.Method03576(opJoinRandomRoomParams);
+		return class378_1.VlbsJoinRandomRoom(hashtable19, byteValue205);
 	}
 
 	public static bool Method01158(string text572)
@@ -1602,21 +1479,15 @@ public static class Class033
 			UnityEngine.Debug.LogError("ReJoinRoom failed due to offline mode.");
 			return false;
 		}
-		if (class378_1.Method01081() != ServerConnection.MasterServer || !Method01078())
-		{
-			UnityEngine.Debug.LogError("ReJoinRoom failed. Client is not on Master Server or not yet ready to call operations. Wait for callback: OnJoinedLobby or OnConnectedToMaster.");
-			return false;
-		}
 		if (string.IsNullOrEmpty(text572))
 		{
-			UnityEngine.Debug.LogError("ReJoinRoom failed. A roomname is required. If you don't know one, how will you join?");
+			UnityEngine.Debug.LogError("ReJoinRoom failed. A roomname is required.");
 			return false;
 		}
 		Class202 class202_10 = new Class202();
 		class202_10.text164 = text572;
 		class202_10.flag330 = true;
-		class202_10.hashtable4 = Method01085().Method00608();
-		return class378_1.Method03589(class202_10);
+		return class378_1.VlbsJoinRoom(class202_10);
 	}
 
 	private static void Method01159(string text573, Class321 class321_7, bool flag744)
@@ -1624,7 +1495,7 @@ public static class Class033
 		class025_1 = new Class025(text573, class321_7);
 		class378_1.Method07287(1);
 		class378_1.Method07337(ClientState.ConnectingToGameserver);
-		class378_1.OnStatusChanged(StatusCode.Connect);
+		class378_1.OnStatusChanged(VlbsStatusCode.Connect);
 		class025_1.Method00786(1);
 		if (flag744)
 		{
@@ -1677,13 +1548,10 @@ public static class Class033
 		}
 		if (Method01084() == null)
 		{
-			UnityEngine.Debug.LogWarning("PhotonNetwork.room is null. You don't have to call LeaveRoom() when you're not in one. State: " + Method01080());
+			UnityEngine.Debug.LogWarning("LeaveRoom() called while not in a room.");
+			return false;
 		}
-		else
-		{
-			flag745 = flag745 && Method01084().Method00769() != 0;
-		}
-		return class378_1.Method03575(flag745);
+		return class378_1.VlbsLeaveRoom(flag745);
 	}
 
 	public static bool Method01163(Class173 class173_11, string text574)
@@ -1697,7 +1565,7 @@ public static class Class033
 		{
 			return new Class329[0];
 		}
-		return class378_1.arrayOfClass329_3;
+		return VlbsRoomAdapter.BuildRoomInfos();
 	}
 
 	public static void Method01165(VlbsProps hashtable20)
@@ -1955,27 +1823,13 @@ public static class Class033
 	{
 		if (!Method01121() || !Method01151() || Method01096())
 		{
-			if (photonLogLevel1 == PhotonLogLevel.Informational)
-			{
-				UnityEngine.Debug.Log("Can not SetMasterClient(). Not in room or in offlineMode.");
-			}
 			return false;
 		}
-		if (Method01084().Method06320())
-		{
-			VlbsProps hashtable = new VlbsProps();
-			hashtable.Add((byte)248, class012_42.Method00620());
-			VlbsProps hashtable45 = hashtable;
-			hashtable = new VlbsProps();
-			hashtable.Add((byte)248, class378_1.Method07350());
-			VlbsProps hashtable46 = hashtable;
-			return class378_1.Method03579(hashtable45, hashtable46);
-		}
-		if (!Method00622())
+		if (class012_42 == null)
 		{
 			return false;
 		}
-		return class378_1.Method01178(class012_42.Method00620(), true);
+		return class378_1.VlbsTransferMaster(class012_42.Method00620());
 	}
 
 	public static void Method01179(MonoBehaviour346 monoBehaviour346_7)

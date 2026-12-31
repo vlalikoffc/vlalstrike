@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using ExitGames.Client.Photon;
 
 public class MonoBehaviour046 : MonoBehaviour109, Interface007
 {
@@ -135,7 +134,7 @@ public class MonoBehaviour046 : MonoBehaviour109, Interface007
 	{
 	}
 
-	public virtual void OnWebRpcResponse(OperationResponse operationResponse1)
+	public virtual void OnWebRpcResponse(VlbsOperationResponse operationResponse1)
 	{
 	}
 

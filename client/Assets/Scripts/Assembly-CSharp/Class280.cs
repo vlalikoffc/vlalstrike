@@ -105,6 +105,66 @@ public class Class280
 		return string.Empty;
 	}
 
+	public static string Method05499(GameMode mode, string currentMap, string previousMap)
+	{
+		Method00385();
+		if (flag418)
+		{
+			return currentMap;
+		}
+		if (!dictionary88.ContainsKey(mode))
+		{
+			return string.Empty;
+		}
+		List<string> maps = Method05484(mode);
+		if (maps == null || maps.Count == 0)
+		{
+			return string.Empty;
+		}
+		if (maps.Count == 1)
+		{
+			return maps[0];
+		}
+		if (!maps.Contains(currentMap))
+		{
+			return maps[Random.Range(0, maps.Count)];
+		}
+		List<string> candidates = CollectMapsExcept(maps, currentMap, previousMap);
+		if (candidates.Count > 0)
+		{
+			return candidates[Random.Range(0, candidates.Count)];
+		}
+		// В режиме из двух карт предыдущая неизбежно повторится — берём другую относительно текущей.
+		if (maps.Count == 2)
+		{
+			if (maps[0] == currentMap)
+			{
+				return maps[1];
+			}
+			return maps[0];
+		}
+		// Список с дублями целиком состоит из текущей и предыдущей карт — берём любую не текущую.
+		candidates = CollectMapsExcept(maps, currentMap, null);
+		if (candidates.Count > 0)
+		{
+			return candidates[Random.Range(0, candidates.Count)];
+		}
+		return maps[Random.Range(0, maps.Count)];
+	}
+
+	private static List<string> CollectMapsExcept(List<string> maps, string firstExcluded, string secondExcluded)
+	{
+		List<string> candidates = new List<string>();
+		for (int i = 0; i < maps.Count; i++)
+		{
+			if (maps[i] != firstExcluded && maps[i] != secondExcluded)
+			{
+				candidates.Add(maps[i]);
+			}
+		}
+		return candidates;
+	}
+
 	public static void Method00385()
 	{
 		if (dictionary88.Count != 0)

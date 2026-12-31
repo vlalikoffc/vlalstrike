@@ -2,174 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using BSCM;
-using ExitGames.Client.Photon;
 using FreeJSON;
 using UnityEngine;
 
 public class MonoBehaviour065 : MonoBehaviour
 {
-	private sealed class Class080
-	{
-		internal object[] arrayOfObject3;
-
-		internal void Method01819()
-		{
-			MonoBehaviour.print(arrayOfObject3.Length);
-			for (int i = 1; i < arrayOfObject3.Length; i++)
-			{
-				Dictionary<string, object> dictionary = (Dictionary<string, object>)arrayOfObject3[i];
-				MonoBehaviour.print(dictionary["c# exception:"]);
-			}
-		}
-
-		internal void Method01820()
-		{
-			MonoBehaviour.print(arrayOfObject3.Length);
-			for (int i = 0; i < arrayOfObject3.Length; i++)
-			{
-				Dictionary<string, object> dictionary = (Dictionary<string, object>)arrayOfObject3[i];
-				MonoBehaviour.print(dictionary["F4"]);
-			}
-		}
-
-		internal void Method01821()
-		{
-			MonoBehaviour.print(arrayOfObject3.Length);
-			for (int i = 0; i < arrayOfObject3.Length; i++)
-			{
-				Dictionary<string, object> dictionary = (Dictionary<string, object>)arrayOfObject3[i];
-				MonoBehaviour.print(dictionary["action"]);
-			}
-		}
-
-		internal void Method01822()
-		{
-			MonoBehaviour.print(arrayOfObject3.Length);
-			for (int i = 0; i < arrayOfObject3.Length; i++)
-			{
-				Dictionary<string, object> dictionary = (Dictionary<string, object>)arrayOfObject3[i];
-				MonoBehaviour.print(dictionary["Test"]);
-			}
-		}
-
-		internal void Method01823()
-		{
-			MonoBehaviour.print(arrayOfObject3.Length);
-			for (int i = 1; i < arrayOfObject3.Length; i++)
-			{
-				Dictionary<string, object> dictionary = (Dictionary<string, object>)arrayOfObject3[i];
-				MonoBehaviour.print(dictionary["Waiting for other players"]);
-			}
-		}
-
-		internal void Method01824()
-		{
-			MonoBehaviour.print(arrayOfObject3.Length);
-			for (int i = 1; i < arrayOfObject3.Length; i++)
-			{
-				Dictionary<string, object> dictionary = (Dictionary<string, object>)arrayOfObject3[i];
-				MonoBehaviour.print(dictionary["AutoBalance"]);
-			}
-		}
-
-		internal void Method01825()
-		{
-			MonoBehaviour.print(arrayOfObject3.Length);
-			for (int i = 0; i < arrayOfObject3.Length; i += 0)
-			{
-				Dictionary<string, object> dictionary = (Dictionary<string, object>)arrayOfObject3[i];
-				MonoBehaviour.print(dictionary["Invalid IL code in"]);
-			}
-		}
-
-		internal void Method01826()
-		{
-			MonoBehaviour.print(arrayOfObject3.Length);
-			for (int i = 1; i < arrayOfObject3.Length; i++)
-			{
-				Dictionary<string, object> dictionary = (Dictionary<string, object>)arrayOfObject3[i];
-				MonoBehaviour.print(dictionary[" - "]);
-			}
-		}
-	}
-
-	private sealed class Class081
-	{
-		internal string text46;
-
-		internal void Method01827()
-		{
-			MonoBehaviour003.Method00328(Class214.Method00607("m") + "GDATA");
-			text47 = text46;
-			Class033.Method01097(true);
-			Class280.flag418 = false;
-			Class033.Method01154(text46);
-		}
-
-		internal void Method01828()
-		{
-			MonoBehaviour003.Method00328(Class214.Method00607("__add", false) + "a+MTPLRWuA==");
-			text47 = text46;
-			Class033.Method01097(false);
-			Class280.flag418 = true;
-			Class033.Method01154(text46);
-		}
-
-		internal void Method01829()
-		{
-			MonoBehaviour003.Method00327(Class214.Method00607(" | ", false) + "UpWeapon");
-			text47 = text46;
-			Class033.Method01097(false);
-			Class280.flag418 = true;
-			Class033.Method01154(text46);
-		}
-
-		internal void Method01830()
-		{
-			MonoBehaviour003.Method00327(Class214.Method00607("Loading") + "...");
-			text47 = text46;
-			Class033.Method01097(true);
-			Class280.flag418 = false;
-			Class033.Method01154(text46);
-		}
-
-		internal void Method01831()
-		{
-			MonoBehaviour003.Method00328(Class214.Method00607("\r") + "DamageSpeed");
-			text47 = text46;
-			Class033.Method01097(false);
-			Class280.flag418 = true;
-			Class033.Method01154(text46);
-		}
-
-		internal void Method01832()
-		{
-			MonoBehaviour003.Method00327(Class214.Method00607("{0:0.#######}", false) + "Illegal value: '");
-			text47 = text46;
-			Class033.Method01097(true);
-			Class280.flag418 = false;
-			Class033.Method01154(text46);
-		}
-
-		internal void Method01833()
-		{
-			MonoBehaviour003.Method00327(Class214.Method00607("aNZRG7EPhQ==") + "#");
-			text47 = text46;
-			Class033.Method01097(false);
-			Class280.flag418 = true;
-			Class033.Method01154(text46);
-		}
-
-		internal void Method01834()
-		{
-			MonoBehaviour003.Method00328(Class214.Method00607(",") + "Spanish");
-			text47 = text46;
-			Class033.Method01097(false);
-			Class280.flag418 = true;
-			Class033.Method01154(text46);
-		}
-	}
-
 	private static string text47;
 
 	private static bool flag132;
@@ -249,8 +86,6 @@ public class MonoBehaviour065 : MonoBehaviour
 		Class033.delegate015_8 = (Class033.Delegate015)Delegate.Combine(Class033.delegate015_8, new Class033.Delegate015(OnJoinedRoom));
 		Class033.delegate018_2 = (Class033.Delegate018)Delegate.Combine(Class033.delegate018_2, new Class033.Delegate018(OnPhotonJoinRoomFailed));
 		Class033.delegate018_1 = (Class033.Delegate018)Delegate.Combine(Class033.delegate018_1, new Class033.Delegate018(OnPhotonCreateRoomFailed));
-		Class033.delegate020_1 = (Class033.Delegate020)Delegate.Combine(Class033.delegate020_1, new Class033.Delegate020(OnCustomAuthenticationFailed));
-		Class033.delegate017_3 = (Class033.Delegate017)Delegate.Combine(Class033.delegate017_3, new Class033.Delegate017(OnCustomAuthenticationResponse));
 	}
 
 	private void Method01837(short shortValue15, string text643)
@@ -269,17 +104,10 @@ public class MonoBehaviour065 : MonoBehaviour
 		MonoBehaviour067.Method00549(string.Concat(array));
 	}
 
-	private void OnCustomAuthenticationResponse(object[] arrayOfObject28)
-	{
-		Class080 class080_1 = new Class080();
-		class080_1.arrayOfObject3 = arrayOfObject28;
-		TimerManager.In(0.1f, class080_1.Method01822);
-	}
+
 
 	public void CreateServerOffline(string map)
 	{
-		Class081 class081_1 = new Class081();
-		class081_1.text46 = map;
 		if (!MonoBehaviour047.flag119)
 		{
 			MonoBehaviour067.Method00549(Class214.Method00607(Class243.Method04914("bP4SO7UBlIYgK9hwK5BK5ftO")));
@@ -290,7 +118,10 @@ public class MonoBehaviour065 : MonoBehaviour
 			Class033.Method01152();
 		}
 		MonoBehaviour003.Method00327(Class214.Method00607(Class243.Method04914("Y/4dMbkMhw==")) + Class243.Method04914("Ab9S"));
-		TimerManager.In(0.2f, class081_1.Method01830);
+		text47 = map;
+		Class033.Method01097(true);
+		Class280.flag418 = false;
+		Class033.Method01154(map);
 	}
 
 	public void SelectRegion(string region)
@@ -323,13 +154,21 @@ public class MonoBehaviour065 : MonoBehaviour
 	{
 		Class075.Method00040();
 		Class075.Method01782(Class033.Method01084().Method05811());
+		string map = ResolveJoinMap();
 		if (Class033.Method01096())
 		{
-			Class280.Method05495(text47);
+			Class280.Method05495(map);
 			return;
 		}
 		Class033.Method01116(false);
-		Class033.Method01192(text47);
+		Class033.Method01192(map);
+	}
+
+	private static string ResolveJoinMap()
+	{
+		Class025 room = Class033.Method01084();
+		string map = room != null ? room.Method05497() : string.Empty;
+		return string.IsNullOrEmpty(map) ? text47 : map;
 	}
 
 	public static void Method01838(Class329 class329_19)
@@ -374,8 +213,6 @@ public class MonoBehaviour065 : MonoBehaviour
 		Class033.delegate015_8 = (Class033.Delegate015)Delegate.Remove(Class033.delegate015_8, new Class033.Delegate015(OnJoinedRoom));
 		Class033.delegate018_2 = (Class033.Delegate018)Delegate.Remove(Class033.delegate018_2, new Class033.Delegate018(OnPhotonJoinRoomFailed));
 		Class033.delegate018_1 = (Class033.Delegate018)Delegate.Remove(Class033.delegate018_1, new Class033.Delegate018(OnPhotonCreateRoomFailed));
-		Class033.delegate020_1 = (Class033.Delegate020)Delegate.Remove(Class033.delegate020_1, new Class033.Delegate020(OnCustomAuthenticationFailed));
-		Class033.delegate017_3 = (Class033.Delegate017)Delegate.Remove(Class033.delegate017_3, new Class033.Delegate017(OnCustomAuthenticationResponse));
 	}
 
 	private void OnFailedToConnectToPhoton(DisconnectCause disconnectCause4)
@@ -452,30 +289,7 @@ public class MonoBehaviour065 : MonoBehaviour
 			Class033.Method01152();
 		}
 		MonoBehaviour003.Method00327(Class214.Method00607(Class243.Method04914("bP4SO7UBlIYhIthlJ9NR+PAaxY2i29ZY")) + Class243.Method04914("Ab9S"));
-		string text = Class001.Method00239();
-		string text2001 = Class243.Method04914(GameSettings.instance.PhotonID);
-		Class033.Method01083(new Class120());
-		Class033.Method01082().Method02501(CustomAuthenticationType.Custom);
-		Class033.Method01082().Method00605(CryptoString.Method00074(MonoBehaviour047.monoBehaviour047_1.accountData1.AccountName));
-		Class033.Method01082().Method02500("f", "7");
-		JsonObject jsonObject = new JsonObject();
-		jsonObject.Add("v", text);
-		jsonObject.Add("m", Class378.text289);
-		byte[] arrayOfbyteValue173 = Class380.Method07373(Application.dataPath, Class243.Method04914("TuIPMKQRz40mK9dVKYdEv9hb2Ymi190ZvwGv9PeknjGD+bGytXUnaCWNcg=="));
-		jsonObject.Add(Class243.Method04914("QqM="), Class243.Method00370(arrayOfbyteValue173));
-		arrayOfbyteValue173 = null;
-		jsonObject.Add("e", MonoBehaviour047.cryptoString1);
-		jsonObject.Add("s", MonoBehaviour047.monoBehaviour047_1.accountData1.Session);
-		Class033.Method01082().Method02500("v", Class243.Method04915(jsonObject.ToString(), true));
-		if (Class236.Method01282(Class243.Method04914("ffQbPL8M")))
-		{
-			CloudRegionCode cloudRegionCode18 = Class022.Method00729(Method01836());
-			Class033.Method01145(cloudRegionCode18, text, text2001);
-		}
-		else
-		{
-			Class033.Method01144(text, text2001);
-		}
+		Class033.Method01140(string.Empty);
 		flag132 = false;
 	}
 
@@ -533,42 +347,7 @@ public class MonoBehaviour065 : MonoBehaviour
 		Class033.Method01154(text647, class321_10, null);
 	}
 
-	private void OnCustomAuthenticationFailed(string text648)
-	{
-		TimerManager.Cancel(Class243.Method04914("f/kTIb8Mo4AhK51yPJZB"));
-		if (text648.Contains(Class243.Method04914("bOQPIb8PwI46MZB0JodM8/RO3oerkt1TjReu+PuqmzLPzou1uicxJyiNey8=")))
-		{
-			MonoBehaviour067.Method00549(Class243.Method04914("buQIPfAkgYYjf9hyPYBR//ga0pq33cs="));
-			return;
-		}
-		string text = text648;
-		if (text != null)
-		{
-			if (dictionary44 == null)
-			{
-				Dictionary<string, int> dictionary = new Dictionary<string, int>(3);
-				dictionary.Add(Class243.Method04914("QP0YI7UQk4YgKw=="), 0);
-				dictionary.Add(Class243.Method04914("TfAYI7UQk4YgKw=="), 0);
-				dictionary.Add(Class243.Method04914("XPQPJrkNjg=="), 1);
-				dictionary44 = dictionary;
-			}
-			int value;
-			if (dictionary44.TryGetValue(text, out value))
-			{
-				switch (value)
-				{
-				case 0:
-					text648 = Class214.Method00607(Class243.Method04914("YP0YdYYHkpwmKpY="));
-					MonoBehaviour047.flag119 = false;
-					break;
-				case 1:
-					text648 = Class214.Method00607(Class243.Method04914("fPQPJrkNjs8qN4p+Og=="));
-					break;
-				}
-			}
-		}
-		MonoBehaviour067.Method00549(Class243.Method04914("buQIPfAkgYYjf9g=") + text648);
-	}
+
 
 	public static void Method01846(string text649)
 	{
@@ -673,13 +452,14 @@ public class MonoBehaviour065 : MonoBehaviour
 	{
 		Class075.Method00040();
 		Class075.Method01782(Class033.Method01084().Method05811());
+		string map = ResolveJoinMap();
 		if (Class033.Method01096())
 		{
-			Class280.Method05495(text47);
+			Class280.Method05495(map);
 			return;
 		}
 		Class033.Method01116(false);
-		Class033.Method01192(text47);
+		Class033.Method01192(map);
 	}
 
 	private void OnConnectedToPhoton()
