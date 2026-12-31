@@ -74,7 +74,6 @@ public class MonoBehaviour288 : MonoBehaviour
 				break;
 			case 4u:
 				monoBehaviour288_1.monoBehaviour419_138.Method03820("100%");
-				MonoBehaviour086.Method02270(Class198.flag300);
 				Class280.Method05495("GDPR");
 				number593 = -1;
 				goto default;

@@ -84,7 +84,6 @@ GameObject:
   m_Component:
   - 4: {fileID: 9}
   - 114: {fileID: 32}
-  - 114: {fileID: 31}
   - 114: {fileID: 30}
   - 114: {fileID: 33}
   m_Layer: 0
@@ -487,17 +486,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e4d6679d02a6261ed1821b8b3348033a, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
---- !u!114 &31
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_PrefabParentObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 0}
-  m_GameObject: {fileID: 1}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f95f801df1b9a1c8f5949f0bc19492b8, type: 3}
   m_Name:
   m_EditorClassIdentifier:
 --- !u!114 &32

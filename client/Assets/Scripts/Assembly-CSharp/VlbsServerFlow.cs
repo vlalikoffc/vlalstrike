@@ -205,7 +205,10 @@ public sealed partial class VlbsServerFlow : MonoBehaviour
         MonoBehaviour005.Method00376("AccountConnected");
         MonoBehaviour005.Method00376("AccountUpdate");
         VlbsSocialGateway.RefreshAll();
-        VlbsRoomGateway.Preload();
+        if (!Class033.Method01140(string.Empty))
+        {
+            Debug.LogError("[VLBS] Room attach failed after authentication");
+        }
         MonoBehaviour096.Method00006();
         AuthPanel.Hide();
         AddServerPanel.Hide();

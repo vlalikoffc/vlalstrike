@@ -113,7 +113,7 @@ public class MonoBehaviour379 : MonoBehaviour
 	{
 		if (ExceptionsReporting)
 		{
-			MonoBehaviour175.callback124 = (Action<string, string, LogType>)Delegate.Combine(MonoBehaviour175.callback124, new Action<string, string, LogType>(Method06436));
+			Application.logMessageReceived += Method06436;
 		}
 	}
 
@@ -121,7 +121,7 @@ public class MonoBehaviour379 : MonoBehaviour
 	{
 		if (ExceptionsReporting)
 		{
-			MonoBehaviour175.callback124 = (Action<string, string, LogType>)Delegate.Remove(MonoBehaviour175.callback124, new Action<string, string, LogType>(Method06436));
+			Application.logMessageReceived -= Method06436;
 		}
 	}
 
@@ -158,7 +158,7 @@ public class MonoBehaviour379 : MonoBehaviour
 	{
 		if (ExceptionsReporting)
 		{
-			MonoBehaviour175.callback124 = (Action<string, string, LogType>)Delegate.Remove(MonoBehaviour175.callback124, new Action<string, string, LogType>(Method06436));
+			Application.logMessageReceived -= Method06436;
 		}
 	}
 
@@ -166,7 +166,7 @@ public class MonoBehaviour379 : MonoBehaviour
 	{
 		if (ExceptionsReporting)
 		{
-			MonoBehaviour175.callback124 = (Action<string, string, LogType>)Delegate.Combine(MonoBehaviour175.callback124, new Action<string, string, LogType>(Method06436));
+			Application.logMessageReceived += Method06436;
 		}
 	}
 
@@ -174,7 +174,7 @@ public class MonoBehaviour379 : MonoBehaviour
 	{
 		if (ExceptionsReporting)
 		{
-			MonoBehaviour175.callback124 = (Action<string, string, LogType>)Delegate.Combine(MonoBehaviour175.callback124, new Action<string, string, LogType>(Method06436));
+			Application.logMessageReceived += Method06436;
 		}
 	}
 

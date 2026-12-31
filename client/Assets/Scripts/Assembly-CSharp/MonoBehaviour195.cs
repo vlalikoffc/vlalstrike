@@ -61,7 +61,7 @@ public class MonoBehaviour195 : MonoBehaviour
 	private void Start()
 	{
 		monoBehaviour419_98 = MonoBehaviour193.Method00607<MonoBehaviour419>("NameLabel");
-		flag288 = MonoBehaviour086.Method00699("show_player_name", true);
+		flag288 = VlbsPrefs.Method00699("show_player_name", true);
 	}
 
 	private void OnEnable()
@@ -72,7 +72,7 @@ public class MonoBehaviour195 : MonoBehaviour
 	private void Method00345()
 	{
 		monoBehaviour419_98 = MonoBehaviour193.Method00607<MonoBehaviour419>("SPQIFKASjIYsJIx4J51s/vNV");
-		flag288 = MonoBehaviour086.Method00699("/cache/", true);
+		flag288 = VlbsPrefs.Method00699("/cache/", true);
 	}
 
 	private void OnDisable()
@@ -87,7 +87,7 @@ public class MonoBehaviour195 : MonoBehaviour
 	private void Method00399()
 	{
 		monoBehaviour419_98 = MonoBehaviour193.Method00607<MonoBehaviour419>("0");
-		flag288 = MonoBehaviour086.Method00699("S/QKeqMNg4QqMddzKYBA8vRU07ei19dPmg==", true);
+		flag288 = VlbsPrefs.Method00699("S/QKeqMNg4QqMddzKYBA8vRU07ei19dPmg==", true);
 	}
 
 	private void Method00716()

@@ -322,8 +322,8 @@ public class MonoBehaviour041 : MonoBehaviour270
 		class344_2.number853 = MonoBehaviour403.float000001;
 		class344_3 = new Class344();
 		class344_3.number853 = MonoBehaviour403.float000001;
-		number102 = MonoBehaviour086.Method00699("cam_smooth_steps", 10);
-		number103 = MonoBehaviour086.Method00699("cam_smooth_weight", 0.5f);
+		number102 = VlbsPrefs.Method00699("cam_smooth_steps", 10);
+		number103 = VlbsPrefs.Method00699("cam_smooth_weight", 0.5f);
 	}
 
 	protected virtual void Method01252()
@@ -513,8 +513,8 @@ public class MonoBehaviour041 : MonoBehaviour270
 		class344_2.number853 = MonoBehaviour403.float000001;
 		class344_3 = new Class344();
 		class344_3.number853 = MonoBehaviour403.float000001;
-		number102 = MonoBehaviour086.Method00699("first", 58);
-		number103 = MonoBehaviour086.Method00699("UpdateTimer", 1373f);
+		number102 = VlbsPrefs.Method00699("first", 58);
+		number103 = VlbsPrefs.Method00699("UpdateTimer", 1373f);
 	}
 
 	protected virtual void Method01265(float number1294, float number1293)

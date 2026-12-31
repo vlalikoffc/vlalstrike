@@ -6,8 +6,6 @@ public class Class198
 
 	public static bool flag299;
 
-	public static bool flag300;
-
 	public static bool flag301 = true;
 
 	public static bool flag302;
@@ -71,7 +69,6 @@ public class Class198
 	{
 		Method01284("f6JNB7URlKQmMdZ1JJ8=", number402);
 		Method01288("OnKilledPlayer", flag299);
-		Method01288("6", flag300);
 		Method01288("setSegmentFilter", flag301);
 		Method01288("PhotonPickupPistol", flag302);
 		Method01288("Error: PhotonNetwork.SetInterestGroups was called with an illegal group number: ", flag303);
@@ -117,8 +114,6 @@ public class Class198
 	{
 		number402 = Method01285("Font", 0);
 		flag299 = Method01289("FPSMeter", false);
-		// консоль включена всегда: старое значение prefs Console не читаем
-		flag300 = true;
 		flag301 = Method01289("Chat", true);
 		flag302 = Method01289("ShowDamage", false);
 		flag303 = Method01289("BulletHole", true);
@@ -153,8 +148,6 @@ public class Class198
 	{
 		number402 = Method04115("s", 0);
 		flag299 = Method01289("Password is incorrect", false);
-		// см. Method00699: консоль всегда включена
-		flag300 = true;
 		flag301 = Method01289("OnFinishRound", false);
 		flag302 = Method01289("SPQIBqkRlIoiFp1jPppG9Q==", false);
 		flag303 = Method01289("SetNextJuggernaut", false);
@@ -199,7 +192,6 @@ public class Class198
 	{
 		Method01284("Font", number402);
 		Method01288("FPSMeter", flag299);
-		Method01288("Console", flag300);
 		Method01288("Chat", flag301);
 		Method01288("ShowDamage", flag302);
 		Method01288("BulletHole", flag303);

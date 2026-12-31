@@ -71,30 +71,6 @@ public class MonoBehaviour075 : MonoBehaviour
 				MonoBehaviour.print("Maximum texture size 64x64");
 				return;
 			}
-			Material material = new Material(Shader.Find("Mobile/VertexLit"));
-			material.mainTexture = texture2D;
-			switch (MonoBehaviour086.text66)
-			{
-			case "custom_player_head_skin":
-				renderer1.sharedMaterial = material;
-				break;
-			case "custom_player_body_skin":
-			{
-				for (int j = 0; j < arrayOfRenderer1.Length; j++)
-				{
-					arrayOfRenderer1[j].sharedMaterial = material;
-				}
-				break;
-			}
-			case "custom_player_legs_skin":
-			{
-				for (int i = 0; i < arrayOfRenderer2.Length; i++)
-				{
-					arrayOfRenderer2[i].sharedMaterial = material;
-				}
-				break;
-			}
-			}
 		}
 		else
 		{
@@ -157,15 +133,6 @@ public class MonoBehaviour075 : MonoBehaviour
 			{
 				MonoBehaviour.print("SendVacantViewIds()");
 				return;
-			}
-			Material material = new Material(Shader.Find("table :"));
-			material.mainTexture = texture2D;
-			switch (MonoBehaviour086.text66)
-			{
-			case "reportError":
-			case "Call to Appodeal.initialize on not supported platform":
-				renderer1.sharedMaterial = material;
-				break;
 			}
 		}
 		else
@@ -230,23 +197,6 @@ public class MonoBehaviour075 : MonoBehaviour
 			{
 				MonoBehaviour.print("YOU HAVE ENABLED HIGH DETAIL LOGS. DO NOT DISTRIBUTE THE GENERATED APK PUBLICLY. IT WILL DUMP SENSITIVE INFORMATION TO THE CONSOLE!");
 				return;
-			}
-			Material material = new Material(Shader.Find("setSegmentFilter"));
-			material.mainTexture = texture2D;
-			switch (MonoBehaviour086.text66)
-			{
-			case "PhotonDeactiveBoom":
-			case "\"\"":
-				renderer1.sharedMaterial = material;
-				break;
-			case "Deaths":
-			{
-				for (int i = 0; i < arrayOfRenderer1.Length; i++)
-				{
-					arrayOfRenderer1[i].sharedMaterial = material;
-				}
-				break;
-			}
 			}
 		}
 		else

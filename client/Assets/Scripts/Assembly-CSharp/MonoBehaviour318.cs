@@ -49,7 +49,7 @@ public class MonoBehaviour318 : MonoBehaviour
 		monoBehaviour318_1 = this;
 		camera21 = (Camera)base.GetComponent<Camera>();
 		number669 = 60f;
-		flag445 = MonoBehaviour086.Method00699("weapon_left_hand", false);
+		flag445 = VlbsPrefs.Method00699("weapon_left_hand", false);
 		if (flag445)
 		{
 			camera21.projectionMatrix *= Matrix4x4.Scale(new Vector3(-1f, 1f, 1f));

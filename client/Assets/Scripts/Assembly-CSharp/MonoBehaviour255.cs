@@ -264,7 +264,7 @@ public class MonoBehaviour255 : MonoBehaviour
 	{
 		monoBehaviour255_1 = this;
 		Class183.Method03784("PhotonChatNewLine", Method04842);
-		number512 = Mathf.Clamp(MonoBehaviour086.Method00699("chat_show_duration", 8f), 1f, 20f);
+		number512 = Mathf.Clamp(VlbsPrefs.Method00699("chat_show_duration", 8f), 1f, 20f);
 	}
 
 	[CompilerGenerated]

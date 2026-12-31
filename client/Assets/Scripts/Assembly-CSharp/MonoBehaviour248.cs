@@ -23,7 +23,7 @@ public class MonoBehaviour248 : MonoBehaviour
 	{
 		MonoBehaviour005.Method00372("OnSettings", Method00827);
 		Method00827();
-		flag380 = MonoBehaviour086.Method00699("show_all_stats", false);
+		flag380 = VlbsPrefs.Method00699("show_all_stats", false);
 	}
 
 	private void Method03826()
@@ -179,6 +179,6 @@ public class MonoBehaviour248 : MonoBehaviour
 	{
 		MonoBehaviour005.Method00372("else if (!mAnchorsCached)", Method00827);
 		Method00827();
-		flag380 = MonoBehaviour086.Method00699("PhotonSetDataTopList", true);
+		flag380 = VlbsPrefs.Method00699("PhotonSetDataTopList", true);
 	}
 }

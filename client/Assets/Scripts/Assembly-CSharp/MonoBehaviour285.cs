@@ -36,8 +36,6 @@ public class MonoBehaviour285 : MonoBehaviour
 
 	public MonoBehaviour022 monoBehaviour022_13;
 
-	public MonoBehaviour022 monoBehaviour022_14;
-
 	public MonoBehaviour022 monoBehaviour022_15;
 
 	public MonoBehaviour022 monoBehaviour022_16;
@@ -71,8 +69,6 @@ public class MonoBehaviour285 : MonoBehaviour
 		Class198.number402 = 0;
 		Class198.flag299 = false;
 		Class198.flag301 = true;
-		Class198.flag300 = false;
-		Method05265();
 		Class198.flag302 = false;
 		Class198.flag303 = true;
 		Class198.flag304 = true;
@@ -103,8 +99,6 @@ public class MonoBehaviour285 : MonoBehaviour
 		Class198.number402 = number591;
 		Class198.flag299 = monoBehaviour022_12.Method00578();
 		Class198.flag301 = monoBehaviour022_13.Method00578();
-		Class198.flag300 = monoBehaviour022_14.Method00578();
-		Method05265();
 		Class198.flag302 = monoBehaviour022_15.Method00578();
 		Class198.flag303 = monoBehaviour022_16.Method00578();
 		Class198.flag304 = monoBehaviour022_17.Method00578();
@@ -380,11 +374,6 @@ public class MonoBehaviour285 : MonoBehaviour
 		monoBehaviour419_183.Method03820(text + "SetParent" + text2.Split(array)[1]);
 	}
 
-	private void Method05265()
-	{
-		MonoBehaviour086.Method02270(Class198.flag300);
-	}
-
 	private void Method00699()
 	{
 		Class198.Method00699();
@@ -394,8 +383,6 @@ public class MonoBehaviour285 : MonoBehaviour
 		monoBehaviour419_134.Method03820(Class214.Method00607("Language") + ": " + Class214.Method00607("LanguageType"));
 		monoBehaviour022_12.Method00577(Class198.flag299);
 		monoBehaviour022_13.Method00577(Class198.flag301);
-		monoBehaviour022_14.Method00577(Class198.flag300);
-		Method05265();
 		monoBehaviour022_15.Method00577(Class198.flag302);
 		monoBehaviour022_16.Method00577(Class198.flag303);
 		monoBehaviour022_17.Method00577(Class198.flag304);

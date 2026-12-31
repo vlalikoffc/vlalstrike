@@ -971,8 +971,8 @@ public class MonoBehaviour371 : MonoBehaviour270
 		}
 		if (!flag529)
 		{
-			number788 = MonoBehaviour086.Method00699("weapon_fov", 0f);
-			flag530 = MonoBehaviour086.Method00699("weapon_bobup", true);
+			number788 = VlbsPrefs.Method00699("weapon_fov", 0f);
+			flag530 = VlbsPrefs.Method00699("weapon_bobup", true);
 			flag529 = true;
 		}
 	}

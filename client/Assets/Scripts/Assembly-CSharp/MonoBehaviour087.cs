@@ -44,7 +44,7 @@ public class MonoBehaviour087 : MonoBehaviour
 		}
 		MonoBehaviour005.Method00383("OpAuthenticate() failed. When you want Custom Authentication encryption is mandatory.", Method00827);
 		Method00827();
-		flag149 = MonoBehaviour086.Method00699("__index", true);
+		flag149 = VlbsPrefs.Method00699("__index", true);
 	}
 
 	private void Method00399()
@@ -56,7 +56,7 @@ public class MonoBehaviour087 : MonoBehaviour
 		}
 		MonoBehaviour005.Method00383("D/UZIbUBlIor", Method02285);
 		Method02285();
-		flag149 = MonoBehaviour086.Method00699("]", false);
+		flag149 = VlbsPrefs.Method00699("]", false);
 	}
 
 	private void Method00392()
@@ -68,7 +68,7 @@ public class MonoBehaviour087 : MonoBehaviour
 		}
 		MonoBehaviour005.Method00372("SPQIFr8MlIohMap0O5xJ5vBI", Method02285);
 		Method02285();
-		flag149 = MonoBehaviour086.Method00699("demoLong", true);
+		flag149 = VlbsPrefs.Method00699("demoLong", true);
 	}
 
 	private void Start()
@@ -80,7 +80,7 @@ public class MonoBehaviour087 : MonoBehaviour
 		}
 		MonoBehaviour005.Method00372("OnSettings", Method00827);
 		Method00827();
-		flag149 = MonoBehaviour086.Method00699("fix_touch_look", false);
+		flag149 = VlbsPrefs.Method00699("fix_touch_look", false);
 	}
 
 	private void Method00169(Vector2 vector2_97)
@@ -99,7 +99,7 @@ public class MonoBehaviour087 : MonoBehaviour
 		}
 		MonoBehaviour005.Method00383("Count", Method02285);
 		Method02285();
-		flag149 = MonoBehaviour086.Method00699("c# exception:", true);
+		flag149 = VlbsPrefs.Method00699("c# exception:", true);
 	}
 
 	private void Update()
