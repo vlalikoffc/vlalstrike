@@ -70,16 +70,17 @@ internal sealed class VlbsMatchTransport
         {
             return 0;
         }
-        int[] targets = eventProps[(byte)252] as int[];
-        if (targets == null || targets.Length == 0)
+        object rawTargets;
+        if (!eventProps.TryGetValue((byte)252, out rawTargets))
         {
             return 0;
         }
-        if (targets.Length == 1)
+        int[] targets = rawTargets as int[];
+        if (targets == null || targets.Length != 1)
         {
-            return _roomState.AccountIdForActor(targets[0]);
+            return 0;
         }
-        return 0;
+        return _roomState.AccountIdForActor(targets[0]);
     }
 
     private void Subscribe()
