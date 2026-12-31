@@ -137,9 +137,6 @@ internal sealed class VlbsRoomState
         _accounts[LocalActorId] = VlbsClient.Instance.AccountId;
         int masterActor = MasterActorOf(detail);
         _masterActorId = masterActor;
-        VlbsProps roomProps = BuildRoomProps(summary, null);
-        _lastRoomPropsKey = VlbsEventCodecKey(roomProps);
-        _peer.VlbsApplyJoin(detail, roomProps, LocalActorId, masterActor, _accounts);
         for (int i = 0; i < detail.Players.Length; i++)
         {
             VlbsRoomPlayer player = detail.Players[i];
@@ -147,6 +144,9 @@ internal sealed class VlbsRoomState
             _accounts[actorId] = player.AccountId;
             _players[actorId] = player.Name ?? string.Empty;
         }
+        VlbsProps roomProps = BuildRoomProps(summary, null);
+        _lastRoomPropsKey = VlbsEventCodecKey(roomProps);
+        _peer.VlbsApplyJoin(detail, roomProps, LocalActorId, masterActor, _accounts);
     }
 
     private void SyncDetail(VlbsRoomDetail detail)
@@ -241,6 +241,7 @@ internal sealed class VlbsRoomState
         props["c3"] = summary.C3 ?? string.Empty;
         props["g"] = summary.Mode;
         props["o"] = (byte)summary.OnlyWeaponId;
+        props[byte.MaxValue] = summary.MaxPlayers;
         if (extra != null)
         {
             foreach (KeyValuePair<object, object> pair in extra)

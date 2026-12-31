@@ -1351,7 +1351,7 @@ internal class Class378 : Class175, IVlbsPeerListener
 		}
 		int num = -1;
 		Class012 class012_215 = null;
-		if (eventData1.Parameters.ContainsKey(254))
+		if (eventData1.ContainsKey((byte)254))
 		{
 			num = (int)eventData1[254];
 			class012_215 = Method07293(num);
@@ -1361,7 +1361,7 @@ internal class Class378 : Class175, IVlbsPeerListener
 		{
 		case 209:
 		{
-			int[] array2 = (int[])eventData1.Parameters[245];
+			int[] array2 = (int[])eventData1[(byte)245];
 			int num5 = array2[0];
 			int num6 = array2[1];
 			MonoBehaviour346 jJIJIJIIIIIIJJJIIIIJIJIJIJJIIIIIIJIIIIJJJJIJJIJ2 = MonoBehaviour346.Method00589(num5);
@@ -1404,7 +1404,7 @@ internal class Class378 : Class175, IVlbsPeerListener
 		}
 		case 210:
 		{
-			int[] array = (int[])eventData1.Parameters[245];
+			int[] array = (int[])eventData1[(byte)245];
 			if (Class033.photonLogLevel1 >= PhotonLogLevel.Informational)
 			{
 				Debug.Log("Ev OwnershipTransfer. ViewID " + array[0] + " to: " + array[1] + " Time: " + Environment.TickCount % 1000);
@@ -1636,7 +1636,7 @@ internal class Class378 : Class175, IVlbsPeerListener
 			text291 = Method01082().Method02508();
 			break;
 		case 212:
-			if ((bool)eventData1.Parameters[245])
+			if ((bool)eventData1[(byte)245])
 			{
 				Class033.Method01191(Class174.Method03545());
 			}
@@ -2631,7 +2631,11 @@ internal class Class378 : Class175, IVlbsPeerListener
 		}
 		else
 		{
-			if (class012_185.Method00620() != monoBehaviour346_21.number729 && (!monoBehaviour346_21.flag487 || monoBehaviour346_21.number729 == 0) && monoBehaviour346_21.number732 == -1)
+			if (class012_185 == null)
+			{
+				Debug.LogWarning("Received OnSerialization for view ID " + num + " with unknown sender actor; owner left unchanged.");
+			}
+			else if (class012_185.Method00620() != monoBehaviour346_21.number729 && (!monoBehaviour346_21.flag487 || monoBehaviour346_21.number729 == 0) && monoBehaviour346_21.number732 == -1)
 			{
 				monoBehaviour346_21.number729 = class012_185.Method00620();
 			}
@@ -2908,9 +2912,9 @@ internal class Class378 : Class175, IVlbsPeerListener
 			return;
 		}
 		bool flag = class012_218.Method00614();
-		if (eventData2.Parameters.ContainsKey(233))
+		if (eventData2.ContainsKey((byte)233))
 		{
-			class012_218.Method00588((bool)eventData2.Parameters[233]);
+			class012_218.Method00588((bool)eventData2[(byte)233]);
 			if (class012_218.Method00614() != flag)
 			{
 				Method07326(PhotonNetworkingMessage.OnPhotonPlayerActivityChanged, class012_218);
@@ -2921,7 +2925,7 @@ internal class Class378 : Class175, IVlbsPeerListener
 				return;
 			}
 		}
-		if (eventData2.Parameters.ContainsKey(203))
+		if (eventData2.ContainsKey((byte)203))
 		{
 			if ((int)eventData2[203] != 0)
 			{
@@ -3296,8 +3300,9 @@ internal class Class378 : Class175, IVlbsPeerListener
 		Method07291(room);
 		Method07337(ClientState.Joined);
 		dictionary131 = new Dictionary<int, Class012>();
-		string localName = VlbsClient.Instance.DisplayName ?? string.Empty;
+		string localName = ResolveLocalName(detail, localActorId);
 		Class012 local = new Class012(true, localActorId, localName);
+		local.Method00591(localName);
 		Method07286(local);
 		local.Method00592(localActorId);
 		dictionary131[localActorId] = local;
@@ -3310,7 +3315,9 @@ internal class Class378 : Class175, IVlbsPeerListener
 				continue;
 			}
 			string name = actorId == localActorId ? localName : (player.Name ?? string.Empty);
-			dictionary131[actorId] = new Class012(actorId == localActorId, actorId, name);
+			Class012 actor = new Class012(actorId == localActorId, actorId, name);
+			actor.Method00591(name);
+			dictionary131[actorId] = actor;
 		}
 		Method07305();
 		room.Method00786(masterActorId);
@@ -3321,7 +3328,9 @@ internal class Class378 : Class175, IVlbsPeerListener
 			{
 				if (!dictionary131.ContainsKey(pair.Key) && pair.Key != localActorId)
 				{
-					dictionary131[pair.Key] = new Class012(false, pair.Key, string.Empty);
+					Class012 stub = new Class012(false, pair.Key, string.Empty);
+					stub.Method00591(string.Empty);
+					dictionary131[pair.Key] = stub;
 				}
 			}
 			Method07305();
@@ -3357,13 +3366,38 @@ internal class Class378 : Class175, IVlbsPeerListener
 
 	internal void VlbsPlayerJoined(int actorId, string name)
 	{
-		if (dictionary131.ContainsKey(actorId))
+		string actorName = name ?? string.Empty;
+		Class012 existing = Method07293(actorId);
+		if (existing != null)
 		{
+			if (!string.IsNullOrEmpty(actorName))
+			{
+				existing.Method00591(actorName);
+			}
 			return;
 		}
-		Class012 actor = new Class012(false, actorId, name ?? string.Empty);
+		Class012 actor = new Class012(false, actorId, actorName);
+		actor.Method00591(actorName);
 		Method07297(actorId, actor);
 		Method07326(PhotonNetworkingMessage.OnPhotonPlayerConnected, actor);
+	}
+
+	private static string ResolveLocalName(VlbsRoomDetail detail, int localActorId)
+	{
+		string displayName = VlbsClient.Instance.DisplayName ?? string.Empty;
+		if (!string.IsNullOrEmpty(displayName))
+		{
+			return displayName;
+		}
+		for (int i = 0; i < detail.Players.Length; i++)
+		{
+			VlbsRoomPlayer player = detail.Players[i];
+			if (VlbsRoomState.ActorFromAccount(player.AccountId) == localActorId)
+			{
+				return player.Name ?? string.Empty;
+			}
+		}
+		return string.Empty;
 	}
 
 	internal void VlbsPlayerLeft(int actorId)
