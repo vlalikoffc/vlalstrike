@@ -7,7 +7,7 @@ public sealed partial class VlbsClient
 {
     internal bool SendRoomRequest(VlbsRoomAction action, int roomId, int targetAccountId, bool open,
         string password, VlbsRoomFilter filter, VlbsRoomSettings settings,
-        Action<VlbsRoomResponse> onResponse, Action<VlbsClientError> onError)
+        Action<VlbsRoomResponse> onResponse, Action<VlbsClientError> onError, string roomName = "")
     {
         if (!IsReady || _peer == null || _net == null)
         {
@@ -23,6 +23,7 @@ public sealed partial class VlbsClient
             RequestId = requestId,
             Action = (byte)action,
             RoomId = roomId,
+            RoomName = roomName ?? string.Empty,
             TargetAccountId = targetAccountId,
             Open = open,
             Password = password ?? string.Empty,

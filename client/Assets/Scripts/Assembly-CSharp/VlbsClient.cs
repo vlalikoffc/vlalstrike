@@ -94,6 +94,7 @@ public sealed partial class VlbsClient : MonoBehaviour
         DontDestroyOnLoad(gameObject);
         _net = new NetManager(this, null)
         {
+            ChannelsCount = 3,
             UnconnectedMessagesEnabled = true,
             IPv6Enabled = false,
             UpdateTime = 15,
@@ -163,6 +164,7 @@ public sealed partial class VlbsClient : MonoBehaviour
         VlbsSocialStore.Reset();
         VlbsChatGateway.Clear();
         VlbsRoomStore.Reset();
+        ResetMatch();
         if (_state != ClientState.Idle)
         {
             DropConnectionState(VlbsClientError.Disconnected, false);
@@ -365,7 +367,14 @@ public sealed partial class VlbsClient : MonoBehaviour
         }
         else if (pending == null)
         {
-            FailAllPending(VlbsClientError.Internal);
+            if (error.Code == VlbsErrorCode.RelayForbidden || error.Code == VlbsErrorCode.SnapshotTooLarge)
+            {
+                HandleMatchError(error.Code);
+            }
+            else
+            {
+                FailAllPending(VlbsClientError.Internal);
+            }
         }
         if (pending != null)
         {
@@ -402,6 +411,7 @@ public sealed partial class VlbsClient : MonoBehaviour
         VlbsSocialStore.Reset();
         VlbsChatGateway.Clear();
         VlbsRoomStore.Reset();
+        ResetMatch();
         FailPending(reason);
         FailAllPending(reason);
         if (peer != null && _net != null)

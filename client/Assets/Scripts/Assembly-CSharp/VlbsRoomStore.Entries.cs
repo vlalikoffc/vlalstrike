@@ -202,7 +202,34 @@ public static partial class VlbsRoomStore
             && left.MasterAccountId == right.MasterAccountId
             && left.Revision == right.Revision
             && left.Name == right.Name
-            && left.Map == right.Map;
+            && left.Map == right.Map
+            && left.PreviousMap == right.PreviousMap
+            && left.NextMap == right.NextMap
+            && left.Of == right.Of
+            && left.Ml == right.Ml
+            && IntArrayEquals(left.C1, right.C1)
+            && left.C2 == right.C2
+            && left.C3 == right.C3;
+    }
+
+    private static bool IntArrayEquals(int[] left, int[] right)
+    {
+        if (ReferenceEquals(left, right))
+        {
+            return true;
+        }
+        if (left == null || right == null || left.Length != right.Length)
+        {
+            return false;
+        }
+        for (int i = 0; i < left.Length; i++)
+        {
+            if (left[i] != right[i])
+            {
+                return false;
+            }
+        }
+        return true;
     }
 
     private static bool DetailEquals(VlbsRoomDetail left, VlbsRoomDetail right)

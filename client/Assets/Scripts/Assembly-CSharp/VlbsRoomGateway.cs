@@ -35,15 +35,15 @@ public static class VlbsRoomGateway
         }, onError);
     }
 
-    public static void Join(int roomId, string password, Action<VlbsRoomDetail> onJoined, Action<string> onError)
+    public static void JoinByName(string roomName, string password, Action<VlbsRoomDetail> onJoined, Action<string> onError)
     {
-        Send(VlbsRoomAction.Join, roomId, 0, false, password ?? string.Empty, null, null, response =>
+        Send(VlbsRoomAction.Join, 0, 0, false, password ?? string.Empty, null, null, response =>
         {
             if (onJoined != null)
             {
                 onJoined(response.Room);
             }
-        }, onError);
+        }, onError, (roomName ?? string.Empty).Trim());
     }
 
     public static void QuickJoin(VlbsRoomFilter filter, Action<VlbsRoomDetail> onJoined, Action<bool, string> onDenied)
@@ -123,20 +123,57 @@ public static class VlbsRoomGateway
         }, onError);
     }
 
-    public static void StartMatch(int roomId, Action onStarted, Action<string> onError)
+    public static void Resync(int roomId, Action onOk, Action<string> onError)
     {
-        Send(VlbsRoomAction.StartMatch, roomId, 0, false, string.Empty, null, null, response =>
+        VlbsClient client = VlbsClient.Instance;
+        client.RequestResync(roomId, response =>
         {
-            if (onStarted != null)
+            if (response.Ok)
             {
-                onStarted();
+                if (onOk != null)
+                {
+                    onOk();
+                }
+                return;
+            }
+            if (onError != null)
+            {
+                onError(VlbsErrorText.For(response.ErrorCode));
+            }
+        }, error =>
+        {
+            if (onError != null)
+            {
+                onError(VlbsErrorText.For(error));
+            }
+        });
+    }
+
+    public static void SetMap(int roomId, VlbsRoomSettings settings, Action<VlbsRoomDetail> onOk, Action<string> onError)
+    {
+        Send(VlbsRoomAction.SetMap, roomId, 0, false, string.Empty, null, settings, response =>
+        {
+            if (onOk != null)
+            {
+                onOk(response.Room);
+            }
+        }, onError);
+    }
+
+    public static void TransferMaster(int roomId, int targetAccountId, Action<VlbsRoomDetail> onOk, Action<string> onError)
+    {
+        Send(VlbsRoomAction.TransferMaster, roomId, targetAccountId, false, string.Empty, null, null, response =>
+        {
+            if (onOk != null)
+            {
+                onOk(response.Room);
             }
         }, onError);
     }
 
     private static void Send(VlbsRoomAction action, int roomId, int targetAccountId, bool open,
         string password, VlbsRoomFilter filter, VlbsRoomSettings settings,
-        Action<VlbsRoomResponse> onOk, Action<string> onError)
+        Action<VlbsRoomResponse> onOk, Action<string> onError, string roomName = null)
     {
         VlbsClient client = VlbsClient.Instance;
         bool sent = client.SendRoomRequest(action, roomId, targetAccountId, open, password, filter, settings,
@@ -161,7 +198,7 @@ public static class VlbsRoomGateway
                 {
                     onError(VlbsErrorText.For(error));
                 }
-            });
+            }, roomName);
         if (!sent && onError != null)
         {
             onError(VlbsErrorText.NotConnected());

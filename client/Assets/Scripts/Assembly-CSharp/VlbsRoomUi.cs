@@ -1,4 +1,5 @@
 using System;
+using BSCM;
 using UnityEngine;
 using Vlbs.Protocol;
 
@@ -90,8 +91,8 @@ public static class VlbsRoomUi
             return;
         }
         _joinPending = true;
-        VlbsRoomGateway.Join(
-            summary.RoomId,
+        VlbsRoomGateway.JoinByName(
+            summary.Name,
             password ?? string.Empty,
             detail =>
             {
@@ -160,11 +161,6 @@ public static class VlbsRoomUi
         {
             return;
         }
-        if (customMap)
-        {
-            Toast(VlbsErrorText.For(VlbsErrorCode.CustomMapForbidden));
-            return;
-        }
         string roomName = (name ?? string.Empty).Trim();
         if (roomName.Length == 0)
         {
@@ -173,17 +169,7 @@ public static class VlbsRoomUi
         }
         int upper = mode == (byte)GameMode.Only ? VlbsConstants.MaxRoomPlayers : VlbsConstants.StandardRoomPlayers;
         int players = Mathf.Clamp(maxPlayers, VlbsConstants.MinRoomPlayers, upper);
-        VlbsRoomSettings settings = new VlbsRoomSettings
-        {
-            Name = roomName,
-            Mode = mode,
-            Map = (map ?? string.Empty).Trim(),
-            MaxPlayers = (byte)players,
-            Password = password ?? string.Empty,
-            Closed = false,
-            OnlyWeaponId = mode == (byte)GameMode.Only ? MonoBehaviour352.Method05813() : 0,
-            Bomb2 = mode == (byte)GameMode.Bomb2
-        };
+        VlbsRoomSettings settings = BuildCreateSettings(roomName, map, mode, password, players, customMap);
         _createPending = true;
         VlbsRoomGateway.Create(
             settings,
@@ -197,5 +183,45 @@ public static class VlbsRoomUi
                 _createPending = false;
                 Toast(error);
             });
+    }
+
+    private static VlbsRoomSettings BuildCreateSettings(string roomName, string map, byte mode, string password,
+        int players, bool customMap)
+    {
+        VlbsRoomSettings settings = new VlbsRoomSettings
+        {
+            Name = roomName,
+            Mode = mode,
+            Map = (map ?? string.Empty).Trim(),
+            MaxPlayers = (byte)players,
+            Password = password ?? string.Empty,
+            Closed = false,
+            OnlyWeaponId = mode == (byte)GameMode.Only ? MonoBehaviour352.Method05813() : 0,
+            Bomb2 = mode == (byte)GameMode.Bomb2,
+            Of = false,
+            Ml = 0
+        };
+        if (customMap)
+        {
+            settings.C1 = BuildCustomModes();
+            settings.C2 = Manager.hash;
+            settings.C3 = Manager.bundleUrl ?? string.Empty;
+        }
+        return settings;
+    }
+
+    private static int[] BuildCustomModes()
+    {
+        GameMode[] modes = Manager.modes;
+        if (modes == null)
+        {
+            return new int[0];
+        }
+        int[] result = new int[modes.Length];
+        for (int i = 0; i < modes.Length; i++)
+        {
+            result[i] = (int)modes[i];
+        }
+        return result;
     }
 }

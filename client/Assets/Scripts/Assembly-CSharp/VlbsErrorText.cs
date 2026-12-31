@@ -34,6 +34,9 @@ public static class VlbsErrorText
             case VlbsErrorCode.RoomPasswordRequired: return VlbsLocalization.Get("room_error_password_required");
             case VlbsErrorCode.RoomClosed: return VlbsLocalization.Get("room_error_room_closed");
             case VlbsErrorCode.InvalidRoomFilter: return VlbsLocalization.Get("room_error_invalid_filter");
+            case VlbsErrorCode.RelayForbidden: return VlbsLocalization.Get("room_error_relay_forbidden");
+            case VlbsErrorCode.SnapshotTooLarge: return VlbsLocalization.Get("room_error_snapshot_too_large");
+            case VlbsErrorCode.RoomNameTaken: return VlbsLocalization.Get("room_error_name_taken");
             case VlbsErrorCode.NotAllowed: return VlbsLocalization.Get("social_error_not_allowed");
             case VlbsErrorCode.PlayerNotFound: return VlbsLocalization.Get("social_error_player_not_found");
             case VlbsErrorCode.AlreadyFriends: return VlbsLocalization.Get("social_error_already_friends");

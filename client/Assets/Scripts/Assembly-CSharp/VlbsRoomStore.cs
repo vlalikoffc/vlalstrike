@@ -16,9 +16,17 @@ public static partial class VlbsRoomStore
 
     public static event Action RoomsChanged;
     public static event Action OwnRoomChanged;
+    public static event Action<int> OwnRoomMasterChanged;
 
     public static int OwnRoomId { get { return _ownRoomId; } }
     public static VlbsRoomDetail OwnRoom { get { return _ownRoom; } }
+    public static int OwnMasterAccountId
+    {
+        get
+        {
+            return _ownRoom != null && _ownRoom.Summary != null ? _ownRoom.Summary.MasterAccountId : 0;
+        }
+    }
     public static uint AvailableModeMask { get { return _availableModeMask; } }
     public static bool HasList { get { return _hasList; } }
 
@@ -110,6 +118,8 @@ public static partial class VlbsRoomStore
         VlbsRoomAction action = (VlbsRoomAction)response.Action;
         bool roomsChanged = false;
         bool ownChanged = false;
+        int previousRoomId = _ownRoomId;
+        int previousMaster = OwnMasterAccountId;
 
         if (action == VlbsRoomAction.List)
         {
@@ -148,6 +158,7 @@ public static partial class VlbsRoomStore
             ownChanged = SetOwnRoom(response.Room, now);
             roomsChanged |= UpsertRoom(response.Room, now);
         }
+        RaiseMasterChangedIfNeeded(previousRoomId, previousMaster);
         if (roomsChanged)
         {
             Raise(RoomsChanged);
@@ -194,12 +205,15 @@ public static partial class VlbsRoomStore
             return false;
         }
         float now = Time.unscaledTime;
+        int previousRoomId = _ownRoomId;
+        int previousMaster = OwnMasterAccountId;
         bool roomsChanged = UpsertRoom(sync.Room, now);
         bool ownChanged = false;
         if (_ownRoomId == sync.Room.Summary.RoomId)
         {
             ownChanged = SetOwnRoom(sync.Room, now);
         }
+        RaiseMasterChangedIfNeeded(previousRoomId, previousMaster);
         if (roomsChanged)
         {
             Raise(RoomsChanged);
@@ -250,6 +264,55 @@ public static partial class VlbsRoomStore
             {
                 Raise(OwnRoomChanged);
             }
+        }
+    }
+
+    public static Dictionary<string, object> BuildOwnRoomProps()
+    {
+        Dictionary<string, object> props = new Dictionary<string, object>();
+        if (_ownRoom == null || _ownRoom.Summary == null)
+        {
+            return props;
+        }
+        VlbsRoomSummary summary = _ownRoom.Summary;
+        props["s"] = summary.Map ?? string.Empty;
+        props["pm"] = summary.PreviousMap ?? string.Empty;
+        props["ns"] = summary.NextMap ?? string.Empty;
+        props["of"] = summary.Of;
+        props["ml"] = summary.Ml;
+        props["c1"] = summary.C1 != null ? (int[])summary.C1.Clone() : new int[0];
+        props["c2"] = summary.C2;
+        props["c3"] = summary.C3 ?? string.Empty;
+        return props;
+    }
+
+    private static void RaiseMasterChangedIfNeeded(int previousRoomId, int previousMaster)
+    {
+        if (previousRoomId == 0 || previousRoomId != _ownRoomId)
+        {
+            return;
+        }
+        int currentMaster = OwnMasterAccountId;
+        if (previousMaster != 0 && currentMaster != 0 && previousMaster != currentMaster)
+        {
+            RaiseMasterChanged(currentMaster);
+        }
+    }
+
+    private static void RaiseMasterChanged(int masterAccountId)
+    {
+        Action<int> handler = OwnRoomMasterChanged;
+        if (handler == null)
+        {
+            return;
+        }
+        try
+        {
+            handler(masterAccountId);
+        }
+        catch (Exception exception)
+        {
+            Debug.LogException(exception);
         }
     }
 

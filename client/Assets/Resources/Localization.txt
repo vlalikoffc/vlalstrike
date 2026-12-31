@@ -501,6 +501,9 @@ room_error_custom_map_forbidden,Custom maps are not supported,Custom-карты 
 room_error_password_required,Room password is required,Нужен пароль комнаты,Room password is required,Room password is required,Room password is required,Room password is required,Room password is required
 room_error_room_closed,Room is closed for joining,Комната закрыта для входа,Room is closed for joining,Room is closed for joining,Room is closed for joining,Room is closed for joining,Room is closed for joining
 room_error_invalid_filter,Invalid room filter,Недопустимый фильтр комнат,Invalid room filter,Invalid room filter,Invalid room filter,Invalid room filter,Invalid room filter
+room_error_relay_forbidden,Relay is not allowed,Релей запрещён,Relay is not allowed,Relay is not allowed,Relay is not allowed,Relay is not allowed,Relay is not allowed
+room_error_snapshot_too_large,Match snapshot is too large,Снимок матча слишком большой,Match snapshot is too large,Match snapshot is too large,Match snapshot is too large,Match snapshot is too large,Match snapshot is too large
+room_error_name_taken,Room name is already taken,Имя комнаты уже занято,Room name is already taken,Room name is already taken,Room name is already taken,Room name is already taken,Room name is already taken
 room_stale,List is outdated,Список устарел,List is outdated,List is outdated,List is outdated,List is outdated,List is outdated
 room_joined,You joined the room,Вы вошли в комнату,You joined the room,You joined the room,You joined the room,You joined the room,You joined the room
 room_created,Room created,Комната создана,Room created,Room created,Room created,Room created,Room created
