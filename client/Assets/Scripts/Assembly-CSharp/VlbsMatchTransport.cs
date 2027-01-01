@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using Vlbs.Protocol;
 
@@ -6,6 +7,8 @@ internal sealed class VlbsMatchTransport
 {
     public const byte MasterChangedEventCode = 208;
     public const byte InternalPropsCode = 249;
+    public const byte InstantiateEventCode = 202;
+    public const byte DestroyEventCode = 204;
 
     private Class378 _peer;
     private VlbsRoomState _roomState;
@@ -102,7 +105,7 @@ internal sealed class VlbsMatchTransport
         {
             return;
         }
-        if (relayEvent.RoomId != 0 && _roomId != 0 && relayEvent.RoomId != _roomId)
+        if (_roomId == 0 || relayEvent.RoomId != _roomId)
         {
             return;
         }
@@ -120,6 +123,76 @@ internal sealed class VlbsMatchTransport
         }
     }
 
+    internal bool DeliverCachedEvent(VlbsRelayEvent relayEvent)
+    {
+        if (relayEvent == null || _peer == null || _roomId == 0 || relayEvent.RoomId != _roomId)
+        {
+            return false;
+        }
+        if (relayEvent.EventCode != InstantiateEventCode && relayEvent.EventCode != DestroyEventCode)
+        {
+            return false;
+        }
+        VlbsClient client = VlbsClient.Instance;
+        if (client != null && relayEvent.SenderActor == (int)client.AccountId)
+        {
+            return false;
+        }
+        VlbsProps props = DecodeEventProps(relayEvent);
+        byte viewIdKey = relayEvent.EventCode == InstantiateEventCode ? (byte)7 : (byte)0;
+        int viewId = ReadViewId(props, viewIdKey);
+        MonoBehaviour346 view = _peer.Method07079(viewId);
+        if (relayEvent.EventCode == InstantiateEventCode)
+        {
+            if (view != null)
+            {
+                return false;
+            }
+        }
+        else if (view == null)
+        {
+            return false;
+        }
+        DeliverEvent(relayEvent, props);
+        return true;
+    }
+
+    internal int ReplayCachedEvents(List<VlbsRelayEvent> events, out int skipped)
+    {
+        int delivered = 0;
+        skipped = 0;
+        if (events == null)
+        {
+            return 0;
+        }
+        for (int i = 0; i < events.Count; i++)
+        {
+            VlbsRelayEvent relayEvent = events[i];
+            if (relayEvent == null)
+            {
+                continue;
+            }
+            try
+            {
+                if (DeliverCachedEvent(relayEvent))
+                {
+                    delivered++;
+                }
+                else
+                {
+                    skipped++;
+                }
+            }
+            catch (VlbsProtocolException exception)
+            {
+                skipped++;
+                Debug.LogWarning("[VLBS] Cached event rejected: seq=" + relayEvent.Seq
+                    + ", code=" + relayEvent.EventCode + ", " + exception.Message);
+            }
+        }
+        return delivered;
+    }
+
     private void Deliver(VlbsRelayEvent relayEvent)
     {
         if (relayEvent.EventCode == MasterChangedEventCode)
@@ -127,17 +200,44 @@ internal sealed class VlbsMatchTransport
             DeliverMasterChanged(relayEvent);
             return;
         }
-        VlbsProps props = relayEvent.Payload != null && relayEvent.Payload.Length > 0
-            ? VlbsEventCodec.DecodeProps(relayEvent.Payload)
-            : new VlbsProps();
-        if (relayEvent.EventCode == InternalPropsCode)
+        VlbsProps props = DecodeEventProps(relayEvent);
+        DeliverEvent(relayEvent, props);
+    }
+
+    private static VlbsProps DecodeEventProps(VlbsRelayEvent relayEvent)
+    {
+        if (relayEvent.Payload == null || relayEvent.Payload.Length == 0)
         {
-            props[(byte)254] = VlbsRoomState.ActorFromAccount(relayEvent.SenderActor);
-            _peer.OnEvent(new VlbsEventData { Code = 253, Parameters = props });
-            return;
+            return new VlbsProps();
         }
+        return VlbsEventCodec.DecodeProps(relayEvent.Payload);
+    }
+
+    private void DeliverEvent(VlbsRelayEvent relayEvent, VlbsProps props)
+    {
         props[(byte)254] = VlbsRoomState.ActorFromAccount(relayEvent.SenderActor);
-        _peer.OnEvent(new VlbsEventData { Code = relayEvent.EventCode, Parameters = props });
+        byte code = relayEvent.EventCode == InternalPropsCode ? (byte)253 : relayEvent.EventCode;
+        _peer.OnEvent(new VlbsEventData { Code = code, Parameters = props });
+    }
+
+    private static int ReadViewId(VlbsProps props, byte viewIdKey)
+    {
+        object rawNested;
+        if (props == null || !props.TryGetValue((byte)245, out rawNested))
+        {
+            throw new VlbsProtocolException("Cached event is missing properties");
+        }
+        VlbsProps nested = rawNested as VlbsProps;
+        if (nested == null)
+        {
+            throw new VlbsProtocolException("Cached event properties are invalid");
+        }
+        object rawViewId;
+        if (!nested.TryGetValue(viewIdKey, out rawViewId) || !(rawViewId is int))
+        {
+            throw new VlbsProtocolException("Cached event view id is invalid");
+        }
+        return (int)rawViewId;
     }
 
     private void DeliverMasterChanged(VlbsRelayEvent relayEvent)

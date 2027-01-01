@@ -70,8 +70,10 @@ public sealed partial class VlbsClient : INetEventListener
                     break;
             }
         }
-        catch (VlbsProtocolException)
+        catch (VlbsProtocolException exception)
         {
+            Debug.LogWarning("[VLBS] Bad " + packet.Type + " packet: " + exception.ErrorCode
+                + " (" + exception.Message + ")");
             DropConnection(VlbsClientError.BadResponse, true);
         }
     }
@@ -81,6 +83,7 @@ public sealed partial class VlbsClient : INetEventListener
         if (pong.Nonce == _pingNonce)
         {
             _lastPongTime = Time.unscaledTime;
+            UpdateServerClock(pong.ServerTime, "pong");
         }
     }
 

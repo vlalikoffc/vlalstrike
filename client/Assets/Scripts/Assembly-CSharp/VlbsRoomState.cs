@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Vlbs.Protocol;
 
-internal sealed class VlbsRoomState
+internal sealed partial class VlbsRoomState
 {
     private const int MasterAccountMask = 0xFFFFF;
 
@@ -14,6 +14,7 @@ internal sealed class VlbsRoomState
     private int _roomId;
     private int _masterActorId;
     private string _lastRoomPropsKey = string.Empty;
+    private VlbsProps _lastRoomProps;
     private readonly Dictionary<int, string> _players = new Dictionary<int, string>();
     private readonly Dictionary<int, long> _accounts = new Dictionary<int, long>();
 
@@ -144,8 +145,13 @@ internal sealed class VlbsRoomState
             _accounts[actorId] = player.AccountId;
             _players[actorId] = player.Name ?? string.Empty;
         }
+        VlbsClient.Instance.ResetMatchSnapshotRoom(_roomId);
         VlbsProps roomProps = BuildRoomProps(summary, null);
         _lastRoomPropsKey = VlbsEventCodecKey(roomProps);
+        _lastRoomProps = roomProps.Clone();
+        Debug.Log("[VLBS] ApplyJoin: room=" + _roomId + ", localActor=" + LocalActorId
+            + ", master=" + masterActor + ", players=" + detail.Players.Length
+            + ", r=" + summary.Round + ", keys=" + VlbsProps.DescribeKeys(roomProps));
         _peer.VlbsApplyJoin(detail, roomProps, LocalActorId, masterActor, _accounts);
     }
 
@@ -196,8 +202,12 @@ internal sealed class VlbsRoomState
         string key = VlbsEventCodecKey(roomProps);
         if (key != _lastRoomPropsKey)
         {
+            string changedKeys = DescribeChangedKeys(_lastRoomProps, roomProps);
             _lastRoomPropsKey = key;
+            _lastRoomProps = roomProps.Clone();
             _peer.VlbsApplyRoomProps(roomProps);
+            Debug.Log("[VLBS] SyncDetail props changed: room=" + _roomId + ", changed=" + changedKeys
+                + ", keys=" + VlbsProps.DescribeKeys(roomProps));
         }
     }
 
@@ -223,6 +233,7 @@ internal sealed class VlbsRoomState
         _roomId = 0;
         _masterActorId = 0;
         _lastRoomPropsKey = string.Empty;
+        _lastRoomProps = null;
         _players.Clear();
         _accounts.Clear();
         _transport.SetRoom(0);
@@ -241,6 +252,7 @@ internal sealed class VlbsRoomState
         props["c3"] = summary.C3 ?? string.Empty;
         props["g"] = summary.Mode;
         props["o"] = (byte)summary.OnlyWeaponId;
+        props["r"] = summary.Round;
         props[byte.MaxValue] = summary.MaxPlayers;
         if (extra != null)
         {
@@ -268,6 +280,8 @@ internal sealed class VlbsRoomState
         DeliverRoomProps(echo);
         if (!IsLocalMaster())
         {
+            Debug.Log("[VLBS] SetRoomProps ignored (not master): room=" + _roomId
+                + ", keys=" + VlbsProps.DescribeKeys(props));
             return;
         }
         VlbsProps serverProps = new VlbsProps();
@@ -283,6 +297,9 @@ internal sealed class VlbsRoomState
                 extraProps[pair.Key] = pair.Value;
             }
         }
+        Debug.Log("[VLBS] SetRoomProps: room=" + _roomId + ", master=" + IsLocalMaster()
+            + ", keys=" + VlbsProps.DescribeKeys(props) + ", server=" + VlbsProps.DescribeKeys(serverProps)
+            + ", extra=" + VlbsProps.DescribeKeys(extraProps));
         if (serverProps.Count > 0)
         {
             SendServerRoomProps(serverProps);
@@ -323,6 +340,7 @@ internal sealed class VlbsRoomState
             case "c3":
             case "g":
             case "o":
+            case "r":
                 return true;
             default:
                 return false;
@@ -397,6 +415,11 @@ internal sealed class VlbsRoomState
                 settings.OnlyWeaponId = Convert.ToInt32(pair.Value);
                 settingsChanged = true;
             }
+            else if (name == "r")
+            {
+                settings.Round = Convert.ToByte(pair.Value);
+                settingsChanged = true;
+            }
         }
         if (mapChanged)
         {
@@ -419,6 +442,8 @@ internal sealed class VlbsRoomState
         {
             return;
         }
+        Debug.Log("[VLBS] SetActorProps: room=" + _roomId + ", actor=" + actorId
+            + ", keys=" + VlbsProps.DescribeKeys(props));
         _peer.VlbsApplyActorProps(actorId, props);
         VlbsProps envelope = new VlbsProps();
         envelope[(byte)253] = actorId;
@@ -615,8 +640,60 @@ internal sealed class VlbsRoomState
             Ml = summary.Ml,
             C1 = summary.C1 != null ? (int[])summary.C1.Clone() : new int[0],
             C2 = summary.C2,
-            C3 = summary.C3 ?? string.Empty
+            C3 = summary.C3 ?? string.Empty,
+            Round = summary.Round
         };
+    }
+
+    private static string DescribeChangedKeys(VlbsProps previous, VlbsProps current)
+    {
+        if (current == null)
+        {
+            return "-";
+        }
+        List<string> changed = new List<string>();
+        foreach (KeyValuePair<object, object> pair in current)
+        {
+            object oldValue;
+            if (previous == null || !previous.TryGetValue(pair.Key, out oldValue)
+                || !RoomPropValuesEqual(oldValue, pair.Value))
+            {
+                changed.Add(Convert.ToString(pair.Key));
+            }
+        }
+        if (previous != null)
+        {
+            foreach (object key in previous.Keys)
+            {
+                if (!current.ContainsKey(key))
+                {
+                    changed.Add("-" + Convert.ToString(key));
+                }
+            }
+        }
+        return changed.Count == 0 ? "-" : string.Join(",", changed.ToArray());
+    }
+
+    private static bool RoomPropValuesEqual(object oldValue, object newValue)
+    {
+        if (Equals(oldValue, newValue))
+        {
+            return true;
+        }
+        int[] oldArray = oldValue as int[];
+        int[] newArray = newValue as int[];
+        if (oldArray == null || newArray == null || oldArray.Length != newArray.Length)
+        {
+            return false;
+        }
+        for (int i = 0; i < oldArray.Length; i++)
+        {
+            if (oldArray[i] != newArray[i])
+            {
+                return false;
+            }
+        }
+        return true;
     }
 
     private static string GetString(VlbsProps props, string key, string fallback)

@@ -304,7 +304,12 @@ public class MonoBehaviour309 : MonoBehaviour109
 	{
 		if (hashtable35.ContainsKey(Class305.text227))
 		{
+			Enum017 previousRound = enum017_1;
 			enum017_1 = (Enum017)(byte)hashtable35[Class305.text227];
+			if (previousRound != enum017_1)
+			{
+				Debug.Log("[VLBS] Room round changed: " + previousRound + " -> " + enum017_1);
+			}
 		}
 	}
 
@@ -538,7 +543,13 @@ public class MonoBehaviour309 : MonoBehaviour109
 		monoBehaviour383_6 = Class033.Method01172("Prefabs/Players/ControllerManager", Vector3.zero, Quaternion.identity, 0).GetComponent<MonoBehaviour383>();
 		MonoBehaviour025.monoBehaviour025_3 = monoBehaviour383_6.monoBehaviour025_12;
 		Class075.Method01782(Class033.Method01084().Method05811());
-		enum017_1 = Class033.Method01084().Method05815();
+		Class025 room = Class033.Method01084();
+		enum017_1 = room.Method05815();
+		VlbsProps roomProps = room.Method00608();
+		Debug.Log("[VLBS] Scene start: mode=" + room.Method05811()
+			+ ", r=" + enum017_1
+			+ ", hasR=" + (roomProps != null && roomProps.ContainsKey(Class305.text227)));
+		VlbsClient.Instance.RequestSceneResync();
 		Class183.Method03784("PhotonUpdateScore", Method05572);
 		Class183.Method03784("PhotonLoadNextLevel", Method05574);
 		Class183.Method03784("UpdateRoundInfo", Class185.Method03918);

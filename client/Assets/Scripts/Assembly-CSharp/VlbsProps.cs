@@ -32,4 +32,22 @@ public class VlbsProps : Dictionary<object, object>
 		}
 		return builder.Append('}').ToString();
 	}
+
+	public static string DescribeKeys(VlbsProps props)
+	{
+		if (props == null || props.Count == 0)
+		{
+			return "-";
+		}
+		StringBuilder builder = new StringBuilder();
+		foreach (object key in props.Keys)
+		{
+			if (builder.Length > 0)
+			{
+				builder.Append(',');
+			}
+			builder.Append(key ?? "null");
+		}
+		return builder.ToString();
+	}
 }

@@ -30,6 +30,23 @@ public class MonoBehaviour410 : MonoBehaviour
 
 	private static MonoBehaviour410 monoBehaviour410_1;
 
+	private static bool warnedSuspiciousTimer;
+
+	private static void WarnIfSuspiciousTimer(float duration)
+	{
+		if (duration >= 0f && duration <= 86400f)
+		{
+			warnedSuspiciousTimer = false;
+			return;
+		}
+		if (warnedSuspiciousTimer)
+		{
+			return;
+		}
+		warnedSuspiciousTimer = true;
+		Debug.LogWarning("[VLBS] Suspicious timer duration: " + duration + "s");
+	}
+
 	public static void Method06970(float number2918, Action callback511)
 	{
 		Method06970(number2918, true, callback511);
@@ -162,6 +179,7 @@ public class MonoBehaviour410 : MonoBehaviour
 
 	public static void Method06970(float number2921, bool flag1372, Action callback512)
 	{
+		WarnIfSuspiciousTimer(number2921);
 		class368_1.flag590 = true;
 		TimerManager.In("UIScoreTimer", 0.25f, -1, 0.25f, monoBehaviour410_1.Method01231);
 		class368_1.flag591 = flag1372;

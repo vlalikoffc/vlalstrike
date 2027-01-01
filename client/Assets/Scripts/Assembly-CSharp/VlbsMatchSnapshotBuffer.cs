@@ -24,11 +24,16 @@ public sealed class VlbsMatchSnapshotBuffer
     private int _receivedBytes;
     private bool _hasSnapshot;
     private int _snapshotRoomId;
-    private uint _snapshotSeq;
+    private uint _lastAppliedSeq;
 
     public bool IsAssembling
     {
         get { return _assembling; }
+    }
+
+    public uint LastAppliedSeq
+    {
+        get { return _lastAppliedSeq; }
     }
 
     public void Reset()
@@ -37,7 +42,16 @@ public sealed class VlbsMatchSnapshotBuffer
         _bufferedEvents.Clear();
         _hasSnapshot = false;
         _snapshotRoomId = 0;
-        _snapshotSeq = 0;
+        _lastAppliedSeq = 0;
+    }
+
+    public void ResetForRoom(int roomId)
+    {
+        if (roomId != 0 && _hasSnapshot && _snapshotRoomId == roomId)
+        {
+            return;
+        }
+        Reset();
     }
 
     public MatchSnapshotResult AddChunk(VlbsMatchSnapshot chunk, out VlbsMatchSnapshot completed, out VlbsErrorCode error)
@@ -71,15 +85,37 @@ public sealed class VlbsMatchSnapshotBuffer
         return MatchSnapshotResult.Completed;
     }
 
-    public void ApplySnapshot(VlbsMatchSnapshot snapshot)
+    public bool IsSnapshotOlder(VlbsMatchSnapshot snapshot)
+    {
+        // Равный Seq допускаем: resync после загрузки сцены должен переиграть кэш,
+        // даже если новых событий не было (повторное применение идемпотентно).
+        return snapshot != null
+            && _hasSnapshot
+            && snapshot.RoomId == _snapshotRoomId
+            && snapshot.Seq < _lastAppliedSeq;
+    }
+
+    public bool ApplySnapshot(VlbsMatchSnapshot snapshot)
     {
         if (snapshot == null)
         {
-            return;
+            return false;
+        }
+        if (_hasSnapshot && snapshot.RoomId == _snapshotRoomId && snapshot.Seq < _lastAppliedSeq)
+        {
+            return false;
+        }
+        if (!_hasSnapshot || _snapshotRoomId != snapshot.RoomId)
+        {
+            _snapshotRoomId = snapshot.RoomId;
+            _lastAppliedSeq = 0;
         }
         _hasSnapshot = true;
-        _snapshotRoomId = snapshot.RoomId;
-        _snapshotSeq = snapshot.Seq;
+        if (snapshot.Seq > _lastAppliedSeq)
+        {
+            _lastAppliedSeq = snapshot.Seq;
+        }
+        return true;
     }
 
     public bool IsStaleEvent(VlbsRelayEvent relayEvent)
@@ -87,7 +123,19 @@ public sealed class VlbsMatchSnapshotBuffer
         return _hasSnapshot
             && relayEvent != null
             && relayEvent.RoomId == _snapshotRoomId
-            && relayEvent.Seq <= _snapshotSeq;
+            && relayEvent.Seq <= _lastAppliedSeq;
+    }
+
+    public void MarkEventApplied(VlbsRelayEvent relayEvent)
+    {
+        if (relayEvent == null || !_hasSnapshot || relayEvent.RoomId != _snapshotRoomId)
+        {
+            return;
+        }
+        if (relayEvent.Seq > _lastAppliedSeq)
+        {
+            _lastAppliedSeq = relayEvent.Seq;
+        }
     }
 
     public void BufferEvent(VlbsRelayEvent relayEvent)
@@ -105,19 +153,25 @@ public sealed class VlbsMatchSnapshotBuffer
 
     public List<VlbsRelayEvent> DrainBufferedAfter(VlbsMatchSnapshot snapshot)
     {
-        List<VlbsRelayEvent> result = new List<VlbsRelayEvent>();
-        if (snapshot != null)
+        if (snapshot == null)
         {
-            for (int i = 0; i < _bufferedEvents.Count; i++)
-            {
-                VlbsRelayEvent item = _bufferedEvents[i];
-                if (item != null && item.RoomId == snapshot.RoomId && item.Seq > snapshot.Seq)
-                {
-                    result.Add(item);
-                }
-            }
-            result.Sort((left, right) => left.Seq.CompareTo(right.Seq));
+            return new List<VlbsRelayEvent>();
         }
+        return DrainBufferedAfter(snapshot.RoomId, snapshot.Seq);
+    }
+
+    public List<VlbsRelayEvent> DrainBufferedAfter(int roomId, uint seq)
+    {
+        List<VlbsRelayEvent> result = new List<VlbsRelayEvent>();
+        for (int i = 0; i < _bufferedEvents.Count; i++)
+        {
+            VlbsRelayEvent item = _bufferedEvents[i];
+            if (item != null && item.RoomId == roomId && item.Seq > seq)
+            {
+                result.Add(item);
+            }
+        }
+        result.Sort((left, right) => left.Seq.CompareTo(right.Seq));
         _bufferedEvents.Clear();
         return result;
     }

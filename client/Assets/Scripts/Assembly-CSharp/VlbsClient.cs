@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Net;
 using System.Net.Sockets;
 using LiteNetLib;
@@ -29,6 +30,8 @@ public sealed partial class VlbsClient : MonoBehaviour
     private const float AuthTimeout = 10f;
     private const float MinHeartbeatSeconds = 2f;
     private const string ClientIdKey = "vlbs_client_id";
+    private const int ServerClockSampleCount = 5;
+    private const long ServerClockOutlierMs = 5000;
 
     private static readonly System.Random NonceRandom = new System.Random();
 
@@ -48,6 +51,10 @@ public sealed partial class VlbsClient : MonoBehaviour
     private string _serverName = string.Empty;
     private bool _startFailed;
     private int _connectionGeneration;
+    private readonly List<long> _serverClockSamples = new List<long>();
+    private long _serverClockOffsetMs;
+    private bool _hasServerClock;
+    private bool _serverClockLogged;
 
     public static VlbsClient Instance
     {
@@ -68,6 +75,18 @@ public sealed partial class VlbsClient : MonoBehaviour
     public bool IsConnected
     {
         get { return _state == ClientState.Ready && _peer != null; }
+    }
+
+    public int ServerClockMs
+    {
+        get
+        {
+            if (!_hasServerClock)
+            {
+                return Environment.TickCount;
+            }
+            return unchecked((int)(Environment.TickCount + _serverClockOffsetMs));
+        }
     }
 
     public int ConnectionGeneration
@@ -169,6 +188,7 @@ public sealed partial class VlbsClient : MonoBehaviour
         VlbsChatGateway.Clear();
         VlbsRoomStore.Reset();
         ResetMatch();
+        ResetServerClock();
         if (_state != ClientState.Idle)
         {
             DropConnectionState(VlbsClientError.Disconnected, false);
@@ -333,10 +353,72 @@ public sealed partial class VlbsClient : MonoBehaviour
         _lastPongTime = Time.unscaledTime;
         _nextPingTime = _lastPongTime + _heartbeatInterval;
         _state = ClientState.Ready;
+        UpdateServerClock(welcome.ServerTime, "welcome");
         if (_pending != null)
         {
             SendPendingAuth();
         }
+    }
+
+    private void UpdateServerClock(long serverTimeSeconds, string source)
+    {
+        if (serverTimeSeconds <= 0)
+        {
+            return;
+        }
+        int latency = LatencyMs;
+        long halfRoundTrip = latency > 0 ? latency / 2 : 0;
+        long sample = serverTimeSeconds * 1000L + halfRoundTrip - Environment.TickCount;
+        if (!_hasServerClock)
+        {
+            _serverClockSamples.Clear();
+            _serverClockSamples.Add(sample);
+            _serverClockOffsetMs = sample;
+            _hasServerClock = true;
+            LogServerClockOnce(source);
+            return;
+        }
+        long median = MedianServerClockOffset();
+        if (Math.Abs(sample - median) > ServerClockOutlierMs)
+        {
+            return;
+        }
+        _serverClockSamples.Add(sample);
+        if (_serverClockSamples.Count > ServerClockSampleCount)
+        {
+            _serverClockSamples.RemoveAt(0);
+        }
+        _serverClockOffsetMs = MedianServerClockOffset();
+    }
+
+    private long MedianServerClockOffset()
+    {
+        if (_serverClockSamples.Count == 0)
+        {
+            return _serverClockOffsetMs;
+        }
+        List<long> sorted = new List<long>(_serverClockSamples);
+        sorted.Sort();
+        return sorted[sorted.Count / 2];
+    }
+
+    private void LogServerClockOnce(string source)
+    {
+        if (_serverClockLogged)
+        {
+            return;
+        }
+        _serverClockLogged = true;
+        Debug.Log("[VLBS] Server clock synced from " + source + ": offset=" + _serverClockOffsetMs
+            + "ms, ServerClockMs=" + ServerClockMs);
+    }
+
+    private void ResetServerClock()
+    {
+        _serverClockSamples.Clear();
+        _serverClockOffsetMs = 0;
+        _hasServerClock = false;
+        _serverClockLogged = false;
     }
 
     private void HandleAuthResult(VlbsAuthResult result)
@@ -426,6 +508,7 @@ public sealed partial class VlbsClient : MonoBehaviour
         VlbsChatGateway.Clear();
         VlbsRoomStore.Reset();
         ResetMatch();
+        ResetServerClock();
         FailPending(reason);
         FailAllPending(reason);
         if (peer != null && _net != null)

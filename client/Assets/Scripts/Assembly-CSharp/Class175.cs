@@ -45,7 +45,7 @@ internal class Class175
 
     public int ServerTimeInMilliSeconds
     {
-        get { return Environment.TickCount; }
+        get { return VlbsClient.Instance != null ? VlbsClient.Instance.ServerClockMs : Environment.TickCount; }
     }
 
     public int RoundTripTime

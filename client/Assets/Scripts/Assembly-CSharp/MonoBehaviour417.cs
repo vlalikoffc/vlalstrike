@@ -26,6 +26,23 @@ public class MonoBehaviour417 : MonoBehaviour
 
 	private static MonoBehaviour417 monoBehaviour417_1;
 
+	private static bool warnedSuspiciousTimer;
+
+	private static void WarnIfSuspiciousTimer(float duration)
+	{
+		if (duration >= 0f && duration <= 86400f)
+		{
+			warnedSuspiciousTimer = false;
+			return;
+		}
+		if (warnedSuspiciousTimer)
+		{
+			return;
+		}
+		warnedSuspiciousTimer = true;
+		Debug.LogWarning("[VLBS] Suspicious timer duration: " + duration + "s");
+	}
+
 	public static void Method07085(float number2975, Action callback514)
 	{
 		Method06970(number2975, true, callback514);
@@ -94,6 +111,7 @@ public class MonoBehaviour417 : MonoBehaviour
 
 	public static void Method07089(float number2984, bool flag1398, Action callback516)
 	{
+		WarnIfSuspiciousTimer(number2984);
 		class371_1.flag612 = false;
 		TimerManager.In("invalid arguments to System.Collections.Generic.List<int> constructor!", 1360f, -1, 1536f, monoBehaviour417_1.Method01231);
 		class371_1.flag613 = flag1398;
@@ -188,6 +206,7 @@ public class MonoBehaviour417 : MonoBehaviour
 
 	public static void Method06970(float number2989, bool flag1402, Action callback517)
 	{
+		WarnIfSuspiciousTimer(number2989);
 		class371_1.flag612 = true;
 		TimerManager.In("UIScoreTimer", 0.25f, -1, 0.25f, monoBehaviour417_1.Method01231);
 		class371_1.flag613 = flag1402;

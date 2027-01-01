@@ -159,6 +159,8 @@ internal class Class378 : Class175, IVlbsPeerListener
 
 	private Dictionary<int, object[]> dictionary136 = new Dictionary<int, object[]>();
 
+	private readonly Dictionary<int, VlbsProps> vlbsPendingActorProps = new Dictionary<int, VlbsProps>();
+
 	private Class338 class338_5 = new Class338();
 
 	private byte[] arrayOfbyteValue25;
@@ -886,6 +888,7 @@ internal class Class378 : Class175, IVlbsPeerListener
 		{
 			dictionary131[number3042] = class012_182;
 			Method07305();
+			VlbsFlushPendingActorProps(number3042, class012_182);
 		}
 		else
 		{
@@ -1736,11 +1739,14 @@ internal class Class378 : Class175, IVlbsPeerListener
 			if (number3051 > 0)
 			{
 				Class012 class012_216 = Method07293(number3051);
+				VlbsProps hashtable = Method07345(hashtable40, number3051);
 				if (class012_216 != null)
 				{
-					VlbsProps hashtable = Method07345(hashtable40, number3051);
-					class012_216.Method00600(hashtable);
-					Method07326(PhotonNetworkingMessage.OnPhotonPlayerPropertiesChanged, class012_216, hashtable);
+					VlbsApplyActorPropsNow(class012_216, number3051, hashtable);
+				}
+				else
+				{
+					VlbsBufferActorProps(number3051, hashtable);
 				}
 			}
 			else
@@ -1770,6 +1776,46 @@ internal class Class378 : Class175, IVlbsPeerListener
 				Method07351();
 			}
 		}
+	}
+
+	private void VlbsApplyActorPropsNow(Class012 actor, int actorId, VlbsProps props)
+	{
+		if (actor == null || props == null || props.Count == 0)
+		{
+			return;
+		}
+		actor.Method00600(props);
+		Debug.Log("[VLBS] Actor props applied: actor=" + actorId + " keys=" + VlbsProps.DescribeKeys(props));
+		Method07326(PhotonNetworkingMessage.OnPhotonPlayerPropertiesChanged, actor, props);
+	}
+
+	private void VlbsBufferActorProps(int actorId, VlbsProps props)
+	{
+		if (props == null || props.Count == 0)
+		{
+			return;
+		}
+		VlbsProps pending;
+		if (!vlbsPendingActorProps.TryGetValue(actorId, out pending))
+		{
+			pending = new VlbsProps();
+			vlbsPendingActorProps[actorId] = pending;
+		}
+		pending.Method07082(props);
+		Debug.Log("[VLBS] Actor props delayed: actor=" + actorId + " keys=" + VlbsProps.DescribeKeys(props));
+	}
+
+	private void VlbsFlushPendingActorProps(int actorId, Class012 actor)
+	{
+		VlbsProps pending;
+		if (actor == null || !vlbsPendingActorProps.TryGetValue(actorId, out pending))
+		{
+			return;
+		}
+		vlbsPendingActorProps.Remove(actorId);
+		actor.Method00600(pending);
+		Debug.Log("[VLBS] Actor props applied from buffer: actor=" + actorId + " keys=" + VlbsProps.DescribeKeys(pending));
+		Method07326(PhotonNetworkingMessage.OnPhotonPlayerPropertiesChanged, actor, pending);
 	}
 
 	private object[] Method07320(object[] arrayOfObject54, object[] arrayOfObject53)
@@ -3261,6 +3307,22 @@ internal class Class378 : Class175, IVlbsPeerListener
 	}
 	private bool vlbsAttached;
 
+	internal VlbsRoomState VlbsRoomState
+	{
+		get
+		{
+			return roomState;
+		}
+	}
+
+	internal VlbsMatchTransport VlbsTransport
+	{
+		get
+		{
+			return transport;
+		}
+	}
+
 	internal void VlbsOnClientReady()
 	{
 		if (!vlbsAttached)
@@ -3286,6 +3348,7 @@ internal class Class378 : Class175, IVlbsPeerListener
 		flag624 = false;
 		flag625 = false;
 		PeerState = VlbsPeerStateValue.Disconnected;
+		vlbsPendingActorProps.Clear();
 		if (Method07329() != null)
 		{
 			Method07344();
@@ -3300,6 +3363,7 @@ internal class Class378 : Class175, IVlbsPeerListener
 		Method07291(room);
 		Method07337(ClientState.Joined);
 		dictionary131 = new Dictionary<int, Class012>();
+		vlbsPendingActorProps.Clear();
 		string localName = ResolveLocalName(detail, localActorId);
 		Class012 local = new Class012(true, localActorId, localName);
 		local.Method00591(localName);
@@ -3335,10 +3399,17 @@ internal class Class378 : Class175, IVlbsPeerListener
 			}
 			Method07305();
 		}
+		foreach (KeyValuePair<int, Class012> pair in dictionary131)
+		{
+			VlbsFlushPendingActorProps(pair.Key, pair.Value);
+		}
 		if (roomProps != null)
 		{
 			Method07319(roomProps, null, 0);
 		}
+		Debug.Log("[VLBS] Join room: actors=" + dictionary131.Count
+			+ ", r=" + VlbsDescribeJoinRound(roomProps)
+			+ ", roomKeys=" + VlbsProps.DescribeKeys(roomProps));
 		if (masterActorId == localActorId && dictionary131.Count == 1)
 		{
 			Method07326(PhotonNetworkingMessage.OnCreatedRoom);
@@ -3374,12 +3445,23 @@ internal class Class378 : Class175, IVlbsPeerListener
 			{
 				existing.Method00591(actorName);
 			}
+			VlbsFlushPendingActorProps(actorId, existing);
 			return;
 		}
 		Class012 actor = new Class012(false, actorId, actorName);
 		actor.Method00591(actorName);
 		Method07297(actorId, actor);
+		VlbsFlushPendingActorProps(actorId, actor);
 		Method07326(PhotonNetworkingMessage.OnPhotonPlayerConnected, actor);
+	}
+
+	private static string VlbsDescribeJoinRound(VlbsProps roomProps)
+	{
+		if (roomProps == null || !roomProps.ContainsKey("r") || roomProps["r"] == null)
+		{
+			return "none";
+		}
+		return Convert.ToString(roomProps["r"]);
 	}
 
 	private static string ResolveLocalName(VlbsRoomDetail detail, int localActorId)

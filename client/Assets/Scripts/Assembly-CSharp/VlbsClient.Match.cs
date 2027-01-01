@@ -7,6 +7,9 @@ using Vlbs.Protocol;
 public sealed partial class VlbsClient
 {
     private readonly VlbsMatchSnapshotBuffer _matchBuffer = new VlbsMatchSnapshotBuffer();
+    private bool _resyncInFlight;
+    private bool _staleLogged;
+    private uint _staleLogSeq;
 
     public event Action<VlbsMatchSnapshot> MatchSnapshotReceived;
     public event Action<VlbsRelayEvent> MatchEventReceived;
@@ -55,7 +58,13 @@ public sealed partial class VlbsClient
     {
         bool sent = SendRoomRequest(VlbsRoomAction.Resync, roomId, 0, false, string.Empty, null, null,
             onResponse, onError);
-        if (sent || onError == null)
+        if (sent)
+        {
+            Debug.Log("[VLBS] RequestResync sent: room=" + roomId);
+            return;
+        }
+        Debug.LogWarning("[VLBS] RequestResync not sent: room=" + roomId);
+        if (onError == null)
         {
             return;
         }
@@ -67,6 +76,36 @@ public sealed partial class VlbsClient
         {
             Debug.LogException(exception);
         }
+    }
+
+    internal void RequestSceneResync()
+    {
+        if (!IsReady || _resyncInFlight)
+        {
+            return;
+        }
+        Class378 peer = Class033.class378_1;
+        VlbsRoomState roomState = peer != null ? peer.VlbsRoomState : null;
+        if (roomState == null || !roomState.Joined || roomState.RoomId == 0)
+        {
+            return;
+        }
+        int roomId = roomState.RoomId;
+        _resyncInFlight = true;
+        RequestResync(roomId, delegate(VlbsRoomResponse response)
+        {
+            _resyncInFlight = false;
+            if (response != null && response.Ok)
+            {
+                return;
+            }
+            Debug.LogWarning("[VLBS] Resync failed: room=" + roomId
+                + ", error=" + (response != null ? response.ErrorCode.ToString() : "no response"));
+        }, delegate(VlbsClientError error)
+        {
+            _resyncInFlight = false;
+            Debug.LogWarning("[VLBS] Resync failed: room=" + roomId + ", error=" + error);
+        });
     }
 
     private static DeliveryMethod DeliveryFor(byte channel)
@@ -85,6 +124,16 @@ public sealed partial class VlbsClient
     private void ResetMatch()
     {
         _matchBuffer.Reset();
+        _resyncInFlight = false;
+        _staleLogged = false;
+        _staleLogSeq = 0;
+    }
+
+    internal void ResetMatchSnapshotRoom(int roomId)
+    {
+        _matchBuffer.ResetForRoom(roomId);
+        _staleLogged = false;
+        _staleLogSeq = 0;
     }
 
     private void HandleRelayEvent(VlbsRelayEvent relayEvent)
@@ -100,9 +149,26 @@ public sealed partial class VlbsClient
         }
         if (_matchBuffer.IsStaleEvent(relayEvent))
         {
+            LogStaleMatchEvent(relayEvent);
             return;
         }
-        RaiseMatchEvent(relayEvent);
+        if (RaiseMatchEvent(relayEvent))
+        {
+            _matchBuffer.MarkEventApplied(relayEvent);
+        }
+    }
+
+    private void LogStaleMatchEvent(VlbsRelayEvent relayEvent)
+    {
+        uint appliedSeq = _matchBuffer.LastAppliedSeq;
+        if (_staleLogged && _staleLogSeq == appliedSeq)
+        {
+            return;
+        }
+        _staleLogged = true;
+        _staleLogSeq = appliedSeq;
+        Debug.Log("[VLBS] Stale match event skipped: room=" + relayEvent.RoomId
+            + ", seq=" + relayEvent.Seq + ", appliedSeq=" + appliedSeq);
     }
 
     private void HandleMatchSnapshotPayload(byte[] payload)
@@ -114,12 +180,12 @@ public sealed partial class VlbsClient
         }
         catch (VlbsProtocolException exception)
         {
-            if (exception.ErrorCode == VlbsErrorCode.SnapshotTooLarge)
-            {
-                HandleMatchError(exception.ErrorCode);
-                return;
-            }
-            throw;
+            VlbsErrorCode errorCode = exception.ErrorCode == VlbsErrorCode.SnapshotTooLarge
+                ? VlbsErrorCode.SnapshotTooLarge
+                : VlbsErrorCode.BadProtocol;
+            Debug.LogWarning("[VLBS] Snapshot packet rejected: " + exception.Message);
+            HandleMatchError(errorCode);
+            return;
         }
         VlbsMatchSnapshot completed;
         VlbsErrorCode error;
@@ -137,12 +203,56 @@ public sealed partial class VlbsClient
 
     private void CompleteMatchSnapshot(VlbsMatchSnapshot snapshot)
     {
+        if (_matchBuffer.IsSnapshotOlder(snapshot))
+        {
+            Debug.Log("[VLBS] Stale snapshot skipped: room=" + snapshot.RoomId
+                + ", seq=" + snapshot.Seq + ", appliedSeq=" + _matchBuffer.LastAppliedSeq);
+            return;
+        }
+        VlbsMatchSnapshotData data;
+        try
+        {
+            data = VlbsMatchSnapshotCodec.Decode(snapshot.RoomId, snapshot.Data);
+        }
+        catch (VlbsProtocolException exception)
+        {
+            Debug.LogWarning("[VLBS] Snapshot body rejected: room=" + snapshot.RoomId
+                + ", seq=" + snapshot.Seq + ", " + exception.Message);
+            VlbsErrorCode errorCode = exception.ErrorCode == VlbsErrorCode.SnapshotTooLarge
+                ? VlbsErrorCode.SnapshotTooLarge
+                : VlbsErrorCode.BadProtocol;
+            HandleMatchError(errorCode);
+            return;
+        }
+        Class378 peer = Class033.class378_1;
+        VlbsRoomState roomState = peer != null ? peer.VlbsRoomState : null;
+        if (roomState == null || !roomState.Joined || roomState.RoomId != snapshot.RoomId)
+        {
+            Debug.LogWarning("[VLBS] Snapshot ignored: room state not ready: room="
+                + snapshot.RoomId + ", seq=" + snapshot.Seq);
+            return;
+        }
+        roomState.ApplySnapshotState(data);
+        int delivered = 0;
+        int skipped = 0;
+        VlbsMatchTransport transport = peer.VlbsTransport;
+        if (transport != null)
+        {
+            delivered = transport.ReplayCachedEvents(data.Events, out skipped);
+        }
         _matchBuffer.ApplySnapshot(snapshot);
         List<VlbsRelayEvent> buffered = _matchBuffer.DrainBufferedAfter(snapshot);
+        Debug.Log("[VLBS] Snapshot applied: room=" + snapshot.RoomId + ", seq=" + snapshot.Seq
+            + ", bytes=" + (snapshot.Data != null ? snapshot.Data.Length : 0)
+            + ", events=" + data.Events.Count + ", delivered=" + delivered
+            + ", skipped=" + skipped + ", buffered=" + buffered.Count);
         RaiseMatchSnapshot(snapshot);
         for (int i = 0; i < buffered.Count; i++)
         {
-            RaiseMatchEvent(buffered[i]);
+            if (RaiseMatchEvent(buffered[i]))
+            {
+                _matchBuffer.MarkEventApplied(buffered[i]);
+            }
         }
     }
 
@@ -184,12 +294,12 @@ public sealed partial class VlbsClient
         }
     }
 
-    private void RaiseMatchEvent(VlbsRelayEvent relayEvent)
+    private bool RaiseMatchEvent(VlbsRelayEvent relayEvent)
     {
         Action<VlbsRelayEvent> handler = MatchEventReceived;
         if (handler == null)
         {
-            return;
+            return false;
         }
         try
         {
@@ -199,5 +309,6 @@ public sealed partial class VlbsClient
         {
             Debug.LogException(exception);
         }
+        return true;
     }
 }
