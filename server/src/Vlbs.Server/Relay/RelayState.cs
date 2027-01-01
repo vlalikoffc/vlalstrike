@@ -29,7 +29,7 @@ namespace Vlbs.Server.Relay
         public ulong SnapshotId { get; private set; }
 
         public RelayEventRecord Append(
-            int senderActor, byte eventCode, byte flags, int targetActor, byte[] payload)
+            int senderActor, byte eventCode, byte flags, int targetActor, byte[] payload, bool cacheable)
         {
             Seq++;
             RelayEventRecord record = new RelayEventRecord
@@ -41,7 +41,7 @@ namespace Vlbs.Server.Relay
                 TargetActor = targetActor,
                 Payload = payload ?? new byte[0]
             };
-            if (targetActor == 0)
+            if (targetActor == 0 && cacheable)
             {
                 _buffer.Enqueue(record);
                 while (_buffer.Count > VlbsConstants.MaxBufferedEvents)
@@ -51,6 +51,8 @@ namespace Vlbs.Server.Relay
             }
             return record;
         }
+
+        public bool HasBufferedEvents => _buffer.Count > 0;
 
         public RelayEventRecord[] BufferSnapshot()
         {

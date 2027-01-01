@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Vlbs.Protocol;
+using Vlbs.Server.Relay;
 
 namespace Vlbs.Server.Rooms
 {
@@ -11,6 +12,7 @@ namespace Vlbs.Server.Rooms
         public bool Online;
         public bool HasOfflineDeadline;
         public DateTimeOffset OfflineDeadline;
+        public VlbsPropsData Props;
     }
 
     internal sealed class RoomState
@@ -25,6 +27,7 @@ namespace Vlbs.Server.Rooms
         public bool InMatch { get; set; }
         public int OnlyWeaponId;
         public bool Bomb2;
+        public byte Round;
         public string PreviousMap = string.Empty;
         public string NextMap = string.Empty;
         public bool Of = false;
@@ -81,6 +84,7 @@ namespace Vlbs.Server.Rooms
         public bool IsOpen;
         public int OnlyWeaponId;
         public bool Bomb2;
+        public byte Round;
         public string PreviousMap = string.Empty;
         public string NextMap = string.Empty;
         public bool Of;

@@ -213,6 +213,7 @@ namespace Vlbs.Protocol
             VlbsCodecIO.WriteIntArray(writer, settings.C1, MaxCustomModes, "custom modes");
             writer.WriteInt32(settings.C2);
             WriteLimitedString(writer, settings.C3, VlbsConstants.MaxStringBytes, "bundle url");
+            writer.WriteByte(settings.Round);
         }
 
         private static VlbsRoomSettings ReadSettings(VlbsReader reader)
@@ -236,6 +237,7 @@ namespace Vlbs.Protocol
             settings.C1 = VlbsCodecIO.ReadIntArray(reader, MaxCustomModes, "custom modes");
             settings.C2 = reader.ReadInt32();
             settings.C3 = ReadLimitedString(reader, VlbsConstants.MaxStringBytes, "bundle url");
+            settings.Round = reader.ReadByte();
             return settings;
         }
 
@@ -262,6 +264,7 @@ namespace Vlbs.Protocol
             VlbsCodecIO.WriteIntArray(writer, summary.C1, MaxCustomModes, "custom modes");
             writer.WriteInt32(summary.C2);
             WriteLimitedString(writer, summary.C3, VlbsConstants.MaxStringBytes, "bundle url");
+            writer.WriteByte(summary.Round);
         }
 
         private static VlbsRoomSummary ReadSummary(VlbsReader reader)
@@ -290,6 +293,7 @@ namespace Vlbs.Protocol
             summary.C1 = VlbsCodecIO.ReadIntArray(reader, MaxCustomModes, "custom modes");
             summary.C2 = reader.ReadInt32();
             summary.C3 = ReadLimitedString(reader, VlbsConstants.MaxStringBytes, "bundle url");
+            summary.Round = reader.ReadByte();
             return summary;
         }
 

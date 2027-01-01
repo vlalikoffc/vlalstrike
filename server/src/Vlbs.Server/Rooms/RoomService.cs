@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Vlbs.Protocol;
 using Vlbs.Server.Realtime;
+using Vlbs.Server.Relay;
 
 namespace Vlbs.Server.Rooms
 {
@@ -21,6 +22,7 @@ namespace Vlbs.Server.Rooms
         private readonly RoomPushes _pushes;
         private readonly RoomRateLimiter _limiter;
         private readonly RealtimeSyncPolicy _syncPolicy;
+        private readonly Func<int, bool> _hasRelayState;
         private readonly TimeSpan _roomGrace;
         private DateTimeOffset _lastListSyncAt;
         private bool _listSyncInitialized;
@@ -32,8 +34,9 @@ namespace Vlbs.Server.Rooms
             RoomRules rules,
             RoomRateLimiter limiter,
             TimeSpan roomGrace,
-            RealtimeSyncPolicy syncPolicy = null)
-            : this(registry, rules, new RoomSnapshots(), new RoomPushes(), limiter, roomGrace, syncPolicy)
+            RealtimeSyncPolicy syncPolicy = null,
+            Func<int, bool> hasRelayState = null)
+            : this(registry, rules, new RoomSnapshots(), new RoomPushes(), limiter, roomGrace, syncPolicy, hasRelayState)
         {
         }
 
@@ -44,7 +47,8 @@ namespace Vlbs.Server.Rooms
             RoomPushes pushes,
             RoomRateLimiter limiter,
             TimeSpan roomGrace,
-            RealtimeSyncPolicy syncPolicy = null)
+            RealtimeSyncPolicy syncPolicy = null,
+            Func<int, bool> hasRelayState = null)
         {
             _registry = registry ?? throw new ArgumentNullException(nameof(registry));
             _rules = rules ?? throw new ArgumentNullException(nameof(rules));
@@ -52,6 +56,7 @@ namespace Vlbs.Server.Rooms
             _pushes = pushes ?? throw new ArgumentNullException(nameof(pushes));
             _limiter = limiter ?? throw new ArgumentNullException(nameof(limiter));
             _syncPolicy = syncPolicy ?? new RealtimeSyncPolicy();
+            _hasRelayState = hasRelayState;
             if (roomGrace < TimeSpan.Zero)
             {
                 throw new ArgumentOutOfRangeException(nameof(roomGrace));
@@ -192,7 +197,8 @@ namespace Vlbs.Server.Rooms
             VlbsRoomResponse response,
             DateTimeOffset now,
             IReadOnlyList<RoomSyncTarget> extraSyncs = null,
-            long masterChangedAccountId = 0)
+            long masterChangedAccountId = 0,
+            int resyncRoomId = 0)
         {
             room.LastSyncAt = now;
             ResetListSync(now);
@@ -216,7 +222,30 @@ namespace Vlbs.Server.Rooms
                 syncs,
                 push,
                 masterChangedRoomId: masterChangedAccountId == 0 ? 0 : room.RoomId,
-                masterChangedAccountId: masterChangedAccountId);
+                masterChangedAccountId: masterChangedAccountId,
+                resyncRoomId: resyncRoomId);
+        }
+
+        private bool NeedsSnapshot(RoomState room)
+        {
+            if (room.Round != 0 || room.InMatch || HasActorProps(room))
+            {
+                return true;
+            }
+            return _hasRelayState != null && _hasRelayState(room.RoomId);
+        }
+
+        private static bool HasActorProps(RoomState room)
+        {
+            for (int i = 0; i < room.Members.Count; i++)
+            {
+                VlbsPropsData props = room.Members[i].Props;
+                if (props != null && props.Count > 0)
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         private RoomDispatch Closed(

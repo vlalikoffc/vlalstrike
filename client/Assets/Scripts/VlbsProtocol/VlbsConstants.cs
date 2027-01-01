@@ -3,7 +3,7 @@ namespace Vlbs.Protocol
     public static class VlbsConstants
     {
         public const int DefaultPort = 14883;
-        public const byte ProtocolVersion = 3;
+        public const byte ProtocolVersion = 4;
         public const string AppVersion = "6.1.4";
         public const string ConnectionKey = "VLBS";
 

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Vlbs.Protocol;
 using Xunit;
 
@@ -17,44 +18,85 @@ namespace Vlbs.Tests
 
             VlbsRoomSettings settings = RoomUdp.Settings(
                 "Матч", 0, "Office", 12,
+                onlyWeaponId: 5, bomb2: true,
                 previousMap: "Dust 2", nextMap: "Mirage",
-                of: true, ml: 7, c1: new[] { 1, 2, 3 }, c2: 42, c3: "bundle://x");
+                of: true, ml: 7, c1: new[] { 1, 2, 3 }, c2: 42, c3: "bundle://x",
+                round: 2);
             VlbsRoomResponse created = RoomUdp.Send(
                 first, VlbsRoomAction.Create, settings: settings);
             Assert.True(created.Ok, "create failed: " + created.ErrorCode);
             int roomId = created.Room.Summary.RoomId;
+            Assert.Equal((byte)2, created.Room.Summary.Round);
             Assert.True(RoomUdp.Join(second, "Матч").Ok);
             RoomUdp.Drain(first);
             RoomUdp.Drain(second);
 
+            byte[] cacheable201 = PropsPayload.Cacheable(
+                2, PropsPayload.ByteKey(100, PropsPayload.ByteValue(5)));
+            byte[] cacheable202 = PropsPayload.Cacheable(
+                1, PropsPayload.ByteKey(3, PropsPayload.ByteValue(7)));
+            byte[] firstProps = PropsPayload.Props(
+                PropsPayload.StringKey("t", PropsPayload.ByteValue(1)),
+                PropsPayload.ByteKey(77, PropsPayload.IntValue(12345)),
+                PropsPayload.StringKey("note", PropsPayload.StringValue("привет")));
+            byte[] secondProps = PropsPayload.Props(
+                PropsPayload.StringKey("t", PropsPayload.ByteValue(2)),
+                PropsPayload.ByteKey(1, PropsPayload.StringValue("red")));
+
             RoomUdp.SendRelay(first, roomId, 200, new byte[] { 0xAA, 0xBB });
-            RoomUdp.SendRelay(first, roomId, 201, new byte[] { 0xCC }, channel: 0);
-            RoomUdp.SendRelay(first, roomId, 203, new byte[] { 0xDD }, targetActor: (int)secondProfile.AccountId);
-            VlbsRelayEvent[] delivered =
+            RoomUdp.SendRelay(first, roomId, 201, cacheable201, channel: 0);
+            RoomUdp.SendRelay(
+                first, roomId, 203, PropsPayload.Cacheable(5),
+                targetActor: (int)secondProfile.AccountId);
+            RoomUdp.SendRelay(first, roomId, 200, PropsPayload.Cacheable(0));
+            RoomUdp.SendRelay(
+                first, roomId, 249,
+                PropsPayload.InternalProps(ActorFromAccount(firstProfile.AccountId), firstProps));
+            List<VlbsRelayEvent> toSecond = new List<VlbsRelayEvent>();
+            for (int i = 0; i < 5; i++)
             {
-                RoomUdp.ExpectRelayEvent(second),
-                RoomUdp.ExpectRelayEvent(second),
-                RoomUdp.ExpectRelayEvent(second)
-            };
-            Assert.Contains(delivered, e => e.EventCode == 200 && e.Seq == 1u);
-            Assert.Contains(delivered, e => e.EventCode == 201 && e.Seq == 2u);
-            Assert.Contains(delivered, e => e.EventCode == 203 && e.Seq == 3u
+                toSecond.Add(RoomUdp.ExpectRelayEvent(second));
+            }
+            Assert.Contains(toSecond, e => e.EventCode == 200 && e.Seq == 1u
+                && e.Payload.Length == 2);
+            Assert.Contains(toSecond, e => e.EventCode == 201 && e.Seq == 2u);
+            Assert.Contains(toSecond, e => e.EventCode == 203 && e.Seq == 3u
                 && e.TargetActor == (int)secondProfile.AccountId);
+            Assert.Contains(toSecond, e => e.EventCode == 249 && e.Seq == 5u);
+
+            RoomUdp.SendRelay(
+                second, roomId, 249,
+                PropsPayload.InternalProps(ActorFromAccount(secondProfile.AccountId), secondProps));
+            VlbsRelayEvent toFirst = RoomUdp.ExpectRelayEvent(first);
+            Assert.Equal(6u, toFirst.Seq);
+            Assert.Equal((byte)249, toFirst.EventCode);
+
+            RoomUdp.SendRelay(
+                first, roomId, 200, PropsPayload.Props(
+                    PropsPayload.ByteKey(1, PropsPayload.ByteValue(9))));
+            RoomUdp.SendRelay(first, roomId, 202, cacheable202);
+            for (int i = 0; i < 2; i++)
+            {
+                toSecond.Add(RoomUdp.ExpectRelayEvent(second));
+            }
+            Assert.Contains(toSecond, e => e.EventCode == 200 && e.Seq == 7u);
+            Assert.Contains(toSecond, e => e.EventCode == 202 && e.Seq == 8u);
 
             VlbsRoomResponse resync = RoomUdp.Resync(second, roomId);
             Assert.True(resync.Ok, "resync failed: " + resync.ErrorCode);
             Assert.Equal((byte)VlbsRoomAction.Resync, resync.Action);
             Assert.NotNull(resync.Room);
             Assert.Equal(roomId, resync.Room.Summary.RoomId);
+            Assert.Equal((byte)2, resync.Room.Summary.Round);
 
             SnapshotData snapshot = CollectSnapshot(second);
             Assert.Equal(roomId, snapshot.First.RoomId);
             Assert.True(snapshot.First.SnapshotId > 0);
-            Assert.Equal(3u, snapshot.First.Seq);
+            Assert.Equal(8u, snapshot.First.Seq);
             Assert.Equal((uint)snapshot.Data.Length, snapshot.First.TotalBytes);
 
             VlbsReader reader = new VlbsReader(snapshot.Data);
-            Assert.Equal(1, reader.ReadByte());
+            Assert.Equal(2, reader.ReadByte());
             Assert.Equal("Office", reader.ReadString());
             Assert.Equal("Dust 2", reader.ReadString());
             Assert.Equal("Mirage", reader.ReadString());
@@ -64,18 +106,23 @@ namespace Vlbs.Tests
             Assert.Equal(42, reader.ReadInt32());
             Assert.Equal("bundle://x", reader.ReadString());
             Assert.Equal((int)firstProfile.AccountId, reader.ReadInt32());
-            Assert.Equal(3u, reader.ReadUInt32());
+            Assert.Equal(8u, reader.ReadUInt32());
+            Assert.Equal(0, reader.ReadByte());
+            Assert.Equal(5, reader.ReadInt32());
+            Assert.Equal(2, reader.ReadByte());
+            Assert.Equal(12, reader.ReadByte());
+            Assert.True(reader.ReadBool());
             Assert.Equal(2, reader.ReadUInt16());
-            AssertMember(reader, firstProfile, true, true);
-            AssertMember(reader, secondProfile, false, true);
+            AssertMember(reader, firstProfile, true, true, firstProps);
+            AssertMember(reader, secondProfile, false, true, secondProps);
             Assert.Equal(2, reader.ReadUInt16());
-            AssertEvent(reader, 1u, (int)firstProfile.AccountId, 200, new byte[] { 0xAA, 0xBB });
-            AssertEvent(reader, 2u, (int)firstProfile.AccountId, 201, new byte[] { 0xCC });
+            AssertEvent(reader, 2u, (int)firstProfile.AccountId, 201, cacheable201);
+            AssertEvent(reader, 8u, (int)firstProfile.AccountId, 202, cacheable202);
             reader.EnsureEnded();
 
             RoomUdp.SendRelay(first, roomId, 202, new byte[] { 0xEE });
             VlbsRelayEvent live = RoomUdp.ExpectRelayEvent(second);
-            Assert.Equal(4u, live.Seq);
+            Assert.Equal(9u, live.Seq);
             Assert.True(live.Seq > snapshot.First.Seq);
         }
 
@@ -122,10 +169,10 @@ namespace Vlbs.Tests
         public void Resync_WhenSnapshotExceedsLimit_ReturnsSnapshotTooLargeError()
         {
             using RelayFixture fixture = new RelayFixture(2);
-            byte[] payload = new byte[4000];
+            byte[] payload = PropsPayload.Cacheable(
+                5, PropsPayload.ByteKey(0, PropsPayload.BytesValue(new byte[4000])));
             for (int i = 0; i < 17; i++)
             {
-                payload[0] = (byte)i;
                 RoomUdp.SendRelay(fixture.Clients[0], fixture.RoomId, 200, payload);
             }
             RoomUdp.Drain(fixture.Clients[0]);
@@ -139,6 +186,11 @@ namespace Vlbs.Tests
                 VlbsPacketType.Ping, new VlbsPing { Nonce = 777 }, fixture.Clients[0].SessionId);
             VlbsPong pong = fixture.Clients[0].Expect(VlbsPacketType.Pong).As<VlbsPong>();
             Assert.Equal(777UL, pong.Nonce);
+        }
+
+        private static int ActorFromAccount(long accountId)
+        {
+            return 1 + (int)(accountId & 0xFFFFF);
         }
 
         private sealed class SnapshotData
@@ -196,12 +248,13 @@ namespace Vlbs.Tests
         }
 
         private static void AssertMember(
-            VlbsReader reader, VlbsProfile profile, bool isMaster, bool online)
+            VlbsReader reader, VlbsProfile profile, bool isMaster, bool online, byte[] props)
         {
             Assert.Equal((int)profile.AccountId, reader.ReadInt32());
             Assert.Equal(profile.DisplayName, reader.ReadString());
             Assert.Equal(online, reader.ReadBool());
             Assert.Equal(isMaster, reader.ReadBool());
+            Assert.Equal(props, reader.ReadBytes(VlbsConstants.MaxEventBytes));
         }
 
         private static void AssertEvent(

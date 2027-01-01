@@ -10,6 +10,7 @@ namespace Vlbs.Server.Rooms
         public const byte OnlyMode = 12;
         public const uint AllModeMask = ((1u << 23) - 1) & ~(1u << 13);
         private const int MaxCustomModes = 32;
+        public const byte MaxRound = 3;
 
         private readonly HashSet<string> _admins = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
@@ -94,6 +95,10 @@ namespace Vlbs.Server.Rooms
             {
                 return VlbsErrorCode.InvalidRoomSettings;
             }
+            if (settings.Round > MaxRound)
+            {
+                return VlbsErrorCode.InvalidRoomSettings;
+            }
             int[] customModes = settings.C1 ?? Array.Empty<int>();
             if (customModes.Length > MaxCustomModes)
             {
@@ -115,6 +120,7 @@ namespace Vlbs.Server.Rooms
                 IsOpen = !settings.Closed,
                 OnlyWeaponId = settings.OnlyWeaponId,
                 Bomb2 = settings.Bomb2,
+                Round = settings.Round,
                 PreviousMap = previousMap,
                 NextMap = nextMap,
                 Of = settings.Of,

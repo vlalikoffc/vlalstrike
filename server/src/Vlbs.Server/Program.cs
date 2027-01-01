@@ -94,14 +94,15 @@ namespace Vlbs.Server
             RoomRegistry roomRegistry = new RoomRegistry(options.MaxRooms);
             RoomRules roomRules = new RoomRules(options.Admins);
             RoomRateLimiter roomLimiter = new RoomRateLimiter();
+            RelayService relayService = new RelayService(roomRegistry, new RelayRateLimiter());
             RoomService roomService = new RoomService(
                 roomRegistry,
                 roomRules,
                 roomLimiter,
                 TimeSpan.FromSeconds(options.RoomGraceSeconds),
-                realtimePolicy);
+                realtimePolicy,
+                relayService.HasCachedEvents);
             RoomRequestHandler roomHandler = new RoomRequestHandler(roomService, clock, log);
-            RelayService relayService = new RelayService(roomRegistry, new RelayRateLimiter());
             RelayRequestHandler relayHandler = new RelayRequestHandler(relayService, registry, clock);
 
             IconStore iconStore = IconStore.LoadFromFile(options.IconPath, log);

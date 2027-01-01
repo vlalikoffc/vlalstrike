@@ -43,6 +43,7 @@ namespace Vlbs.Server.Rooms
                 IsOpen = settings.IsOpen,
                 OnlyWeaponId = settings.OnlyWeaponId,
                 Bomb2 = settings.Bomb2,
+                Round = settings.Round,
                 PreviousMap = settings.PreviousMap,
                 NextMap = settings.NextMap,
                 Of = settings.Of,
@@ -120,8 +121,9 @@ namespace Vlbs.Server.Rooms
             _registry.IndexMember(accountId, room.RoomId);
             long masterChanged = MaintainMaster(room);
             room.Revision++;
+            int resyncRoomId = NeedsSnapshot(room) ? room.RoomId : 0;
             return Changed(
-                room, peerId, OkResponse(_snapshots.Detail(room)), now, null, masterChanged);
+                room, peerId, OkResponse(_snapshots.Detail(room)), now, null, masterChanged, resyncRoomId);
         }
 
         private RoomDispatch LeaveRoom(
@@ -221,6 +223,7 @@ namespace Vlbs.Server.Rooms
             room.IsOpen = settings.IsOpen;
             room.OnlyWeaponId = settings.OnlyWeaponId;
             room.Bomb2 = settings.Bomb2;
+            room.Round = settings.Round;
             room.Of = settings.Of;
             room.Ml = settings.Ml;
             room.C1 = settings.C1;

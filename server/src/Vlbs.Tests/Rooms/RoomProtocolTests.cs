@@ -98,6 +98,7 @@ namespace Vlbs.Tests
                 Closed = true,
                 OnlyWeaponId = 7,
                 Bomb2 = true,
+                Round = 2,
                 PreviousMap = "Office",
                 NextMap = "Dust 2",
                 Of = true,

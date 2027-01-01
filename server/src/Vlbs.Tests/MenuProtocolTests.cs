@@ -9,16 +9,16 @@ namespace Vlbs.Tests
     public class MenuProtocolTests
     {
         [Fact]
-        public void ProtocolVersion_IsThree()
+        public void ProtocolVersion_IsFour()
         {
-            Assert.Equal(3, VlbsConstants.ProtocolVersion);
+            Assert.Equal(4, VlbsConstants.ProtocolVersion);
         }
 
         [Fact]
         public void V1Datagram_IsRejectedWithBadVersion()
         {
             byte[] datagram = VlbsMessageCodec.EncodeDatagram(VlbsPacketType.Ping, new VlbsPing { Nonce = 1 });
-            Assert.Equal(3, datagram[4]);
+            Assert.Equal(4, datagram[4]);
             datagram[4] = 1;
             VlbsProtocolException error = Assert.Throws<VlbsProtocolException>(() => VlbsPacketCodec.Decode(datagram));
             Assert.Equal(VlbsErrorCode.BadVersion, error.ErrorCode);

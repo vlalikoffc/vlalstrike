@@ -19,6 +19,7 @@ namespace Vlbs.Server.Rooms
                 HasPassword = room.HasPassword,
                 InMatch = room.InMatch,
                 Bomb2 = room.Bomb2,
+                Round = room.Round,
                 OnlyWeaponId = room.OnlyWeaponId,
                 MasterAccountId = (int)room.MasterAccountId,
                 Revision = room.Revision,

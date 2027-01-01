@@ -96,6 +96,7 @@ namespace Vlbs.Tests
                 Revision = 9,
                 PreviousMap = "Office",
                 NextMap = "Dust 2",
+                Round = 2,
                 Of = true,
                 Ml = 12,
                 C1 = new[] { 0, 12, 22 },

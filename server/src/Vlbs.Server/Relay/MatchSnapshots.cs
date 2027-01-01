@@ -5,11 +5,11 @@ using Vlbs.Server.Rooms;
 
 namespace Vlbs.Server.Relay
 {
-    // Тело снимка (версия 1, little-endian): props комнаты, мастер, Seq, участники и
-    // буфер последних broadcast-событий. Формат свой: в протоколе P1 нет полей объектов/view-state.
+    // Тело снимка (версия 2, little-endian): свойства комнаты, мастер, Seq, участники
+    // с props акторов и буфер последних broadcast-событий.
     internal static class MatchSnapshots
     {
-        private const byte FormatVersion = 1;
+        private const byte FormatVersion = 2;
         private const int MaxCustomModes = 32;
 
         public static byte[] Build(RoomState room, RelayRoomState state)
@@ -73,6 +73,11 @@ namespace Vlbs.Server.Relay
             writer.WriteString(room.C3 ?? string.Empty);
             writer.WriteInt32((int)room.MasterAccountId);
             writer.WriteUInt32(state.Seq);
+            writer.WriteByte(room.Mode);
+            writer.WriteInt32(room.OnlyWeaponId);
+            writer.WriteByte(room.Round);
+            writer.WriteByte(room.MaxPlayers);
+            writer.WriteBool(room.Bomb2);
         }
 
         private static void WriteMembers(VlbsWriter writer, RoomState room)
@@ -85,6 +90,7 @@ namespace Vlbs.Server.Relay
                 writer.WriteString(member.Name ?? string.Empty);
                 writer.WriteBool(member.Online);
                 writer.WriteBool(member.AccountId == room.MasterAccountId);
+                writer.WriteBytes(VlbsEventPayload.EncodeProps(member.Props));
             }
         }
 

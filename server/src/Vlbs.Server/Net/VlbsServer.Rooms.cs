@@ -94,13 +94,26 @@ namespace Vlbs.Server.Net
             }
         }
 
-        private void NotifyRoomsOnline(long accountId, string displayName)
+        private void NotifyRoomsOnline(ClientSession session)
         {
             if (_roomHandler == null)
             {
                 return;
             }
-            SendRoomDispatches(_roomHandler.NotifyOnline(accountId, displayName, _clock()), -1);
+            IReadOnlyList<RoomDispatch> dispatches = _roomHandler.NotifyOnline(
+                session.AccountId, session.DisplayName, _clock());
+            SendRoomDispatches(dispatches, -1);
+            if (dispatches == null)
+            {
+                return;
+            }
+            for (int i = 0; i < dispatches.Count; i++)
+            {
+                if (dispatches[i].ResyncRoomId != 0)
+                {
+                    SendMatchSnapshot(session, dispatches[i].ResyncRoomId);
+                }
+            }
         }
 
         private void NotifyRoomsOffline(long accountId)

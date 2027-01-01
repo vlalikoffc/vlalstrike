@@ -113,6 +113,11 @@ namespace Vlbs.Server.Net
             return RelaySnapshotResult.Ok(snapshot.Chunks);
         }
 
+        public bool HasCachedEvents(int roomId)
+        {
+            return _service.HasCachedEvents(roomId);
+        }
+
         public void RemoveRoom(int roomId)
         {
             _service.RemoveRoom(roomId);

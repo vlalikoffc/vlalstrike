@@ -67,6 +67,7 @@ namespace Vlbs.Server.Relay
     public sealed class RelayService
     {
         public const byte MasterChangedEventCode = 208;
+        public const byte InternalPropsEventCode = 249;
 
         private readonly RoomRegistry _rooms;
         private readonly RelayRateLimiter _limiter;
@@ -104,11 +105,141 @@ namespace Vlbs.Server.Relay
             {
                 return RelayDispatch.Fail(VlbsErrorCode.RateLimited);
             }
+            bool cacheable;
+            VlbsErrorCode payloadError = ValidatePayload(
+                room, accountId, eventCode, payload, out cacheable);
+            if (payloadError != VlbsErrorCode.None)
+            {
+                return RelayDispatch.Fail(payloadError);
+            }
             RelayRoomState state = GetOrCreate(room.RoomId);
             RelayEventRecord record = state.Append(
-                (int)accountId, eventCode, request.Flags, request.TargetActor, payload);
+                (int)accountId, eventCode, request.Flags, request.TargetActor, payload, cacheable);
             List<long> recipients = CollectRecipients(room, accountId, request.TargetActor);
             return RelayDispatch.Ok(ToMessage(room.RoomId, record), recipients);
+        }
+
+        public bool HasCachedEvents(int roomId)
+        {
+            RelayRoomState state;
+            return _states.TryGetValue(roomId, out state) && state.HasBufferedEvents;
+        }
+
+        // 247 в корне включает кэш для broadcast-событий. 249 не кэшируется: props
+        // участников доставляются через снапшот v2, а не через буфер событий.
+        private static VlbsErrorCode ValidatePayload(
+            RoomState room, long accountId, byte eventCode, byte[] payload, out bool cacheable)
+        {
+            cacheable = false;
+            VlbsPropsData rootProps;
+            if (!VlbsEventPayload.TryParseRootProps(payload, out rootProps))
+            {
+                return VlbsErrorCode.None;
+            }
+            if (eventCode == InternalPropsEventCode)
+            {
+                return ApplyInternalProps(room, accountId, rootProps)
+                    ? VlbsErrorCode.None
+                    : VlbsErrorCode.RelayForbidden;
+            }
+            cacheable = VlbsEventPayload.IsCacheable(rootProps);
+            return VlbsErrorCode.None;
+        }
+
+        // 249: {253: actorId, 251: props}. Храним только props этого участника.
+        // Комнатные props (actorId == 0) и нераспознанные конверты просто ретранслируются.
+        private static bool ApplyInternalProps(
+            RoomState room, long accountId, VlbsPropsData rootProps)
+        {
+            int actorId;
+            VlbsPropsData props;
+            if (!VlbsEventPayload.TryReadInternalProps(rootProps, out actorId, out props))
+            {
+                return true;
+            }
+            if (actorId == 0)
+            {
+                return true;
+            }
+            if (actorId != ActorFromAccount(accountId))
+            {
+                return false;
+            }
+            RoomMember member = room.FindMember(accountId);
+            if (member == null)
+            {
+                return false;
+            }
+            if (props.Count == 0)
+            {
+                return true;
+            }
+            if (!ValidateTeam(room, accountId, props))
+            {
+                return false;
+            }
+            VlbsPropsData merged = member.Props != null ? member.Props.Clone() : new VlbsPropsData();
+            merged.MergeFrom(props);
+            if (merged.EncodedLength() > VlbsConstants.MaxEventBytes)
+            {
+                return false;
+            }
+            member.Props = merged;
+            return true;
+        }
+
+        // Правила выбора команды 1:1 с MonoBehaviour059.Method01753 (по другим участникам).
+        private static bool ValidateTeam(RoomState room, long senderAccountId, VlbsPropsData props)
+        {
+            byte[] rawTeam;
+            if (!props.TryGet(VlbsPropKey.String("t"), out rawTeam))
+            {
+                return true;
+            }
+            int team;
+            if (!VlbsEventPayload.TryReadByteOrInt(rawTeam, out team) || team < 0 || team > 2)
+            {
+                return false;
+            }
+            if (team == 0)
+            {
+                return true;
+            }
+            int blue = CountTeam(room, senderAccountId, 1);
+            int red = CountTeam(room, senderAccountId, 2);
+            int half = room.MaxPlayers / 2;
+            if (team == 1)
+            {
+                return blue - red < 1 && blue != half;
+            }
+            return red - blue < 1 && red != half;
+        }
+
+        private static int CountTeam(RoomState room, long exceptAccountId, int team)
+        {
+            int count = 0;
+            for (int i = 0; i < room.Members.Count; i++)
+            {
+                RoomMember member = room.Members[i];
+                if (member.AccountId == exceptAccountId || member.Props == null)
+                {
+                    continue;
+                }
+                byte[] raw;
+                int value;
+                if (member.Props.TryGet(VlbsPropKey.String("t"), out raw)
+                    && VlbsEventPayload.TryReadByteOrInt(raw, out value)
+                    && value == team)
+                {
+                    count++;
+                }
+            }
+            return count;
+        }
+
+        private static int ActorFromAccount(long accountId)
+        {
+            return 1 + (int)(accountId & 0xFFFFF);
         }
 
         internal RelayPublish PublishMasterChanged(int roomId, long masterAccountId)
@@ -121,7 +252,7 @@ namespace Vlbs.Server.Relay
             RelayRoomState state = GetOrCreate(roomId);
             byte[] payload = EncodeInt32((int)masterAccountId);
             RelayEventRecord record = state.Append(
-                0, MasterChangedEventCode, 0, 0, payload);
+                0, MasterChangedEventCode, 0, 0, payload, cacheable: false);
             List<long> recipients = new List<long>(room.Members.Count);
             for (int i = 0; i < room.Members.Count; i++)
             {

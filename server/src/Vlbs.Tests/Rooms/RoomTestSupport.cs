@@ -32,7 +32,8 @@ namespace Vlbs.Tests
             byte ml = 0,
             int[] c1 = null,
             int c2 = 0,
-            string c3 = "")
+            string c3 = "",
+            byte round = 0)
         {
             return new VlbsRoomSettings
             {
@@ -45,6 +46,7 @@ namespace Vlbs.Tests
                 Closed = closed,
                 OnlyWeaponId = onlyWeaponId,
                 Bomb2 = bomb2,
+                Round = round,
                 PreviousMap = previousMap,
                 NextMap = nextMap,
                 Of = of,

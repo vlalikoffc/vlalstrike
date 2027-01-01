@@ -135,16 +135,17 @@ namespace Vlbs.Tests
                 RoomRules roomRules = new RoomRules(admins);
                 RoomRateLimiter roomLimiter = new RoomRateLimiter(
                     roomRateLimit, TimeSpan.FromSeconds(10));
+                RelayService relayService = new RelayService(
+                    roomRegistry,
+                    new RelayRateLimiter(relayRateLimit, TimeSpan.FromSeconds(10)));
                 roomService = new RoomService(
                     roomRegistry,
                     roomRules,
                     roomLimiter,
                     TimeSpan.FromSeconds(roomGraceSeconds),
-                    realtimePolicy);
+                    realtimePolicy,
+                    relayService.HasCachedEvents);
                 roomHandler = new RoomRequestHandler(roomService, clock.Now, log);
-                RelayService relayService = new RelayService(
-                    roomRegistry,
-                    new RelayRateLimiter(relayRateLimit, TimeSpan.FromSeconds(10)));
                 relayHandler = new RelayRequestHandler(relayService, registry, clock.Now);
             }
             VlbsServer server = new VlbsServer(

@@ -83,6 +83,7 @@ namespace Vlbs.Protocol
         public int[] C1 { get; set; } = new int[0];
         public int C2 { get; set; }
         public string C3 { get; set; } = string.Empty;
+        public byte Round { get; set; }
     }
 
     public sealed class VlbsRoomRequest
@@ -121,6 +122,7 @@ namespace Vlbs.Protocol
         public int[] C1 { get; set; } = new int[0];
         public int C2 { get; set; }
         public string C3 { get; set; } = string.Empty;
+        public byte Round { get; set; }
     }
 
     public sealed class VlbsRoomPlayer

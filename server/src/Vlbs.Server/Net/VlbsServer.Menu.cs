@@ -67,7 +67,7 @@ namespace Vlbs.Server.Net
             SendAuthResult(session, outcome);
             if (outcome.Ok && cameOnline)
             {
-                NotifyRoomsOnline(session.AccountId, session.DisplayName);
+                NotifyRoomsOnline(session);
             }
         }
     }

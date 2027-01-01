@@ -27,7 +27,8 @@ namespace Vlbs.Server.Rooms
                 member.Name = PlayerName(displayName, null);
             }
             room.Revision++;
-            RoomDispatch dispatch = Changed(room, -1, null, now);
+            int resyncRoomId = NeedsSnapshot(room) ? room.RoomId : 0;
+            RoomDispatch dispatch = Changed(room, -1, null, now, null, 0, resyncRoomId);
             return new[] { dispatch };
         }
 
